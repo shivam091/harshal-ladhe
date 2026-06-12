@@ -1,0 +1,51 @@
+// Single source for site identity and settings so copy, SEO, and feature toggles change in one place.
+export const siteConfig = {
+  // Canonical display name, kept identical everywhere the site identifies itself.
+  name: "Harshal V. LADHE",
+  // Shorter form for tight spaces, and offered to Google as the fallback site name.
+  shortName: "Harshal LADHE",
+  // One-line pitch for spots too tight for the full description.
+  tagline: "A showcase of my technical blog posts, coding insights, and open source projects.",
+  // Fuller bio for contexts with room to say more than the tagline.
+  description: "I'm a software engineer, freelancer, and lifelong learner passionate about building clean, scalable web solutions. I contribute to open-source, embrace minimalism in code and life, and stay curious about emerging tech.",
+  // Canonical origin so absolute URLs never depend on the request host or a preview deployment.
+  url: "https://harshal-ladhe.in",
+
+  // BCP-47 tag so screen readers and translators apply the right language rules.
+  lang: "en",
+  // Pinned so dates render identically regardless of the build server's or visitor's timezone.
+  timezone: "Asia/Kolkata",
+
+  author: {
+    name: "Harshal V. LADHE",
+    // Several roles rather than one title, since no single label covers the work.
+    roles: ["software engineer", "freelancer", "lifelong learner"],
+    email: "contact@harshal-ladhe.in",
+    // Served from public/ so the link works without depending on an outside storage service.
+    resume: "/assets/docs/resume.pdf",
+    url: "https://harshal-ladhe.in",
+    social: {
+      github: "https://github.com/shivam091",
+      linkedin: "https://www.linkedin.com/in/shivam091",
+      instagram: "http://instagram.com/taurusian_soul"
+    }
+  },
+
+  // Fixed start of the copyright range so only the end year needs to move.
+  foundedYear: 2026,
+
+  verification: {
+    // Proves ownership to Search Console via a meta tag, avoiding DNS records or uploaded files.
+    google: [
+      "hTBhtR_jnBb5Cua7vHU-6J3unFg6ADgRtGv1oaJeuVg"
+    ]
+  },
+
+  analytics: {
+    // Share of Mixpanel visits recorded for session replay and heatmaps; lowered if the plan's monthly replay allowance runs out.
+    mixpanelReplayPercent: 100
+  }
+};
+
+// Derived from the object so the type can never drift from the actual config.
+export type SiteConfig = typeof siteConfig;
