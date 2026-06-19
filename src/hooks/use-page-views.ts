@@ -42,7 +42,11 @@ export function usePageViews(): void {
       resolveConsentStatus().then((consentStatus) => {
         if (!mayTrack(consentStatus)) return;
 
-        const { session, isNew } = touchSession(referrerSource, { id: page.page_id, type: page.page_type });
+        // The contact page isn't recorded as the last page, so the form can still name the page that led to it.
+        const { session, isNew } = touchSession(
+          referrerSource,
+          page.page_type === "contact" ? undefined : { id: page.page_id, type: page.page_type }
+        );
         // On every later event, so any report can be split by session or by the channel that started it.
         mixpanelRegister({ session_id: session.id, initial_source: session.source });
 
