@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { getClientIp } from "@/lib/client-ip";
 
 // A host written as a URL ("https://api-in.mixpanel.com/") is taken as its host, since both forms get pasted in.
 const HOST = (process.env.MIXPANEL_API_HOST || "api-js.mixpanel.com").trim().replace(/^https?:\/\//, "").replace(/\/+$/, "");
@@ -19,14 +20,6 @@ const FORWARDED_REQUEST_HEADERS = ["content-type", "content-encoding", "authoriz
 // Passed through so the SDK can read the reply; everything else upstream sets is dropped.
 const FORWARDED_RESPONSE_HEADERS = ["content-type"];
 
-// The first hop is the reader; IPv4-mapped notation is stripped so Mixpanel can place the address.
-function clientIp(req: NextRequest): string | null {
-  const forwarded = req.headers.get("x-forwarded-for");
-  const raw = forwarded ? forwarded.split(",")[0].trim() : req.headers.get("x-real-ip");
-  if (!raw) return null;
-  return raw.startsWith("::ffff:") ? raw.slice(7) : raw;
-}
-
 /*
   The reader's address goes upstream explicitly, since Mixpanel would otherwise place every reader where this
   server runs. No cookies are forwarded: the SDK's own one lives on this origin and its id travels in the payload.
@@ -37,13 +30,13 @@ async function forward(req: NextRequest, path: string[]): Promise<NextResponse> 
   const url = new URL(`${UPSTREAM}/${path[0]}`);
   req.nextUrl.searchParams.forEach((value, key) => url.searchParams.append(key, value));
 
-  const ip = clientIp(req);
+  const ip = getClientIp(req);
   const headers: Record<string, string> = { "user-agent": req.headers.get("user-agent") ?? "" };
   for (const name of FORWARDED_REQUEST_HEADERS) {
     const value = req.headers.get(name);
     if (value) headers[name] = value;
   }
-  if (ip) headers["x-forwarded-for"] = ip;
+  if (ip !== "unknown") headers["x-forwarded-for"] = ip;
 
   try {
     const res = await fetch(url, {
