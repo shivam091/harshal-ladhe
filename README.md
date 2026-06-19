@@ -72,4 +72,6 @@ Deployed on [Cloudflare Workers](https://workers.cloudflare.com) through [OpenNe
 
 Pages are served from their build-time prerender (`open-next.config.ts`), never rendered in the Worker, since rendering reads git history and the filesystem. Environment variables go in as Worker secrets (`npx wrangler secret put <NAME>`).
 
+The Worker (`worker.mjs`) also records each 4xx or 5xx that Bingbot gets, with its address, time and referrer, in the `bing_crawl_failures` collection of the admin's Bing database (`MONGODB_BING_URI` and `MONGODB_BING_DB`), since Bing's API only counts them. The admin lists them by day under Bing → Crawl and indexing. Only requests from Microsoft's network count, so this can't be tried from a local machine without faking `request.cf`.
+
 The site's former address, `harshal-ladhe.vercel.app`, permanently redirects to [harshal-ladhe.in](https://harshal-ladhe.in) through `vercel.json`, which is the only thing that Vercel project still serves. `next.config.mjs` has the same redirect, so it holds wherever that host is served from.
