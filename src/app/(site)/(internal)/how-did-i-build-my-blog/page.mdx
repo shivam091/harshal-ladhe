@@ -158,7 +158,7 @@ This blog uses **Mixpanel** for its analytics — which posts get read, where vi
 
 The wiring is intentionally boring. The SDK is loaded lazily, and only for readers who accepted cookies (or live where no banner is needed), so readers who are never tracked never download it. Page views are sent once Next.js has swapped in the new page's title, so a client-side navigation is never filed under the page before it, and its requests go through this site's own `/beam` route rather than Mixpanel's hosts, which filter lists block.
 
-Beyond page views, a few key interactions are tracked with custom events — for example, each card in the core-stack grid above fires a `core_stack_click` event via `data-analytics-*` attributes, so I can see which technologies readers are curious about. No cookies beyond what GA and Mixpanel set themselves, no other third-party tracking, and the whole thing is documented on the Privacy Policy page — including how to opt out.
+Beyond page views, a handful of interactions are tracked with custom events: searches, shares, sandbox edits and downloads, demo use, the steps readers take through the newsletter and contact forms, rage and dead clicks, script errors and Core Web Vitals. Session replays record every form field masked. No cookies beyond what Mixpanel sets itself, no other third-party tracking, and the whole thing is documented on the [Privacy Policy](/privacy-policy) page — including how to opt out.
 
 <RainbowDivider />
 
@@ -196,7 +196,7 @@ if (!verifyData.success || verifyData.score < MIN_SCORE) {
 }
 ```
 
-Keeping the secret key strictly server-side (in a Route Handler, never shipped to the browser) means the scoring decision can't be tampered with from the client. The result is a form that's frictionless for real people but quietly hostile to bots. Note that reCAPTCHA does load Google's script and analyze page interactions — that's documented in the Privacy Policy and Terms of Use.
+Keeping the secret key strictly server-side (in a Route Handler, never shipped to the browser) means the scoring decision can't be tampered with from the client. The result is a form that's frictionless for real people but quietly hostile to bots. Note that reCAPTCHA does load Google's script and analyze page interactions — that's documented in the [Privacy Policy](/privacy-policy) and Terms of Use.
 
 <RainbowDivider />
 
@@ -219,7 +219,7 @@ Most of this site is static, but a few features need to persist data between vis
 
 A document database is a natural fit here. The shapes I'm storing are small and loosely related — a view counter keyed by post, a contact message with a timestamp — and a schema-less, JSON-native model means I can evolve those shapes without migrations getting in the way. There's no relational complexity to justify the ceremony of a SQL schema.
 
-All of this lives on the server side, so the database credentials never touch the browser. What gets stored, and for how long, is spelled out on the Privacy Policy page.
+All of this lives on the server side, so the database credentials never touch the browser. What gets stored, and for how long, is spelled out on the [Privacy Policy](/privacy-policy) page.
 
 <RainbowDivider />
 
