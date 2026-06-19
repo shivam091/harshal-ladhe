@@ -6,7 +6,7 @@ import { getPageInfo, trackEvent } from "@/lib/analytics";
 import type { PageType } from "@/lib/analytics";
 
 // The ways a reader can get in touch or follow; the résumé and feed already have events of their own.
-type ContactLinkType = "email" | "github" | "linkedin" | "instagram";
+type ContactLinkType = "email" | "contact_form" | "github" | "linkedin" | "instagram";
 
 // Host and path only, so http/https, "www." and a trailing slash don't stop a profile link matching.
 function linkKey(url: URL): string {
@@ -24,6 +24,7 @@ const PROFILE_TYPES = new Map<string, ContactLinkType>(
 // Coarser than PageType, so contacts can be credited to the home page or anywhere else in one breakdown.
 const CONTENT_SOURCES: Record<PageType, string> = {
   home: "landing_page",
+  contact: "other",
   listing: "other",
   other: "other"
 };
@@ -44,6 +45,9 @@ function classify(href: string): { type: ContactLinkType; destination: string } 
   }
   // The address is left out, since it's the same for every click and an event is no place for it.
   if (url.protocol === "mailto:") return { type: "email", destination: "mailto" };
+  if (url.origin === window.location.origin && url.pathname.replace(/\/$/, "") === "/contact") {
+    return { type: "contact_form", destination: "/contact" };
+  }
   const type = PROFILE_TYPES.get(linkKey(url));
   return type ? { type, destination: url.hostname.replace(/^www\./, "") } : null;
 }
@@ -62,6 +66,9 @@ export function useContactLinks(): void {
       if (!match) return;
 
       const page = getPageInfo(window.location.pathname);
+      // A link to the contact page from the contact page itself (the nav) isn't a step towards it.
+      if (match.type === "contact_form" && page.page_type === "contact") return;
+
       trackEvent("contact_link_clicked", {
         link_type: match.type,
         destination: match.destination,

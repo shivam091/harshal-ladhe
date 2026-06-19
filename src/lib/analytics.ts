@@ -33,8 +33,8 @@ export function getContentParams(pathname: string): ContentParams {
   return { content_group: LISTING_PATTERN.test(path) ? "listing" : "page", content_category: NONE, content_tags: NONE };
 }
 
-// Wider than ContentGroup, so the home page can be told apart from other pages in reports.
-export type PageType = "home" | "listing" | "other";
+// Wider than ContentGroup, so home and contact can be told apart from other pages in reports.
+export type PageType = "home" | "contact" | "listing" | "other";
 
 // Resolved once per page so every event from it names the page the same way.
 export type PageInfo = {
@@ -48,5 +48,6 @@ export function getPageInfo(pathname: string): PageInfo {
   const path = pathname.replace(/\/$/, "") || "/";
 
   if (path === "/") return { page_type: "home", page_id: "home" };
+  if (path === "/contact") return { page_type: "contact", page_id: "contact" };
   return { page_type: LISTING_PATTERN.test(path) ? "listing" : "other", page_id: path };
 }
