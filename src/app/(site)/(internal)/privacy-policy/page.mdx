@@ -1,0 +1,102 @@
+export const metadata = {
+  title: "Privacy Policy",
+  description: "Review the privacy policy explaining how user data is handled, stored, and protected with transparency and care.",
+  alternates: { canonical: "/privacy-policy" },
+  openGraph: {
+    title: "Privacy Policy",
+    description: "Review the privacy policy explaining how user data is handled, stored, and protected with transparency and care.",
+    url: "/privacy-policy",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Privacy Policy",
+    description: "Review the privacy policy explaining how user data is handled, stored, and protected with transparency and care.",
+  },
+};
+
+<LastModifiedAt />
+
+This Privacy Policy describes what information is collected when you use this website, how it is used, and your choices.
+
+<RainbowDivider />
+
+## Information Collected
+
+* **Server Infrastructure (Vercel)**: Standard deployment logs capturing non-identifiable technical properties (like generalized IP addresses and request timestamps) are processed at the hosting layer to ensure site security and mitigation against network attacks.
+
+* **Product Analytics**: Mixpanel records what Google Analytics can’t: how long you actively read and how far down each page you get, clicks that seem to do nothing or are repeated in frustration, script errors, how far you get with the newsletter form (seeing, focusing, typing into and submitting it, never what you type), and your theme and reduced-motion preferences. It also counts page views, so reading time can be tied to the page it was spent on. If your browser blocks Google Analytics, the interactions it would have counted go to Mixpanel instead, so they are not counted twice. It also records sessions as a replay of the page and pointer movements, used for heatmaps; anything you type into a form field is masked and never recorded. Mixpanel is only loaded once you accept cookies, or where no consent is required, and it sets a cookie holding a random identifier. Requests are sent through this site’s own address and passed on to Mixpanel with your IP address, which Mixpanel uses to work out an approximate location and does not store. If you subscribe to the newsletter while Mixpanel is on, your later visits are linked to one Mixpanel profile under an identifier made from your email with a secret key: it can’t be turned back into your email, and your email itself is never sent to Mixpanel. The profile notes when and where you subscribed or unsubscribed. See [Mixpanel’s Privacy Policy](https://mixpanel.com/legal/privacy-policy).
+
+* **Cookie Consent**: Visitors from the European Economic Area, the United Kingdom, and Switzerland are asked before any analytics cookies are set; until you accept, Mixpanel is not loaded at all. Declining after accepting stops Mixpanel and removes its cookie. Your choice is kept in your browser’s local storage, and you can change it at any time here: <ConsentSettingsButton />
+
+* **reCAPTCHA**: The contact form is protected by Google reCAPTCHA to prevent spam. reCAPTCHA works by analyzing your interaction with the page (such as mouse movements and clicks) to determine if you are human. Use of reCAPTCHA is subject to [Google’s Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms).
+
+* **Site Analytics & Metrics**: Page views and post likes are recorded anonymously and stored securely in a dedicated MongoDB database. This records minimal, non-identifiable technical properties (like timestamps or specific routed posts visited) purely to increment view and like metrics. For the first page of each visit, the referring website’s domain (never the full address) and any campaign tags in the link (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `utm_id`) are also counted, so I can see where readers come from. Likewise, each answer to the cookie banner (accepted or declined, with your approximate country) and whether a page view came from a reader who accepted, declined or was never asked are counted as plain totals, so I can tell how many readers Mixpanel cannot see. For the same reason, plain totals note whether a visit looks automated, such as one from a script or a cloud-hosting network; none of it is tied to you. To prevent a single visitor from being counted twice or liking the same content more than once, a one-way cryptographic hash of your IP address is stored alongside these records — the raw IP address itself is never stored, and the hash cannot be reversed to recover it.
+
+* **Preferences**: Your customized preferences (such as light/dark mode theme configurations or sound toggles) are retained locally inside your browser's local storage environment. This configuration schema resides solely on your client device.
+
+* **Form Drafts**: To improve your experience, unsubmitted contact form data (such as your name, email, or message in progress) may be saved in your browser’s local storage. This data is stored **only on your device**, is not transmitted to me, and is cleared when you manually remove it or complete the submission.
+
+* **Contact Form Submissions**: When you actively submit a message via the website contact form, the provided data payload (name, email address, message string, and submission timestamp) is safely transferred and persisted securely into my self-hosted MongoDB deployment. This database structure is utilized exclusively to respond to incoming questions. No collected contact logs are ever sold or shared with third-party networks.
+
+* **Embedded Code Playgrounds**: Interactive technical exercises run directly inside your client browser using Sandpack frames. Running or parsing code logic triggers processing dependencies pulled from `sandpack.codesandbox.io`. CodeSandbox handles execution mechanics under [CodeSandbox’s Privacy Policy](https://codesandbox.io/legal/privacy).
+
+* **Newsletter Subscriptions**: If you voluntarily subscribe to the newsletter using the form in the site footer, your email address is stored securely in a self-hosted MongoDB database. It is used exclusively to notify you when new content is published on this site. Your email is never shared with or sold to third parties. You may request removal from the subscriber list at any time by reaching out through the contact page.
+
+<RainbowDivider />
+
+## How Information Is Used
+
+* To operate, secure, and improve the site.
+
+* To process and reply to valid inbound communication inquiries.
+
+* To notify newsletter subscribers when new content is published.
+
+* To analyze basic site traffic patterns and specific post popularity.
+
+* To comply with applicable legal obligations.
+
+<RainbowDivider />
+
+## Security & Retention
+
+Reasonable measures are taken to protect your information, though no method is 100% secure.
+
+* Mixpanel data is retained by Mixpanel under their policies; session replays are kept for a limited period set by Mixpanel.
+
+* Local configurations, preferences, and form drafts remain contextually stored within your client browser until explicitly wiped.
+
+* Message history logs and traffic counts securely structured inside the MongoDB layer remain saved until they are no longer required to fulfill their administrative purpose.
+
+<RainbowDivider />
+
+## Third-Party Services
+
+* **Vercel**: Provides the hosting infrastructure and global Edge Network CDN that serves this website. Vercel automatically collects standard server access logs, which include basic, non-identifiable technical metrics (such as IP addresses, browser types, and request timestamps) strictly to ensure network security, performance optimization, and DDoS mitigation. This processing is subject to [Vercel’s Privacy Policy](https://vercel.com/legal/privacy-policy).
+
+* **Mixpanel**: Used to understand how pages are read and used. Declining cookies, or a browser’s Do Not Track setting, keeps it off.
+
+* **Google reCAPTCHA v3**: Used to protect the contact form against spam and abuse. Its use is governed by [Google’s Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms).
+
+* **Sandpack Engine**: Compiles interactive live sandboxes inside content structures using client engines running from CodeSandbox assets.
+
+I do not sell or trade personal information to outside marketing entities.
+
+<RainbowDivider />
+
+## Your Choices
+
+You may disable cookies or JavaScript in your browser configurations, though some interactive elements or validation parameters may break. You may also decline analytics cookies at any time using the cookie settings above.
+
+<RainbowDivider />
+
+## Changes
+
+This policy may be updated periodically. The “Last updated” date reflects the latest version.
+
+<RainbowDivider />
+
+## Contact
+
+For questions about this Privacy Policy, please reach out through the contact page.
