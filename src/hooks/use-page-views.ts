@@ -14,7 +14,7 @@ const TITLE_WAIT_MS = 1000;
 /*
   A client-side navigation changes the URL before Next.js swaps in the new <title>, so a view sent at once would be
   filed under the title of the page before. Sending it once the title has changed keeps them apart. Only a new path is
-  a page view; a new query string or hash (TOC and heading jumps) isn't.
+  a page view, as in the blog's own count; a new query string or hash (TOC and heading jumps) isn't.
 */
 export function usePageViews(): void {
   const pathname = usePathname();
