@@ -4,7 +4,9 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { getContentParams } from "@/lib/analytics";
 import { extendSession } from "@/lib/attribution";
+import type { EngagementStep } from "@/lib/engagement-steps";
 import { mixpanelTrack } from "@/lib/mixpanel";
+import { onReaderStep } from "@/lib/reader-signal";
 
 // Close enough to the bottom to count as all of it, since a sticky footer or rounding can keep 100 out of reach.
 const BOTTOM_SLACK = 2;
@@ -54,6 +56,7 @@ export function useEngagement(): void {
     // What the last page_leave already reported, so the next one only carries what's new.
     let reportedMs = 0;
     let scrolledSinceReport = false;
+    let engagementStep: EngagementStep | undefined;
 
     // Only moves forward, so scrolling back up to re-read doesn't hide how far the reader got.
     function updateHeading(): void {
@@ -95,6 +98,8 @@ export function useEngagement(): void {
           engaged_seconds: Math.round(newMs / 1000),
           max_scroll_percent: maxPercent,
           exit_type: exitType,
+          // Sent here because an event per step would add up to four to every view.
+          ...(engagementStep && { engagement_step: engagementStep }),
           // Left out on pages without sections, so a report can tell "no headings" from "stopped before the first".
           ...(headings.length > 0 && { last_heading: headingIndex >= 0 ? headings[headingIndex].id : "(before first heading)" }),
           ...content
@@ -107,6 +112,9 @@ export function useEngagement(): void {
       if (document.visibilityState === "hidden") sendLeave("hidden");
     }
 
+    const stopSteps = onReaderStep((step) => {
+      engagementStep = step;
+    });
     for (const name of ACTIVITY_EVENTS) window.addEventListener(name, onActivity, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVisibilityChange);
@@ -114,6 +122,7 @@ export function useEngagement(): void {
     // Keyed on pathname: a client-side navigation ends this view and starts the next one.
     return () => {
       clearInterval(ticker);
+      stopSteps();
       for (const name of ACTIVITY_EVENTS) window.removeEventListener(name, onActivity);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibilityChange);
