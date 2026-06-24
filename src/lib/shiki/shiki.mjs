@@ -4,7 +4,12 @@
   SUPPORTED_LANGS and LANG_LOADERS (keys must match), plus any aliases.
 */
 
-import { getSingletonHighlighter } from "shiki";
+/*
+  The core entry rather than "shiki": the full entry's bundled-language and theme maps drag all ~230 grammars and
+  every theme into the server bundle, which pushed the Cloudflare Worker past its startup CPU limit.
+*/
+import { createHighlighterCore } from "shiki/core";
+import { createOnigurumaEngine } from "shiki/engine/oniguruma";
 
 // Allow-list of highlightable languages — anything else renders as plaintext instead of failing.
 export const SUPPORTED_LANGS = [
@@ -95,9 +100,11 @@ let highlighterPromise = null;
 */
 export function getHighlighter() {
   if (!highlighterPromise) {
-    highlighterPromise = getSingletonHighlighter({
+    highlighterPromise = createHighlighterCore({
       themes: [SHIKI_THEME],
       langs:  [LANG_LOADERS.html],
+      // The same Oniguruma engine the full entry used, so tokenisation can't drift from before.
+      engine: createOnigurumaEngine(import("shiki/wasm")),
     });
   }
   return highlighterPromise;
