@@ -1,4 +1,4 @@
-import type { ThemeRegistration, Highlighter } from "shiki";
+import type { ThemeRegistration, HighlighterCore } from "shiki/core";
 import type { DynamicImportLanguageRegistration } from "@shikijs/types";
 
 // Canonical Shiki language IDs that are pre-loaded at build time.
@@ -14,7 +14,7 @@ export declare const SHIKI_THEME: ThemeRegistration & { name: string };
 export declare const LANG_LOADERS: Record<string, DynamicImportLanguageRegistration>;
 
 // Returns (or lazily creates) the singleton Shiki highlighter for this process.
-export declare function getHighlighter(): Promise<Highlighter>;
+export declare function getHighlighter(): Promise<HighlighterCore>;
 
 // Maps a raw code-fence language tag to a canonical Shiki lang ID, or "plaintext" for unknown inputs.
 export declare function normalizeLang(raw: string): string;
