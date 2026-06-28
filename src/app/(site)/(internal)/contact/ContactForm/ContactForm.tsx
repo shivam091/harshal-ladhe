@@ -4,6 +4,7 @@ import type { JSX} from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { mixpanelTrack } from "@/lib/mixpanel";
+import { getPageInfo } from "@/lib/analytics";
 import { readSession } from "@/lib/attribution";
 import Button from "@/components/Button";
 import IconArrowRight from "@/icons/IconArrowRight";
@@ -43,14 +44,21 @@ function trackForm(name: string, fromEntry: boolean, params: Record<string, stri
   mixpanelTrack(name, { form_source: fromEntry ? "correction" : "contact", ...params });
 }
 
+// Page types whose id is an entry's slug, the only pages a contact can be credited to by slug.
+const ENTRY_TYPES = new Set(["snippet"]);
+
 /*
   The page that led here and the channel that started the visit, read from the session rather than the referrer,
   since the contact page is often reached a few pages into a visit. Empty where the reader isn't tracked.
 */
-function attribution(): Record<string, string> {
+function attribution(entry: string | null): Record<string, string> {
   const session = readSession();
+  // A correction names its entry outright, which beats guessing from the last page read.
+  const correctionSlug = entry ? getPageInfo(entry).entry?.id : undefined;
+  const lastSlug = session && ENTRY_TYPES.has(session.lastPageType) ? session.lastPageId : "";
   return {
     origin_page_id: session?.lastPageId || "(landing)",
+    attributed_source_page_slug: correctionSlug ?? lastSlug,
     referrer_source_at_contact: session?.source ?? "",
     utm_campaign: session?.campaign ?? ""
   };
@@ -134,7 +142,7 @@ export default function ContactForm(): JSX.Element {
     if (!startedRef.current) {
       startedRef.current = true;
       startedAtRef.current = performance.now();
-      trackForm("contact_form_started", entry !== null, { form_step: "start", ...attribution() });
+      trackForm("contact_form_started", entry !== null, { form_step: "start", ...attribution(entry) });
     }
     setFields(prev => {
       const next = { ...prev, [name]: value };
@@ -172,7 +180,7 @@ export default function ContactForm(): JSX.Element {
         submission_status: "success",
         response_channel: "email",
         ...(startedAtRef.current !== null && { time_to_submit_seconds: Math.round((performance.now() - startedAtRef.current) / 1000) }),
-        ...attribution()
+        ...attribution(entry)
       });
       setFields(EMPTY_FORM);
       setEntry(null);
