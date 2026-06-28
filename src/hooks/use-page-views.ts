@@ -11,6 +11,17 @@ import { mayTrack, mixpanelPageView, mixpanelRegister, mixpanelTrack } from "@/l
 // Long enough for streamed metadata to land, short enough that a page whose title really doesn't change still counts.
 const TITLE_WAIT_MS = 1000;
 
+// Reads as how the entry was reached, so a click from another entry shows as "internal_link" rather than a channel.
+const CONTENT_SOURCES: Record<TrafficSource, string> = {
+  internal: "internal_link",
+  search: "organic_search",
+  social: "social",
+  ai: "ai",
+  email: "email",
+  referral: "referral",
+  direct: "direct"
+};
+
 /*
   A client-side navigation changes the URL before Next.js swaps in the new <title>, so a view sent at once would be
   filed under the title of the page before. Sending it once the title has changed keeps them apart. A new path or
@@ -70,6 +81,7 @@ export function usePageViews(): void {
             page_title: title,
             page_location: location.href,
             page_type: page.page_type,
+            page_slug: page.entry?.id ?? "",
             landing_page: session.landingPage,
             referrer_source: referrerSource,
             ...utm,
@@ -78,6 +90,21 @@ export function usePageViews(): void {
           },
           consentStatus
         );
+
+        // Its own event rather than a filtered page view, so the reading funnel starts from a single named step.
+        if (page.entry) {
+          mixpanelTrack(
+            "entry_opened",
+            {
+              entry_id: page.entry.id,
+              entry_title: page.entry.title,
+              content_type: page.entry.type,
+              content_source: CONTENT_SOURCES[referrerSource],
+              ...contentParams
+            },
+            { status: consentStatus }
+          );
+        }
       });
     }
 
