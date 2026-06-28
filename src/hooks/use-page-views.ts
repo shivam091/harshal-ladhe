@@ -12,6 +12,17 @@ import { mayTrack, mixpanelPageView, mixpanelRegister, mixpanelTrack } from "@/l
 // Long enough for streamed metadata to land, short enough that a page whose title really doesn't change still counts.
 const TITLE_WAIT_MS = 1000;
 
+// Reads as how the entry was reached, so a click from another entry shows as "internal_link" rather than a channel.
+const CONTENT_SOURCES: Record<TrafficSource, string> = {
+  internal: "internal_link",
+  search: "organic_search",
+  social: "social",
+  ai: "ai",
+  email: "email",
+  referral: "referral",
+  direct: "direct"
+};
+
 /*
   A client-side navigation changes the URL before Next.js swaps in the new <title>, so a view sent at once would be
   filed under the title of the page before. Sending it once the title has changed keeps them apart. Only a new path is
@@ -40,10 +51,8 @@ export function usePageViews(): void {
   useEffect(() => {
     // The page before is gone, so accepting now mustn't count it.
     heldView.current = null;
-    // Kept from the start, since the reader may be on another page by the time consent or the SDK is ready. Without the
-    // fragment, so one page isn't split across its anchors in reports.
-    const location = new URL(window.location.href);
-    location.hash = "";
+    // Kept from the start, since the reader may be on another page by the time consent or the SDK is ready.
+    const { href, pathname: urlPath, search: urlSearch } = window.location;
 
     function send(title: string | null): void {
       const contentParams = getContentParams(pathname);
@@ -62,44 +71,63 @@ export function usePageViews(): void {
           page.page_type === "contact" ? undefined : { id: page.page_id, type: page.page_type }
         );
         landingSource.current = null;
-        // On every later event, so any report can be split by session or by the channel that started it.
+        // On every later event, so any report can be split by session or by the channel that started it; registered
+        // before session_started, so that carries them too. The page view's utm_* carry the campaign.
         mixpanelRegister({ session_id: session.id, initial_source: session.source, consent_status: consentStatus });
 
         if (isNew) {
           mixpanelTrack(
             "session_started",
             {
-              session_id: session.id,
               first_landing_page: session.landingPage,
-              initial_source: session.source,
               initial_medium: session.medium,
-              initial_campaign: session.campaign,
-              utm_source: utm.utm_source
+              initial_campaign: session.campaign
             },
             { status: consentStatus }
           );
         }
 
+        /*
+          The title, the URL and the content params are sent although Mixpanel would add them itself, because it reads
+          them late and would describe the next page to a reader who has moved on. The status is sent rather than left
+          to the super property, which may not be registered yet on the first page.
+        */
         mixpanelPageView(
           {
-            page_title: title,
-            page_location: location.href,
+            ...contentParams,
+            $current_url: href,
+            current_url_path: urlPath,
+            current_url_search: urlSearch,
+            current_page_title: title,
             page_type: page.page_type,
-            landing_page: session.landingPage,
             referrer_source: referrerSource,
             ...utm,
-            ...contentParams,
             consent_status: consentStatus
           },
           consentStatus
         );
+
+        // Its own event rather than a filtered page view, so the reading funnel starts from a single named step.
+        if (page.entry) {
+          mixpanelTrack(
+            "entry_opened",
+            {
+              ...contentParams,
+              $current_url: href,
+              entry_id: page.entry.id,
+              entry_title: page.entry.title,
+              content_source: CONTENT_SOURCES[referrerSource]
+            },
+            { status: consentStatus }
+          );
+        }
       }
 
       // Resolved first so the first page of a visit carries the reader's real status, not a guess made before the
       // region answer arrived; and so no session id is stored for a reader who said no.
       resolveConsentStatus().then((consentStatus) => {
         if (mayTrack(consentStatus)) sendView(consentStatus);
-        else if (window.location.pathname === location.pathname) heldView.current = sendView;
+        else if (window.location.pathname === urlPath) heldView.current = sendView;
       });
     }
 
@@ -126,7 +154,7 @@ export function usePageViews(): void {
     // Left running after the timeout, so a title that lands late isn't mistaken for the next page's.
     const observer = new MutationObserver(() => {
       // The next page's title can arrive before this effect is cleaned up, and isn't this page's to send.
-      if (window.location.pathname !== location.pathname || !hasNewTitle()) return;
+      if (window.location.pathname !== urlPath || !hasNewTitle()) return;
       observer.disconnect();
       previousTitle.current = document.title;
       finish(document.title);
@@ -136,7 +164,7 @@ export function usePageViews(): void {
 
     // A reader who leaves before the title lands was still here; the tab may hold another page's title by now.
     function finishEarly(): void {
-      finish(null);
+      finish(getPageInfo(pathname).entry?.title ?? null);
     }
     function onVisibilityChange(): void {
       if (document.visibilityState === "hidden") finishEarly();
