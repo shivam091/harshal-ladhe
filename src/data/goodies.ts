@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { IconBoopProps, IconName } from "@/icons/icons";
 import type { ChangelogEntry } from "@/components/Changelog/Changelog.types";
 import type { GoodieMetadataImage } from "@/utils/goodie-metadata";
+import IconCodeBlock from "@/icons/IconCodeBlock";
 
 // Every goodie is a card linking to a section, so each needs an icon, a blurb, and a route.
 export interface Goodie {
@@ -22,6 +23,13 @@ export interface Goodie {
 
 // Hand-curated rather than derived so the page controls order and wording.
 export const goodies: Goodie[] = [
+  {
+    name: "Snippets",
+    description: "Concise code fragments to solve discrete challenges.",
+    icon: "codeBlock",
+    iconComponent: IconCodeBlock,
+    href: "/snippets"
+  }
 ];
 
 // Only the /goodie/<slug> entries have a detail page of their own; the rest link to other sections.
