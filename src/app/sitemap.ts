@@ -4,6 +4,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { join } from "node:path";
 import { gitLastModified } from "@/lib/git-dates.mjs";
+import { getSortedGoodies } from "@/lib/goodies";
 
 // Required for `output: "export"` — tells Next.js this route is fully static.
 export const dynamic = "force-static";
@@ -21,6 +22,15 @@ const APP_DIR = join(process.cwd(), "src", "app");
 function pageDate(relativePath: string): Date {
   const raw = gitLastModified(join(APP_DIR, relativePath));
   return raw ? new Date(raw) : new Date();
+}
+
+/*
+  Pages render covers through next/image's optimiser URL, so listing the original file here points Google at the
+  clean address and ties each image to its page. Spread in only when an entry has one, so pages without a cover never
+  emit an empty <image:image>.
+*/
+function coverImages(image?: { path: string }): Pick<MetadataRoute.Sitemap[number], "images"> {
+  return image ? { images: [new URL(image.path, base).href] } : {};
 }
 
 /*
@@ -64,11 +74,27 @@ const staticPages: MetadataRoute.Sitemap = [
     lastModified: pageDate("(site)/(internal)/code-of-conduct/page.mdx"),
     changeFrequency: "yearly",
     priority: 0.3
-  }
+  },
+  {
+    url: `${base}/goodies`,
+    lastModified: pageDate("(site)/(internal)/goodies/page.tsx"),
+    changeFrequency: "weekly",
+    priority: 0.9
+  },
 ];
+
+// Detail pages only, so the /goodies index isn't listed twice.
+const goodiePages: MetadataRoute.Sitemap = getSortedGoodies().map(({ slug, lastModifiedAt, image }) => ({
+  url: `${base}/goodie/${slug}`,
+  lastModified: lastModifiedAt ? new Date(lastModifiedAt) : new Date(),
+  changeFrequency: "monthly" as const,
+  priority: 0.7,
+  ...coverImages(image)
+}));
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...staticPages
+    ...staticPages,
+    ...goodiePages
   ];
 }
