@@ -21,8 +21,9 @@ const PROFILE_TYPES = new Map<string, ContactLinkType>(
     .map((link) => [linkKey(new URL(link.href)), link.type as ContactLinkType])
 );
 
-// Coarser than PageType, so contacts can be credited to the goodies or the home page in one breakdown.
+// Coarser than PageType, so contacts can be credited to reading, the goodies or the home page in one breakdown.
 const CONTENT_SOURCES: Record<PageType, string> = {
+  snippet: "post",
   portfolio_index: "project",
   home: "landing_page",
   contact: "other",
