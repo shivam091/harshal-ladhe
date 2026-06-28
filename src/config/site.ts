@@ -44,7 +44,10 @@ export const siteConfig = {
   analytics: {
     // Share of Mixpanel visits recorded for session replay and heatmaps; lowered if the plan's monthly replay allowance runs out.
     mixpanelReplayPercent: 100
-  }
+  },
+
+  // Site-wide switch so the decorative hit counter can be dropped without touching page layouts.
+  hitCounter: true
 };
 
 // Derived from the object so the type can never drift from the actual config.
