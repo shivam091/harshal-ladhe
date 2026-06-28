@@ -24,7 +24,7 @@ export type ContentParams = {
 
 const NONE = "(none)";
 
-const LISTING_PATTERN = /^\/$/;
+const LISTING_PATTERN = /^\/(goodies)?$/;
 
 // Path-derived rather than passed from each page, so client-side navigations can be tagged without the page's help.
 export function getContentParams(pathname: string): ContentParams {
@@ -33,8 +33,8 @@ export function getContentParams(pathname: string): ContentParams {
   return { content_group: LISTING_PATTERN.test(path) ? "listing" : "page", content_category: NONE, content_tags: NONE };
 }
 
-// Wider than ContentGroup, so home and contact can be told apart from other pages in reports.
-export type PageType = "home" | "contact" | "listing" | "other";
+// Wider than ContentGroup, so home, contact and the goodies index can be told apart from other pages in reports.
+export type PageType = "home" | "contact" | "portfolio_index" | "listing" | "other";
 
 // Resolved once per page so every event from it names the page the same way.
 export type PageInfo = {
@@ -49,5 +49,6 @@ export function getPageInfo(pathname: string): PageInfo {
 
   if (path === "/") return { page_type: "home", page_id: "home" };
   if (path === "/contact") return { page_type: "contact", page_id: "contact" };
+  if (path === "/goodies") return { page_type: "portfolio_index", page_id: "goodies" };
   return { page_type: LISTING_PATTERN.test(path) ? "listing" : "other", page_id: path };
 }
