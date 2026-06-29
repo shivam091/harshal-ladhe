@@ -3,6 +3,7 @@ import type { IconBoopProps, IconName } from "@/icons/icons";
 import type { ChangelogEntry } from "@/components/Changelog/Changelog.types";
 import type { GoodieMetadataImage } from "@/utils/goodie-metadata";
 import IconCodeBlock from "@/icons/IconCodeBlock";
+import IconBulb from "@/icons/IconBulb";
 
 // Every goodie is a card linking to a section, so each needs an icon, a blurb, and a route.
 export interface Goodie {
@@ -29,7 +30,14 @@ export const goodies: Goodie[] = [
     icon: "codeBlock",
     iconComponent: IconCodeBlock,
     href: "/snippets"
-  }
+  },
+  {
+    name: "Tutorials",
+    description: "In-depth, step-by-step guides for building things from scratch.",
+    icon: "bulb",
+    iconComponent: IconBulb,
+    href: "/tutorials"
+  },
 ];
 
 // Only the /goodie/<slug> entries have a detail page of their own; the rest link to other sections.

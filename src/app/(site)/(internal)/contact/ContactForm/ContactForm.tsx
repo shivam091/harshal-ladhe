@@ -45,7 +45,7 @@ function trackForm(name: string, fromEntry: boolean, params: Record<string, stri
 }
 
 // Page types whose id is an entry's slug, the only pages a contact can be credited to by slug.
-const ENTRY_TYPES = new Set(["snippet"]);
+const ENTRY_TYPES = new Set(["tutorial", "snippet"]);
 
 /*
   The page that led here and the channel that started the visit, read from the session rather than the referrer,
