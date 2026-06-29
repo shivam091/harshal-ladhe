@@ -4,6 +4,7 @@ import { MotionConfig } from "motion/react";
 import { siteConfig } from "@/config/site";
 import SkipLink from "@/components/SkipLink";
 import ScrollToTop from "@/components/ScrollToTop";
+import BreadcrumbsJsonLd from "@/components/BreadcrumbsJsonLd";
 import { ThemeProvider } from "@/context/ThemeContext";
 import AnalyticsProvider from "@/components/AnalyticsProvider";
 import ConsentBanner from "@/components/ConsentBanner";
@@ -110,6 +111,7 @@ export default function RootLayout({
         </head>
         <body>
 
+          <BreadcrumbsJsonLd />
           <SkipLink />
 
           {/*
