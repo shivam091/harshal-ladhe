@@ -23,6 +23,7 @@ const PROFILE_TYPES = new Map<string, ContactLinkType>(
 
 // Coarser than PageType, so contacts can be credited to reading, the goodies or the home page in one breakdown.
 const CONTENT_SOURCES: Record<PageType, string> = {
+  tutorial: "post",
   snippet: "post",
   portfolio_index: "project",
   home: "landing_page",
