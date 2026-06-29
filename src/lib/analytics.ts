@@ -1,3 +1,4 @@
+import { getTutorialBySlug } from "@/data/tutorials";
 import { getSnippetBySlug } from "@/data/snippets";
 import { readConsentStatus } from "@/lib/consent";
 import { mixpanelTrack } from "@/lib/mixpanel";
@@ -15,7 +16,7 @@ export function trackEvent(name: string, params: EventParams = {}): void {
   mixpanelTrack(name, { consent_status: status, ...params }, { status });
 }
 
-export type ContentGroup = "snippet" | "listing" | "page";
+export type ContentGroup = "tutorial" | "snippet" | "listing" | "page";
 
 export type ContentParams = {
   content_group: ContentGroup;
@@ -28,7 +29,7 @@ const MAX_TAGS_LENGTH = 100;
 
 const NONE = "(none)";
 
-const LISTING_PATTERN = /^\/(snippets|goodies)?$/;
+const LISTING_PATTERN = /^\/(tutorials|snippets|goodies)?$/;
 
 function joinTags(tags: string[]): string {
   let joined = "";
@@ -45,6 +46,11 @@ export function getContentParams(pathname: string): ContentParams {
   const path = pathname.replace(/\/$/, "") || "/";
   const [, segment, first] = path.split("/");
 
+  if (segment === "tutorial" && first) {
+    const tutorial = getTutorialBySlug(first);
+    if (tutorial) return { content_group: "tutorial", content_category: NONE, content_tags: joinTags(tutorial.tags) };
+  }
+
   if (segment === "snippet" && first) {
     const snippet = getSnippetBySlug(first);
     if (snippet) return { content_group: "snippet", content_category: NONE, content_tags: joinTags(snippet.tags) };
@@ -54,10 +60,10 @@ export function getContentParams(pathname: string): ContentParams {
 }
 
 // Wider than ContentGroup, so home, contact and the goodies index can be told apart from other pages in reports.
-export type PageType = "home" | "snippet" | "contact" | "portfolio_index" | "listing" | "other";
+export type PageType = "home" | "tutorial" | "snippet" | "contact" | "portfolio_index" | "listing" | "other";
 
-// Snippets, the pages with prose to read, so the only ones with reading events.
-export type ReadableEntry = { id: string; title: string; type: "snippet" };
+// A tutorial or snippet: the pages with prose to read, so the only ones with reading events.
+export type ReadableEntry = { id: string; title: string; type: "tutorial" | "snippet" };
 
 // Resolved once per page so every event from it names the page the same way.
 export type PageInfo = {
@@ -73,6 +79,7 @@ const MAX_TITLE_LENGTH = 80;
 // Looked up by route, so a path that only looks like an entry (a removed entry) isn't reported as one.
 function findEntry(segment: string | undefined, first: string | undefined): ReadableEntry | undefined {
   const [slug, type, found] =
+    segment === "tutorial" && first ? [first, "tutorial" as const, getTutorialBySlug(first)] :
     segment === "snippet" && first ? [first, "snippet" as const, getSnippetBySlug(first)] :
     [];
   if (!slug || !type || !found) return undefined;
