@@ -1,6 +1,7 @@
 import { getPostBySlug } from "@/data/posts";
 import { getTutorialBySlug } from "@/data/tutorials";
 import { getSnippetBySlug } from "@/data/snippets";
+import { getSeriesBySlug } from "@/data/series";
 import { getPostCategorySlug } from "@/utils/post-url";
 import { readConsentStatus } from "@/lib/consent";
 import { mixpanelTrack } from "@/lib/mixpanel";
@@ -18,7 +19,7 @@ export function trackEvent(name: string, params: EventParams = {}): void {
   mixpanelTrack(name, { consent_status: status, ...params }, { status });
 }
 
-export type ContentGroup = "post" | "tutorial" | "snippet" | "listing" | "page";
+export type ContentGroup = "post" | "tutorial" | "snippet" | "series" | "listing" | "page";
 
 export type ContentParams = {
   content_group: ContentGroup;
@@ -31,7 +32,7 @@ const MAX_TAGS_LENGTH = 100;
 
 const NONE = "(none)";
 
-const LISTING_PATTERN = /^\/(posts|tutorials|snippets|goodies)?$/;
+const LISTING_PATTERN = /^\/(posts|tutorials|snippets|series|goodies)?$/;
 
 function joinTags(tags: string[]): string {
   let joined = "";
@@ -65,11 +66,15 @@ export function getContentParams(pathname: string): ContentParams {
     if (snippet) return { content_group: "snippet", content_category: NONE, content_tags: joinTags(snippet.tags) };
   }
 
+  if (segment === "series" && first && getSeriesBySlug(first)) {
+    return { content_group: "series", content_category: NONE, content_tags: NONE };
+  }
+
   return { content_group: LISTING_PATTERN.test(path) ? "listing" : "page", content_category: NONE, content_tags: NONE };
 }
 
 // Wider than ContentGroup, so home, contact and the goodies index can be told apart from other pages in reports.
-export type PageType = "home" | "post" | "tutorial" | "snippet" | "contact" | "portfolio_index" | "listing" | "other";
+export type PageType = "home" | "post" | "tutorial" | "snippet" | "series" | "contact" | "portfolio_index" | "listing" | "other";
 
 // A post, tutorial or snippet: the pages with prose to read, so the only ones with reading events.
 export type ReadableEntry = { id: string; title: string; type: "post" | "tutorial" | "snippet" };
@@ -107,5 +112,6 @@ export function getPageInfo(pathname: string): PageInfo {
   if (path === "/") return { page_type: "home", page_id: "home" };
   if (path === "/contact") return { page_type: "contact", page_id: "contact" };
   if (path === "/goodies") return { page_type: "portfolio_index", page_id: "goodies" };
+  if (segment === "series" && first && getSeriesBySlug(first)) return { page_type: "series", page_id: first };
   return { page_type: LISTING_PATTERN.test(path) ? "listing" : "other", page_id: path };
 }

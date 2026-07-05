@@ -6,10 +6,12 @@ import { join } from "node:path";
 import { snippets } from "@/data/snippets";
 import { getSnippetDates } from "@/lib/snippets";
 import { gitLastModified } from "@/lib/git-dates.mjs";
+import { getSeriesDates } from "@/lib/series";
 import { tutorials } from "@/data/tutorials";
 import { getTutorialDates } from "@/lib/tutorials";
 import { getSortedPosts } from "@/lib/posts";
 import { getPostUrl } from "@/utils/post-url";
+import { getSortedSeries } from "@/data/series";
 import { getSortedGoodies } from "@/lib/goodies";
 
 // Required for `output: "export"` — tells Next.js this route is fully static.
@@ -104,6 +106,12 @@ const staticPages: MetadataRoute.Sitemap = [
     lastModified: pageDate("(site)/(internal)/posts/page.tsx"),
     changeFrequency: "weekly",
     priority: 0.9
+  },
+  {
+    url: `${base}/series`,
+    lastModified: pageDate("(site)/(internal)/series/page.tsx"),
+    changeFrequency: "weekly",
+    priority: 0.9
   }
 ];
 
@@ -148,6 +156,18 @@ const postPages: MetadataRoute.Sitemap = getSortedPosts().map((post) => ({
   ...coverImages(post.image)
 }));
 
+// Detail pages only, so the index isn't listed twice.
+const seriesPages: MetadataRoute.Sitemap = getSortedSeries().map(({ slug, image }) => {
+  const { lastModifiedAt } = getSeriesDates(slug);
+  return {
+    url: `${base}/series/${slug}`,
+    lastModified: lastModifiedAt ? new Date(lastModifiedAt) : new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+    ...coverImages(image)
+  };
+});
+
 // Detail pages only, so the /goodies index isn't listed twice.
 const goodiePages: MetadataRoute.Sitemap = getSortedGoodies().map(({ slug, lastModifiedAt, image }) => ({
   url: `${base}/goodie/${slug}`,
@@ -163,6 +183,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...snippetPages,
     ...tutorialPages,
     ...postPages,
+    ...seriesPages,
     ...goodiePages
   ];
 }
