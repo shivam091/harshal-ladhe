@@ -28,6 +28,7 @@ const CONTENT_SOURCES: Record<PageType, string> = {
   snippet: "post",
   portfolio_index: "project",
   home: "landing_page",
+  series: "other",
   contact: "other",
   listing: "other",
   other: "other"
