@@ -1,5 +1,7 @@
+import { getPostBySlug } from "@/data/posts";
 import { getTutorialBySlug } from "@/data/tutorials";
 import { getSnippetBySlug } from "@/data/snippets";
+import { getPostCategorySlug } from "@/utils/post-url";
 import { readConsentStatus } from "@/lib/consent";
 import { mixpanelTrack } from "@/lib/mixpanel";
 
@@ -16,7 +18,7 @@ export function trackEvent(name: string, params: EventParams = {}): void {
   mixpanelTrack(name, { consent_status: status, ...params }, { status });
 }
 
-export type ContentGroup = "tutorial" | "snippet" | "listing" | "page";
+export type ContentGroup = "post" | "tutorial" | "snippet" | "listing" | "page";
 
 export type ContentParams = {
   content_group: ContentGroup;
@@ -29,7 +31,7 @@ const MAX_TAGS_LENGTH = 100;
 
 const NONE = "(none)";
 
-const LISTING_PATTERN = /^\/(tutorials|snippets|goodies)?$/;
+const LISTING_PATTERN = /^\/(posts|tutorials|snippets|goodies)?$/;
 
 function joinTags(tags: string[]): string {
   let joined = "";
@@ -44,7 +46,14 @@ function joinTags(tags: string[]): string {
 // Path-derived rather than passed from each page, so client-side navigations can be tagged without the page's help.
 export function getContentParams(pathname: string): ContentParams {
   const path = pathname.replace(/\/$/, "") || "/";
-  const [, segment, first] = path.split("/");
+  const [, segment, first, second] = path.split("/");
+
+  if (segment === "post" && second) {
+    const post = getPostBySlug(second);
+    if (post) {
+      return { content_group: "post", content_category: getPostCategorySlug(post.category), content_tags: joinTags(post.tags) };
+    }
+  }
 
   if (segment === "tutorial" && first) {
     const tutorial = getTutorialBySlug(first);
@@ -60,10 +69,10 @@ export function getContentParams(pathname: string): ContentParams {
 }
 
 // Wider than ContentGroup, so home, contact and the goodies index can be told apart from other pages in reports.
-export type PageType = "home" | "tutorial" | "snippet" | "contact" | "portfolio_index" | "listing" | "other";
+export type PageType = "home" | "post" | "tutorial" | "snippet" | "contact" | "portfolio_index" | "listing" | "other";
 
-// A tutorial or snippet: the pages with prose to read, so the only ones with reading events.
-export type ReadableEntry = { id: string; title: string; type: "tutorial" | "snippet" };
+// A post, tutorial or snippet: the pages with prose to read, so the only ones with reading events.
+export type ReadableEntry = { id: string; title: string; type: "post" | "tutorial" | "snippet" };
 
 // Resolved once per page so every event from it names the page the same way.
 export type PageInfo = {
@@ -76,9 +85,10 @@ export type PageInfo = {
 // A title longer than this crowds a dashboard row without telling the entries apart any better.
 const MAX_TITLE_LENGTH = 80;
 
-// Looked up by route, so a path that only looks like an entry (a removed entry) isn't reported as one.
-function findEntry(segment: string | undefined, first: string | undefined): ReadableEntry | undefined {
+// Looked up by route, so a path that only looks like an entry (a removed post) isn't reported as one.
+function findEntry(segment: string | undefined, first: string | undefined, second: string | undefined): ReadableEntry | undefined {
   const [slug, type, found] =
+    segment === "post" && second ? [second, "post" as const, getPostBySlug(second)] :
     segment === "tutorial" && first ? [first, "tutorial" as const, getTutorialBySlug(first)] :
     segment === "snippet" && first ? [first, "snippet" as const, getSnippetBySlug(first)] :
     [];
@@ -89,9 +99,9 @@ function findEntry(segment: string | undefined, first: string | undefined): Read
 // Normalised the same way as getContentParams, so both agree on which page a path is.
 export function getPageInfo(pathname: string): PageInfo {
   const path = pathname.replace(/\/$/, "") || "/";
-  const [, segment, first] = path.split("/");
+  const [, segment, first, second] = path.split("/");
 
-  const entry = findEntry(segment, first);
+  const entry = findEntry(segment, first, second);
   if (entry) return { page_type: entry.type, page_id: entry.id, entry };
 
   if (path === "/") return { page_type: "home", page_id: "home" };
