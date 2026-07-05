@@ -11,7 +11,7 @@ import { PageTitle } from "@/components/PageHeading/PageHeading.styles";
    /goodie/ detail pages render theirs from the goodies registry (see
    (goodie)/layout.tsx) rather than the naive de-hyphenated pathname fallback below.
 */
-const SELF_TITLED_SEGMENTS: string[] = ["/snippet/", "/tutorial/", "/goodie/"];
+const SELF_TITLED_SEGMENTS: string[] = ["/snippet/", "/post/", "/tutorial/", "/goodie/"];
 
 /*
   Derived from the pathname so every page gets a heading without declaring one; self-titled
