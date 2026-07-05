@@ -7,6 +7,7 @@ import { snippets } from "@/data/snippets";
 import { getSnippetDates } from "@/lib/snippets";
 import { gitLastModified } from "@/lib/git-dates.mjs";
 import { getSeriesDates } from "@/lib/series";
+import { getAllTags } from "@/lib/tags";
 import { tutorials } from "@/data/tutorials";
 import { getTutorialDates } from "@/lib/tutorials";
 import { getSortedPosts } from "@/lib/posts";
@@ -112,6 +113,12 @@ const staticPages: MetadataRoute.Sitemap = [
     lastModified: pageDate("(site)/(internal)/series/page.tsx"),
     changeFrequency: "weekly",
     priority: 0.9
+  },
+  {
+    url: `${base}/tags`,
+    lastModified: pageDate("(site)/(internal)/tags/page.tsx"),
+    changeFrequency: "weekly",
+    priority: 0.9
   }
 ];
 
@@ -177,6 +184,14 @@ const goodiePages: MetadataRoute.Sitemap = getSortedGoodies().map(({ slug, lastM
   ...coverImages(image)
 }));
 
+// lastModified tracks the newest post carrying the tag, so crawlers revisit archives when they change.
+const tagPages: MetadataRoute.Sitemap = getAllTags().map(({ slug, lastModifiedAt }) => ({
+  url: `${base}/tag/${slug}`,
+  lastModified: lastModifiedAt ? new Date(lastModifiedAt) : new Date(),
+  changeFrequency: "weekly" as const,
+  priority: 0.7
+}));
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPages,
@@ -184,6 +199,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...tutorialPages,
     ...postPages,
     ...seriesPages,
-    ...goodiePages
+    ...goodiePages,
+    ...tagPages
   ];
 }
