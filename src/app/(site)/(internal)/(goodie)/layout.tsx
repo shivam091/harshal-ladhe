@@ -5,6 +5,7 @@ import { usePathname, notFound } from "next/navigation";
 import CoverImage from "@/components/CoverImage";
 import ShareBar from "@/components/ShareBar";
 import HitCounter from "@/components/HitCounter";
+import LikeButton from "@/components/LikeButton";
 import { siteConfig } from "@/config/site";
 import { PageTitle } from "@/components/PageHeading/PageHeading.styles";
 import { ContentHeader, ContentExcerpt } from "@/components/ContentLayout/ContentLayout.styles";
@@ -34,6 +35,7 @@ export default function GoodieLayout({ children }: { children: ReactNode }): JSX
       {children}
       <ShareBar title={goodie.name} contentLabel="goodie" />
       {siteConfig.hitCounter && <HitCounter />}
+      <LikeButton floating />
     </>
   );
 }
