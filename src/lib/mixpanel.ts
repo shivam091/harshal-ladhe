@@ -23,8 +23,7 @@ export function configureMixpanel(value: string | null): void {
   token = value;
 }
 
-// The same rule as gtag's storage: an answer of yes, or a region where nobody has to be asked; exported so session
-// storage waits for the same answer.
+// An answer of yes, or a region where nobody has to be asked; exported so session storage waits for the same answer.
 export function mayTrack(status: ConsentStatus): boolean {
   return status === "granted" || status === "default";
 }
@@ -45,8 +44,8 @@ function config(): Partial<Config> {
     // Off because usePageViews sends them once the new title is in, with the content params.
     track_pageview: false,
     /*
-      Only what GA can't see: rage and dead clicks. Plain clicks, inputs and submits are left off, since GA's own
-      click tracking and the explicit form events already count them; replay heatmaps still record clicks.
+      Only rage and dead clicks. Plain clicks, inputs and submits are left off, since the site's own events name the
+      clicks worth counting and the form events count submits; replay heatmaps still record every click.
     */
     autocapture: {
       pageview: false,
@@ -134,6 +133,12 @@ export function mixpanelPageView(properties: Dict, status: ConsentStatus): void 
   if (typeof window === "undefined" || !token || !mayTrack(status)) return;
   // Named apart from the SDK's $mp_web_page_view, which the heatmap sends and dropAutoPageView filters out.
   void load().then((mixpanel) => mixpanel?.track_pageview(properties, { event_name: "page_viewed" }));
+}
+
+// So a subscriber's later visits join one profile; a no-op unless Mixpanel is already tracking this reader.
+export function mixpanelIdentify(readerId: string): void {
+  if (!loading) return;
+  void loading.then((mixpanel) => mixpanel?.identify(readerId));
 }
 
 // Super properties ride on every later event, so each report can be split by them without each call repeating them.
