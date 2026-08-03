@@ -20,6 +20,7 @@ import RelatedContent from "@/components/RelatedContent";
 import HitCounter from "@/components/HitCounter";
 import TableOfContents from "@/components/TableOfContents";
 import LikeButton from "@/components/LikeButton";
+import NewsletterCallout from "@/components/NewsletterCallout";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import {
   Article,
@@ -73,6 +74,8 @@ export default function PostLayout({ children }: { children: ReactNode }): JSX.E
         </PostGrid>
 
         <PageSignOff showText metadata={post} />
+
+        <NewsletterCallout source="article_end" />
 
         {series && <SeriesPostNav series={series} />}
 
