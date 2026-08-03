@@ -46,7 +46,8 @@ export default function PageViewTracker(): null {
     // Captured before the skip below, so a visit that lands on an untracked page still keeps its source.
     if (landing === undefined) landing = readLanding();
 
-    if (!pathname) return;
+    // Unsubscribe links carry a subscriber's signed token, which has no place in page-view stats.
+    if (!pathname || pathname.startsWith("/unsubscribe/")) return;
 
     const source = landing ?? { referrer: "", internal: true };
     landing = null;

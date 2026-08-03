@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 import MDXImage from "@/components/MDXImage";
+import NewsletterCallout from "@/components/NewsletterCallout";
 import ConsentSettingsButton from "@/components/ConsentSettingsButton";
 import { PublishedAt, LastModifiedAt, ContentDates } from "@/components/ContentDates";
 import MDXHeadingAnchor from "@/components/MDXHeadingAnchor";
@@ -52,6 +53,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Warning: AsideWarning,
     Quote: AsideQuote,
     a: MDXLink,
+    NewsletterSignup: NewsletterCallout,
     ConsentSettingsButton,
     Sandbox,
     LikeButtonDemo,
