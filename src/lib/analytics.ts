@@ -5,6 +5,7 @@ import { getSeriesBySlug } from "@/data/series";
 import { getPostCategorySlug } from "@/utils/post-url";
 import { readConsentStatus } from "@/lib/consent";
 import { mixpanelTrack } from "@/lib/mixpanel";
+import type { PageType } from "@/constants/page-types";
 
 // Flat values only, so every property can be broken down by in Mixpanel's reports.
 export type EventParams = Record<string, string | number | boolean>;
@@ -73,8 +74,8 @@ export function getContentParams(pathname: string): ContentParams {
   return { content_group: LISTING_PATTERN.test(path) ? "listing" : "page", content_category: NONE, content_tags: NONE };
 }
 
-// Wider than ContentGroup, so home, contact and the goodies index can be told apart from other pages in reports.
-export type PageType = "home" | "post" | "tutorial" | "snippet" | "series" | "contact" | "portfolio_index" | "listing" | "other";
+// Re-exported so existing imports keep working; the list itself lives apart for routes that validate it.
+export type { PageType };
 
 // A post, tutorial or snippet: the pages with prose to read, so the only ones with reading events.
 export type ReadableEntry = { id: string; title: string; type: "post" | "tutorial" | "snippet" };
