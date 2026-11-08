@@ -1378,5 +1378,13 @@ export const tagMeta: Record<string, TagMeta> = {
   "time-zones": {
     title: "Time Zones and Daylight Saving Time",
     description: "Converting between IANA time zones and keeping date arithmetic correct across daylight saving time changes."
+  },
+  "memory-leaks": {
+    title: "Finding and Preventing Memory Leaks",
+    description: "Spotting and fixing leaks from forgotten listeners, timers, handles and closures in browser and Node.js code."
+  },
+  "abortcontroller": {
+    title: "AbortController and AbortSignal",
+    description: "Cancelling requests and tearing down listeners, timers and other work with `AbortController` and `AbortSignal`."
   }
 };
