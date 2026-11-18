@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { IconBoopProps, IconName } from "@/icons/icons";
 import type { ChangelogEntry } from "@/components/Changelog/Changelog.types";
 import type { GoodieMetadataImage } from "@/utils/goodie-metadata";
+import IconCron from "@/icons/IconCron";
 
 // Every goodie is a card linking to a section, so each needs an icon, a blurb, and a route.
 export interface Goodie {
@@ -32,6 +33,20 @@ export const goodies: Goodie[] = [
     icon: "bulb",
     href: "/tutorials"
   },
+  {
+    name: "Cron Expression Builder",
+    description: "Field-by-field cron builder — per-field mode widgets (or a raw Custom value) generate the 5-field string, invalid fields are flagged, a plain-English description reads it back, and a live next-5-runs preview with crontab/GitHub Actions/Kubernetes export.",
+    icon: "cron",
+    iconComponent: IconCron,
+    href: "/goodie/cron-expression-builder",
+    image: {
+      path: "/assets/img/goodies/cron-expression-builder/cover.png",
+      width: 1536,
+      height: 1024,
+      alt: "A modern dark-themed cover image for a Cron Expression Builder, featuring a visual cron schedule editor, live preview of upcoming run times, plain-English readout, presets, and export options for Crontab, GitHub Actions, and Kubernetes."
+    },
+    changelog: [{ date: "2026-10-05", change: "Initial publication." }]
+  }
 ];
 
 // Only the /goodie/<slug> entries have a detail page of their own; the rest link to other sections.
