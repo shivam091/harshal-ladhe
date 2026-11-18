@@ -3,6 +3,7 @@ import type { IconBoopProps, IconName } from "@/icons/icons";
 import type { ChangelogEntry } from "@/components/Changelog/Changelog.types";
 import type { GoodieMetadataImage } from "@/utils/goodie-metadata";
 import IconCron from "@/icons/IconCron";
+import IconRegex from "@/icons/IconRegex";
 
 // Every goodie is a card linking to a section, so each needs an icon, a blurb, and a route.
 export interface Goodie {
@@ -45,6 +46,14 @@ export const goodies: Goodie[] = [
       height: 1024,
       alt: "A modern dark-themed cover image for a Cron Expression Builder, featuring a visual cron schedule editor, live preview of upcoming run times, plain-English readout, presets, and export options for Crontab, GitHub Actions, and Kubernetes."
     },
+    changelog: [{ date: "2026-10-05", change: "Initial publication." }]
+  },
+  {
+    name: "Regex Tester",
+    description: "Live regex tester — matches highlight directly in your test string, numbered/named capture groups surface as their own tags, a plain-English explain panel reads the pattern back, and it exports to JavaScript/Ruby/Python/Java.",
+    icon: "regex",
+    iconComponent: IconRegex,
+    href: "/goodie/regex-tester",
     changelog: [{ date: "2026-10-05", change: "Initial publication." }]
   }
 ];
