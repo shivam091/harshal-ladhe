@@ -705,6 +705,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-11-28", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "iterator-chunking-includes-join",
+    title: "JavaScript Iterator `chunks()`, `windows()`, `includes()` and `join()`",
+    excerpt: "Group, window, search and join any iterator natively.",
+    description: "Use JavaScript's new iterator chunks(), windows(), includes() and join() for batching, moving averages and calendar rows, with edge cases and fallbacks.",
+    category: ["JavaScript"],
+    tags: ["javascript", "iterator-helpers", "iterators", "es2027", "ecmascript", "polyfills"],
+    image: {
+      path: "https://upw9bo4art0pzkyp.public.blob.vercel-storage.com/goodies/tutorials/iterator-chunking-includes-join/cover.png",
+      width: 1536,
+      height: 1024,
+      type: "image/png",
+      alt: "Cover titled JavaScript Iterator chunks() & windows(), with four panels: chunks(3) splitting the digits 0 to 9 into [0, 1, 2], [3, 4, 5], [6, 7, 8] and a leftover [9]; windows(3) sliding over the same digits as [0, 1, 2], [1, 2, 3], [2, 3, 4] for 8 windows from 10 values; includes(\"failed\") reading queued and running, matching failed and never reading the last queued; and join(\", \") turning css, javascript and html into one string.",
+      caption: "Chunks, windows, an includes() that stops at the first match, and a join() straight to a string."
+    },
+    changelog: [
+      { date: "2026-11-28", change: "Initial publication." }
+    ]
   }
 ];
 
