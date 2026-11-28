@@ -908,6 +908,8 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "An unfinished edition is a moving target, so this one took more reading than writing: TC39's finished proposals list and meeting notes to pin down what's really in ES2027, and the compatibility data behind every number in the support table. Temporal and using are the two I've waited on longest, and I hope the examples show why. I also cross-checked the edition boundaries against the ES2026 post, which is how Map upsert ended up there instead. I'll update this post once ES2027 is published. ⏳",
     changelog: [
+      { date: "2026-11-28", change: "Added cross-reference to tutorial 'JavaScript Iterator `chunks()`, `windows()`, `includes()` and `join()`'" },
+      { date: "2026-11-28", change: "Updated Safari support for explicit resource management, `Iterator.zip()`, `.chunks()`, `.windows()`, `.join()` and `.includes()` to the 27.3 beta" },
       { date: "2026-11-22", change: "Added cross-reference to post 'Trusted Types and `eval`: The Dynamic Code Brand Checks Proposal'" },
       { date: "2026-11-14", change: "Added cross-reference to snippet 'JavaScript Spin-Wait Lock with `Atomics.pause()`'" },
       { date: "2026-11-14", change: "Added cross-reference to post 'Backwards-Compatible JavaScript: Polyfills and Baseline'" },
