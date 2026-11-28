@@ -1239,6 +1239,10 @@ export const tagMeta: Record<string, TagMeta> = {
     title: "CSS Features to Watch in 2027",
     description: "CSS features most likely to become usable across browsers in 2027, based on current browser support and Interop commitments."
   },
+  "iterators": {
+    title: "JavaScript Iterators",
+    description: "The iterator protocol, hand-written iterators and the helpers on `Iterator.prototype` for working with sequences one value at a time."
+  },
   "es2027": {
     title: "Modern JavaScript Features of ES2027",
     description: "Language features headed for ECMAScript 2027, such as Temporal and explicit resource management, with browser support and fallbacks."
