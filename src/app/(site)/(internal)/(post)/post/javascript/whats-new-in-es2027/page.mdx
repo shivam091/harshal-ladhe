@@ -248,7 +248,7 @@ whose `suppressed` is the original error, so neither is lost:
 `}
 </CodeBlock>
 
-**Support:** Chrome and Edge 134, Firefox 141, Node 24. Safari has it in Technology Preview only. TypeScript has
+**Support:** Chrome and Edge 134, Firefox 141, Node 24. Safari has it in the 27.3 beta only. TypeScript has
 compiled `using` and `await using` since version 5.2, which is the practical route for code that must run in Safari
 today. TypeScript only rewrites the syntax, though: you still need runtime polyfills for `Symbol.dispose`,
 `Symbol.asyncDispose`, `DisposableStack` and `SuppressedError`, such as the ones in `core-js`.
@@ -330,7 +330,7 @@ lengths:
 
 For `zip()`, `padding` is an iterable with one value per input; for `zipKeyed()`, it's an object with the same keys.
 
-**Support:** Chrome and Edge 153, Firefox 148. Safari has it in Technology Preview only, and Node doesn't have it yet.
+**Support:** Chrome and Edge 153, Firefox 148. Safari has it in the 27.3 beta only, and Node doesn't have it yet.
 
 <RainbowDivider />
 
@@ -366,7 +366,7 @@ Pass `"allow-partial"` as the second argument to get a single, shorter window in
 `}
 </CodeBlock>
 
-**Support:** Firefox 154. Chrome doesn't have it yet, and Safari has it in Technology Preview only. This is the
+**Support:** Firefox 154. Chrome doesn't have it yet, and Safari has it in the 27.3 beta only. This is the
 least-supported feature on the list, so plan on a polyfill if you want it now.
 
 <RainbowDivider />
@@ -398,7 +398,10 @@ Like every iterator method, `includes()` consumes the iterator as it goes: it st
 it read along the way are gone. On an infinite iterator with no match, it never returns.
 
 **Support:** `join()` is in Chrome and Edge 153 and Firefox 154. `includes()` is in Chrome and Edge 154 and Firefox
-154. Safari has both in Technology Preview only.
+154. Safari has both in the 27.3 beta only.
+
+For batching, calendar rows, moving averages and fallbacks for all four methods, see
+[JavaScript Iterator `chunks()`, `windows()`, `includes()` and `join()`](/tutorial/iterator-chunking-includes-join).
 
 <RainbowDivider />
 
@@ -440,15 +443,15 @@ current engine.
 | Feature | Chrome / Edge | Firefox | Safari | Node |
 | --- | --- | --- | --- | --- |
 | Temporal | 144 | 139 | Technology Preview | 26 |
-| `using`, `await using`, `DisposableStack`, `SuppressedError` | 134 | 141 | Technology Preview | 24 |
-| `Iterator.zip()`, `Iterator.zipKeyed()` | 153 | 148 | Technology Preview | Not yet |
-| `.chunks()`, `.windows()` | Not yet | 154 | Technology Preview | Not yet |
-| `.join()` | 153 | 154 | Technology Preview | Not yet |
-| `.includes()` | 154 | 154 | Technology Preview | Not yet |
+| `using`, `await using`, `DisposableStack`, `SuppressedError` | 134 | 141 | 27.3 (beta) | 24 |
+| `Iterator.zip()`, `Iterator.zipKeyed()` | 153 | 148 | 27.3 (beta) | Not yet |
+| `.chunks()`, `.windows()` | Not yet | 154 | 27.3 (beta) | Not yet |
+| `.join()` | 153 | 154 | 27.3 (beta) | Not yet |
+| `.includes()` | 154 | 154 | 27.3 (beta) | Not yet |
 | `Atomics.pause()` | 133 | 137 | 18.4 | 24 |
 
 Versions are the first stable release with support, as of November 2026. The obvious pattern is Safari: most of
-ES2027 is waiting in Safari Technology Preview. Until it reaches a stable release, feature-detect, or use the
+ES2027 is in the Safari 27.3 beta, and Temporal is still in Technology Preview. Until they reach a stable release, feature-detect, or use the
 polyfills and TypeScript compilation mentioned above. [Backwards-Compatible JavaScript: Polyfills and Baseline](/post/javascript/backwards-compatible-javascript) explains how to choose between them.
 
 ### Feature Detection
