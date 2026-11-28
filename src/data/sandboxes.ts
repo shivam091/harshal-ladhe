@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "iterator-chunking-includes-join",
+    title: "Iterator Chunks, Windows, includes() and join() Playground",
+    description: "Type a list and a size to compare chunks() with windows(), switch windows() to \"allow-partial\", watch a moving average built from the windows, and see how many values includes() reads before it stops and what join() does with null and undefined, using each native method where the browser has it and a clearly labelled fallback where it doesn't.",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "dynamic-code-brand-checks-trusted-types",
     title: "Trusted Types and eval() Brand Check Playground",
     description: "Choose a snippet, how it reaches eval() or new Function() (plain string, TrustedScript or look-alike object) and which protections are on, then follow the brand check, default policy and script-src steps in a readout, with real checks of your browser's Trusted Types support.",
