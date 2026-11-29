@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "iterator-helpers-lazy-pipelines",
+    title: "Lazy Iterator Pipeline vs Eager Arrays",
+    description: "Run filter(), map() and take() lazily over an endless source and watch each value travel down the chain and the source close, then run the same steps as array methods and compare values read, callback calls and arrays created, or pull one value at a time with next().",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "css-scope-component-styles",
     title: "CSS @scope Playground",
     description: "Three theme cards nested light, dark, light: switch between descendant selectors, @scope, and @scope with a more specific dark rule to see scope proximity fix the innermost card and specificity override it again, then toggle a to (.content) limit to stop a profile card's styles leaking into its user bio.",
