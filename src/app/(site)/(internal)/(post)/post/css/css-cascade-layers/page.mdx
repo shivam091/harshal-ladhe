@@ -389,7 +389,9 @@ If two declarations tie on origin and importance, the next criteria are applied 
 2. **Inline styles** — a `style=""` attribute beats any selector-based rule, layered or not
 3. **Layer order** — the rules from steps 4 and 6 above
 4. **Specificity**
-5. **Order of appearance** — the later declaration wins
+5. **Scope proximity** — between two `@scope` rules, the one whose scoping root is nearer wins
+   ([details](/tutorial/css-scope-component-styles#scope-proximity-in-the-cascade))
+6. **Order of appearance** — the later declaration wins
 
 So layers come _after_ origin and importance and _before_ specificity. Two rules in the same layer — or both unlayered
 — still fall back to specificity, and then to source order, exactly as before. Layers change which rules get compared
@@ -677,6 +679,8 @@ on top. For that, see [Mastering CSS z-index](/post/css/css-z-index-and-stacking
   They solve different problems. `@layer` decides which _group_ of rules wins a conflict. `@scope` limits _where_ a
   set of selectors can match — inside a component, but not past a given inner boundary. They can be used together.
   `@scope` became usable in every engine in 2026; see [What's New in CSS in 2026](/post/css/whats-new-in-css-2026#scope).
+  For a full walkthrough, including `@scope` inside `@layer`, see
+  [CSS `@scope`: Component-Level Style Isolation](/tutorial/css-scope-component-styles).
 </Details>
 
 <Details summary="Can I put @layer inside a media query?">
