@@ -1,0 +1,334 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("css-scope-component-styles");
+
+## Introduction
+
+CSS selectors match anywhere in the document. A rule like `.card img` styles every image inside every card, including
+images in a nested card and in user content dropped into a card's body. Teams have worked around this with BEM naming,
+build tools that rewrite class names, or Shadow DOM.
+
+**`@scope`** handles it in plain CSS. It lets you say "these rules apply inside `.card`", and optionally "but stop at
+`.content`". It also adds **scope proximity** to the cascade, so when two scoped rules compete, the one whose root is
+closer to the element can win.
+
+<Info title="@scope and @layer solve different problems">
+  Cascade layers decide which *group* of rules wins a conflict. `@scope` decides *where* a set of selectors can match.
+  For layers themselves, see
+  [CSS Cascade Layers (`@layer`): End Specificity Wars in Large Codebases](/post/css/css-cascade-layers).
+</Info>
+
+<RainbowDivider />
+
+## Basic Usage
+
+<CodeBlock language="css">
+{`
+  @scope (.card) {
+    :scope {
+      padding: 1rem;
+      border: 1px solid #d4d4d8;
+    }
+
+    img {
+      border-radius: 50%;
+    }
+
+    > header { /* Only a header that is a direct child of the card */ }
+  }
+`}
+</CodeBlock>
+
+The selector in parentheses, the rule's _prelude_, picks the **scoping root**. Every element that matches `.card`
+starts its own scope, and the rules inside the block only match elements inside one of those scopes.
+
+- **`:scope`** matches the root itself, so the first rule styles the card element.
+- **Plain selectors are relative to the root.** `img` behaves like `:scope img`, an image anywhere inside the card.
+- **A leading combinator** changes that relationship: `> header` is a direct child of the card. The element a
+  selector targets must still be inside the scope, so `+ .card` (a sibling) never matches.
+
+Because of the implied `:scope`, `.dark-mode img` inside the block needs a `.dark-mode` element *inside* the card. To
+check an ancestor outside the root, place `:scope` yourself: `.dark-mode :scope img`.
+
+<RainbowDivider />
+
+## Scope Limits: Donut Scope
+
+A card often has a slot for content it doesn't own: a user's bio, a CMS-rendered body, or another component. Add a
+**scoping limit** with `to` so the card's rules don't reach into it:
+
+<CodeBlock language="css">
+{`
+  @scope (.card) to (.content) {
+    p {
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    a {
+      padding: 0.375rem 0.875rem;
+      border-radius: 999px;
+      background: indigo;
+      color: white;
+    }
+  }
+`}
+</CodeBlock>
+
+<CodeBlock language="html">
+{`
+  <article class="card">
+    <p>Profile</p>                <!-- in scope: uppercase -->
+    <a href="/follow">Follow</a>  <!-- in scope: pill button -->
+
+    <div class="content">         <!-- the limit: out of scope -->
+      <p>User bio with <a href="/x">a link</a>.</p>  <!-- out of scope: untouched -->
+    </div>
+  </article>
+`}
+</CodeBlock>
+
+The scope runs from the root down to any `.content` inside it and stops there: styled on the outside with a hole in
+the middle, hence **donut scope**.
+
+- **The limit element itself is excluded.** To keep `.content` in scope and exclude only what's inside it, write
+  `to (.content > *)`.
+- **A limit can use `:scope`.** `to (:scope > .content)` stops only at a `.content` that is a direct child of the card.
+
+Both the root and the limit accept selector lists, so `@scope (.card, .panel) to (.content, .embed)` is valid.
+
+<RainbowDivider />
+
+## The Root Adds No Specificity
+
+This is the biggest difference from nesting. A nested rule includes its parent's specificity; a scoped rule doesn't
+include the root's:
+
+<CodeBlock language="css">
+{`
+  /* Nesting: means "#hero img", specificity (1,0,1) */
+  #hero {
+    img { border-radius: 50%; }
+  }
+
+  /* @scope: specificity (0,0,1), the same as a bare img selector */
+  @scope (#hero) {
+    img { border-radius: 50%; }
+  }
+`}
+</CodeBlock>
+
+The root decides *where* a rule can match, not *how strongly*. Only an explicit `:scope` in the inner selector counts:
+`:scope img` is (0,1,1). The nesting selector `&` also matches the root, but with zero specificity, like
+`:where(:scope)`. For a refresher on how specificity is written, see
+[The Specificity Arms Race](/post/css/css-cascade-layers#the-specificity-arms-race).
+
+<RainbowDivider />
+
+## Scope Proximity in the Cascade
+
+When two declarations compete, the browser checks origin and importance, then context, the style attribute, cascade
+layers and specificity. **Scope proximity** comes next, followed only by order of appearance.
+
+So proximity only decides between declarations tied on everything above it, including specificity. When it applies,
+the declaration whose scoping root is the fewest steps up the tree wins. An unscoped rule counts as infinitely far
+away.
+
+<Warning title="Older articles may describe a different order">
+  Early drafts of the specification defined a "strong" proximity that ranked above specificity. It was removed, so a
+  scoped rule that loses to a more specific unscoped one is working as specified.
+</Warning>
+
+### The Nested-Theme Problem
+
+Themes nest: a dark panel inside a light page, with a light card inside that panel.
+
+<CodeBlock language="css">
+{`
+  .theme-light a { color: #1d4ed8; }
+  .theme-dark a  { color: #93c5fd; }
+`}
+</CodeBlock>
+
+<CodeBlock language="html">
+{`
+  <div class="theme-light">
+    <div class="theme-dark">
+      <div class="theme-light">
+        <a href="#">Which colour am I?</a>
+      </div>
+    </div>
+  </div>
+`}
+</CodeBlock>
+
+Both rules match with the same specificity, so the later one wins and the link gets the pale dark-theme colour on a
+light background. Reordering the rules just moves the bug to the opposite nesting. With `@scope`, the nearest theme
+wins:
+
+<CodeBlock language="css">
+{`
+  @scope (.theme-light) {
+    a { color: #1d4ed8; }
+  }
+
+  @scope (.theme-dark) {
+    a { color: #93c5fd; }
+  }
+`}
+</CodeBlock>
+
+The innermost `.theme-light` is one step above the link and `.theme-dark` is two, so the light rule wins, even though
+the dark block comes later. Proximity only works while the competing rules have equal specificity: a scoped `a.link`
+in the farther theme would still win. Use the same selectors in every theme.
+
+<RainbowDivider />
+
+## Try It Live
+
+The top demo nests three theme cards: light, dark, then light again. Switch between **descendant selectors**,
+**`@scope`** and **`@scope` with a more specific dark rule**, and the readout reports whether the innermost card keeps
+its light colours. In the bottom demo, tick the checkbox to add `to (.content)` and watch the card's styles stop
+leaking into the user-written bio.
+
+<Sandbox slug="css-scope-component-styles" defaultLayout="vertical" readOnly />
+
+<RainbowDivider />
+
+## Implicit Scope with an Inline `<style>`
+
+Leave out the prelude and `@scope` uses the **parent element of the `<style>` element** as its root:
+
+<CodeBlock language="html">
+{`
+  <section class="promo">
+    <style>
+      @scope {
+        :scope { padding: 2rem; background: #fef3c7; }
+        h2 { font-size: 2rem; }
+      }
+    </style>
+
+    <h2>Spring sale</h2>
+  </section>
+
+  <h2>This heading is outside the section and keeps its normal size</h2>
+`}
+</CodeBlock>
+
+This suits server-rendered fragments that ship their own styles: the CSS travels with the markup, can't affect the
+rest of the page, and needs no unique class name. `@scope to (.content) { ... }` adds a limit without a root selector.
+
+<RainbowDivider />
+
+## Using `@scope` Inside `@layer`
+
+The usual pattern is to put component scopes inside a components layer:
+
+<CodeBlock language="css">
+{`
+  @layer reset, base, components, utilities;
+
+  @layer components {
+    @scope (.card) to (.content) {
+      img { border-radius: 50%; }
+    }
+  }
+
+  @layer utilities {
+    .rounded-none { border-radius: 0; }
+  }
+`}
+</CodeBlock>
+
+Layers are checked before proximity, so `.rounded-none` in the later `utilities` layer beats the scoped `img` rule,
+however close its root is. Proximity only decides between scoped rules *within the same layer*.
+
+<RainbowDivider />
+
+## How It Compares
+
+| Approach | Stops styles leaking out | Stops styles leaking in | Needs a build step or JavaScript |
+| --- | --- | --- | --- |
+| BEM naming | By convention | By convention | No |
+| CSS Modules | Yes, unique class names | No | Yes, a bundler |
+| Shadow DOM | Yes | Yes, except inherited and custom properties | No with `<template shadowrootmode>`, otherwise JavaScript |
+| Cascade layers | No, they order rules but don't limit where they match | No | No |
+| `@scope` | Yes, inside the root and above the limit | No | No |
+
+`@scope` lets inner elements use short names like `.title` without BEM prefixes or a bundler, and adds donut limits
+and proximity that neither offers. Shadow DOM is stronger, since outer selectors can't reach in, but each component
+needs its own shadow root and global styles must be added again inside it.
+
+<RainbowDivider />
+
+## Browser Support and Fallbacks
+
+`@scope` is supported in Chrome and Edge 118, Firefox 146 and Safari 26.4. Safari first shipped it in 17.4, but 26.0
+to 26.3 didn't apply scoped rules to `<input>` and `<textarea>`, so treat 26.4 as complete.
+
+A browser without `@scope` drops the whole block. Keep the styles a component can't do without in ordinary rules and
+use `@scope` for refinements, or check `typeof CSSScopeRule !== "undefined"` in JavaScript to load a fallback. Avoid
+`@supports at-rule(@scope)`: `at-rule()` is newer than `@scope` itself, so it returns false in many browsers that
+support it.
+
+<RainbowDivider />
+
+## Common Pitfalls
+
+### 1. Forgetting That Inheritance Ignores the Limit
+
+A donut limit stops selectors from matching, not inheritance. If `:scope` sets `color` or `font-family` on the card,
+elements inside `.content` still inherit them. Set inherited properties on in-scope elements, or reset them on the
+limit element with an unscoped rule.
+
+### 2. Excluding the Limit Element by Accident
+
+`@scope (.card) to (.content) { .content { ... } }` never matches, because the limit is outside the scope. Use
+`to (.content > *)` if the limit element should still be styled.
+
+### 3. Adding `:scope` Everywhere
+
+`:scope img` is (0,1,1), while `img` alone is (0,0,1) and means the same thing. The extra specificity can break the
+equal-specificity setup proximity relies on. Use `:scope` only to target the root or anchor a combinator.
+
+### 4. Moving an Inline `<style>` Element
+
+With a prelude-less `@scope`, the root is the `<style>` element's parent. If a framework hoists it into `<head>`, the
+root becomes `<head>` and the rules match nothing on the page.
+
+<RainbowDivider />
+
+## Where Should You Use This?
+
+- Component styles with short class names (`.title`, `.meta`, `.actions`) that don't collide with other components
+- Cards, tabs and layouts with a slot for content you don't control
+- Nested themes, colour schemes or density modes, where the closest setting should win
+- Server-rendered fragments that carry their own `<style>` element
+
+**Reach for something else** when outside styles must not get in (Shadow DOM), when the problem is priority between
+whole groups of rules (`@layer`), or when a variant should follow a value set on a parent
+([container style queries](/tutorial/css-container-style-queries)).
+
+<RainbowDivider />
+
+## Frequently Asked Questions
+
+<Details summary="Is @scope the same as the old <style scoped> attribute?">
+  It covers the same idea, but the `scoped` attribute was removed from HTML before it was widely supported. A
+  prelude-less `@scope` inside a `<style>` element is the current way to get that behaviour.
+</Details>
+
+<Details summary="Can I nest @scope inside another @scope?">
+  Yes. The inner root is matched inside the outer scope, and it's the one used for proximity. One level plus a `to`
+  limit usually covers it.
+</Details>
+
+<RainbowDivider />
+
+## Key Takeaway
+
+`@scope` limits where selectors match: from a root, optionally down to a limit, with no extra specificity from the
+root. When scoped rules tie on layers and specificity, the nearest root wins, which fixes nested themes without
+specificity tricks. Together with `@layer`, it covers most of what naming conventions and CSS Modules used to do, in
+plain CSS.
