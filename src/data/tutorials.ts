@@ -744,6 +744,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-11-29", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "iterator-helpers-lazy-pipelines",
+    title: "Iterator Helpers: Lazy Pipelines over Any Iterator",
+    excerpt: "Map, filter and take over any iterator, lazily.",
+    description: "Use ES2025 iterator helpers (map, filter, take, drop, flatMap, reduce, Iterator.from) to build lazy pipelines over generators, Sets, Maps and infinite sequences.",
+    category: ["JavaScript"],
+    tags: ["javascript", "iterator-helpers", "lazy-evaluation", "generators", "es2025", "functional-programming", "polyfills"],
+    image: {
+      path: "/assets/img/goodies/tutorials/iterator-helpers-lazy-pipelines/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Iterator Helpers: Lazy Pipelines over Any Iterator', showing numbers flowing through filter, map and take to the result [4, 16]",
+      caption: "An endless generator through filter, map and take(2) to [4, 16], with less work than arrays and the source closed."
+    },
+    changelog: [
+      { date: "2026-11-29", change: "Initial publication." }
+    ]
   }
 ];
 
