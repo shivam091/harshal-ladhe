@@ -1358,5 +1358,13 @@ export const tagMeta: Record<string, TagMeta> = {
   "has-selector": {
     title: "All Content Tagged :has()",
     description: "All content tagged with the CSS :has() relational pseudo-class, for styling an element based on what it contains."
+  },
+  "lazy-evaluation": {
+    title: "Lazy Evaluation in JavaScript",
+    description: "Deferring work until a value is actually needed, with iterators, generators and iterator helpers, and when it saves time and memory compared with arrays."
+  },
+  "generators": {
+    title: "JavaScript Generators",
+    description: "Producing sequences on demand with `function*` and `yield`, including infinite sequences, cleanup in `finally` and the iterator protocol behind them."
   }
 };
