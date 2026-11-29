@@ -725,6 +725,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-11-28", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "css-scope-component-styles",
+    title: "CSS `@scope`: Component-Level Style Isolation",
+    excerpt: "Limit where selectors match, with donut scopes and proximity.",
+    description: "Use CSS @scope to keep component styles inside a root, stop them at a donut-scope limit, and let scope proximity fix nested themes.",
+    category: ["CSS"],
+    tags: ["css", "css-scope", "cascade-layers", "specificity", "css-architecture", "theming", "modern-css", "progressive-enhancement", "css-2026"],
+    image: {
+      path: "https://upw9bo4art0pzkyp.public.blob.vercel-storage.com/goodies/tutorials/css-scope-component-styles/cover.png",
+      width: 1536,
+      height: 1024,
+      type: "image/png",
+      alt: "CSS @scope tutorial cover: component-level style isolation with a donut scope that excludes a content slot, and scope proximity where the nearest root wins in nested themes",
+      caption: "A donut scope that stops at the content slot, and nested themes where the nearest root wins."
+    },
+    changelog: [
+      { date: "2026-11-29", change: "Initial publication." }
+    ]
   }
 ];
 
