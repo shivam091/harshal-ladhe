@@ -47,7 +47,8 @@ Two things matter for the rest of this tutorial:
 
 - **Helpers that return an iterator are lazy.** `filter()` and `map()` don't do anything until something asks for
   values, such as `toArray()`, a `for...of` loop or spreading. Each value goes through the whole chain before the next
-  one is read.
+  one is read. That's why `filter().take(n)` stops at the `n`th match, as shown in
+  [First N Matches from Any Iterable with `filter()` and `take()`](/snippet/iterator-take-first-n-matches).
 - **Helpers that return a single answer consume the iterator.** `reduce()`, `some()`, `find()` and `toArray()` read
   values until they have their answer. An iterator can only be read once, so after that it's used up.
 
