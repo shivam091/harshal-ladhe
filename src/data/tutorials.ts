@@ -723,6 +723,7 @@ export const tutorials: Tutorial[] = [
       caption: "Chunks, windows, an includes() that stops at the first match, and a join() straight to a string."
     },
     changelog: [
+      { date: "2026-12-01", change: "Added cross-reference to snippet 'First N Matches from Any Iterable with `filter()` and `take()`'" },
       { date: "2026-11-29", change: "Added cross-reference to tutorial 'Iterator Helpers: Lazy Pipelines over Any Iterator'" },
       { date: "2026-11-28", change: "Initial publication." }
     ]
