@@ -341,6 +341,29 @@ export const snippets: Snippet[] = [
     changelog: [
       { date: "2026-11-22", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "iterator-take-first-n-matches",
+    title: "First N Matches from Any Iterable with `filter()` and `take()`",
+    excerpt: "Get the first N matches and stop reading.",
+    description: "Return the first N matches from any iterable with Iterator.from(), filter() and take(), stopping as soon as it has enough, even on infinite sequences.",
+    link: {
+      label: "Read the full tutorial: Iterator Helpers: Lazy Pipelines over Any Iterator",
+      href: "/tutorial/iterator-helpers-lazy-pipelines"
+    },
+    category: ["JavaScript"],
+    tags: ["javascript", "iterator-helpers", "lazy-evaluation", "generators", "es2025", "polyfills"],
+    image: {
+      path: "https://upw9bo4art0pzkyp.public.blob.vercel-storage.com/goodies/snippets/iterator-take-first-n-matches/cover.png",
+      width: 1536,
+      height: 1024,
+      type: "image/png",
+      alt: "Cover for 'First N Matches from Any Iterable', showing filter().slice() checking every value while filter().take(3) stops at the third match.",
+      caption: "filter().take(3) stops at the third match after 3,000 checks, where filter().slice(0, 3) makes 1,000,000."
+    },
+    changelog: [
+      { date: "2026-12-01", change: "Initial publication." }
+    ]
   }
 ];
 
