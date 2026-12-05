@@ -7,7 +7,7 @@ export const siteConfig = {
   // Fuller bio for contexts with room to say more than the tagline.
   description: "I'm a software engineer, freelancer, and lifelong learner passionate about building clean, scalable web solutions. I contribute to open-source, embrace minimalism in code and life, and stay curious about emerging tech.",
   // Canonical origin so absolute URLs never depend on the request host or a preview deployment.
-  url: "https://harshal-ladhe.vercel.app",
+  url: "https://harshal-ladhe.in",
 
   // BCP-47 tag so screen readers and translators apply the right language rules.
   lang: "en",
@@ -21,7 +21,7 @@ export const siteConfig = {
     email: "harshal.ladhe.1@gmail.com",
     // Hosted externally so the PDF stays out of the repo and can be refreshed without a redeploy.
     resume: "https://upw9bo4art0pzkyp.public.blob.vercel-storage.com/resume.pdf",
-    url: "https://harshal-ladhe.vercel.app",
+    url: "https://harshal-ladhe.in",
     social: {
       github: "https://github.com/shivam091",
       linkedin: "https://www.linkedin.com/in/shivam091",

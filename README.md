@@ -2,7 +2,7 @@
 
 Personal portfolio and technical blog for Harshal V. LADHE — software engineer, freelancer, and open-source contributor. Built with the Next.js App Router, hand-rolled animations, and a theming system that respects user preference (system / light / dark / soft-dark).
 
-**Live:** [harshal-ladhe.vercel.app](https://harshal-ladhe.vercel.app)
+**Live:** [harshal-ladhe.in](https://harshal-ladhe.in)
 
 ## Tech Stack
 
@@ -34,6 +34,9 @@ Open [http://localhost:3000](http://localhost:3000) to view it locally.
 | `npm run build` | Production build                          |
 | `npm run start` | Serve the production build                |
 | `npm run lint`  | Run ESLint                                 |
+| `npm run cf:build`   | Build the Cloudflare Worker bundle (OpenNext) into `.open-next/` |
+| `npm run cf:preview` | Serve that bundle locally in the Workers runtime                 |
+| `npm run cf:deploy`  | Deploy that bundle to Cloudflare                                 |
 
 ## Project Structure
 
@@ -60,9 +63,13 @@ src/
 - **Styling split:** each component owns a colocated `*.styles.ts` file (Linaria `css`/`styled`, extracted to static CSS at build time — no runtime style injection). Design tokens, theme variables (light/dark/soft-dark), breakpoints, and shared `@keyframes` live once in `src/styles` (a 7-1-style Sass structure) and are consumed from component styles as CSS custom properties or bare keyframe names.
 - **Theming:** `ThemeContext` persists the chosen scheme to `localStorage` and reacts live to OS-level `prefers-color-scheme` changes when "system" is selected.
 - **Reduced motion:** animation hooks (`useBoop`, `useTransformBoop`) check `prefers-reduced-motion` and skip the animated transform entirely rather than just speeding it up.
-- **Git-dated content:** MDX pages don't hardcode a "last updated" date — a custom remark plugin (`src/lib/remark-git-dates.mjs`) reads it from git at build time. Vercel's build checkout has no `origin` remote configured, so `git fetch --unshallow` (the previous workaround, removed) always fails there; the project instead sets `VERCEL_DEEP_CLONE=true` in Vercel's Environment Variables settings so the initial checkout itself is a full clone.
+- **Git-dated content:** MDX pages don't hardcode a "last updated" date — a custom remark plugin (`src/lib/remark-git-dates.mjs`) reads it from git at build time. Cloudflare's build checkout is a shallow clone, which would date every page to the latest commit, so the build command runs `git fetch --unshallow` first to fetch the full history.
 - **Types:** no centralized `interfaces/`/`types/` folder — each component owns a colocated `*.types.ts` file for its prop interfaces and any component-scoped type aliases, alongside its `*.styles.ts`. Non-component code (hooks, data modules, route handlers, etc.) declares its own interfaces/types directly in the file that uses them.
 
 ## Deployment
 
-Deployed on [Vercel](https://vercel.com). Pushing to `main` triggers a production build.
+Deployed on [Cloudflare Workers](https://workers.cloudflare.com) through [OpenNext](https://opennext.js.org/cloudflare). Pushing to `main` triggers a production build with Workers Builds, whose build command is `git fetch --unshallow && npx opennextjs-cloudflare build` and deploy command is `npx opennextjs-cloudflare deploy`.
+
+Pages are served from their build-time prerender (`open-next.config.ts`), never rendered in the Worker, since rendering reads git history and the filesystem. Environment variables go in as Worker secrets (`npx wrangler secret put <NAME>`).
+
+The site's former address, `harshal-ladhe.vercel.app`, permanently redirects to [harshal-ladhe.in](https://harshal-ladhe.in) through `vercel.json`, which is the only thing that Vercel project still serves.

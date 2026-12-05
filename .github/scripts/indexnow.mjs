@@ -3,7 +3,7 @@
   submissions), replacing the sitemap ping Google and Bing retired in 2023. Reading lastmod from
   the deployed sitemap, rather than diffing files, keeps the URL rules in one place: sitemap.ts.
 */
-const SITE_URL = (process.env.SITE_URL || "https://harshal-ladhe.vercel.app").replace(/\/$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://harshal-ladhe.in").replace(/\/$/, "");
 const KEY = process.env.INDEXNOW_KEY;
 const SINCE = process.env.SINCE ? new Date(process.env.SINCE) : null;
 // The protocol's per-request ceiling.

@@ -27,11 +27,13 @@ const ENFORCED_CSP = [
 */
 const REPORT_ONLY_CSP = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/`,
+  // Cloudflare injects its Web Analytics beacon into every page at the edge, so its host has to be allowed here.
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://static.cloudflareinsights.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com https://www.google.com",
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws:" : ""} https://www.google.com/recaptcha/`,
+  // The injected beacon reports to cloudflareinsights.com rather than to this origin.
+  `connect-src 'self'${isDev ? " ws:" : ""} https://www.google.com/recaptcha/ https://cloudflareinsights.com`,
   "frame-src https://*.codesandbox.io https://*.csb.app https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
   // data: for Mixpanel's replay compressor, which falls back to a data: worker where a blob: one is refused.
   "worker-src 'self' blob: data:",
@@ -95,9 +97,9 @@ const MOVED_PAGES = {
 const nextConfig = {
   reactStrictMode: false,
   // Runs every <Link>/router navigation through the View Transitions API so <ViewTransition> boundaries can animate page swaps.
-  experimental: {
-    viewTransition: true,
-  },
+  // experimental: {
+  //   viewTransition: true,
+  // },
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   images: {
     remotePatterns: [

@@ -17,7 +17,7 @@ export default function SiteHeader(): JSX.Element {
         <LogoLink href="/" aria-label="Home">
           <Image
             className={logoImageClass}
-            src="https://upw9bo4art0pzkyp.public.blob.vercel-storage.com/hl-smiling-face.png"
+            src="/assets/img/hl-smiling-face.png"
             alt={siteConfig.author.name}
             width={48}
             height={48}

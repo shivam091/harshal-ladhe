@@ -7,7 +7,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "cf:build": "if [ \"$(git rev-parse --is-shallow-repository)\" = true ]; then git fetch --unshallow --quiet; fi && opennextjs-cloudflare build",
+    "cf:deploy": "opennextjs-cloudflare deploy",
+    "cf:preview": "opennextjs-cloudflare preview"
   },
   "dependencies": {
     "@codemirror/autocomplete": "6.20.3",
@@ -58,7 +61,8 @@
     "sass": "^1.99.0",
     "shiki": "^4.2.0",
     "typed.js": "^3.0.0",
-    "unified": "^11.0.5"
+    "unified": "^11.0.5",
+    "@opennextjs/cloudflare": "^1.0.0"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -66,6 +70,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "^16.2.6",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.171.0"
   }
 }
