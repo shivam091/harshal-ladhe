@@ -988,6 +988,27 @@ export const posts: Post[] = [
     changelog: [
       { date: "2026-11-27", change: "Initial publication" }
     ]
+  },
+  {
+    slug: "why-temporal-replaces-date",
+    title: "Why Temporal Replaces Date in JavaScript",
+    excerpt: "Date's worst bugs, and how Temporal fixes them.",
+    description: "Why JavaScript's Date causes off-by-one-day, DST and parsing bugs, how each Temporal type fixes one, and how to migrate from Date, Moment or date-fns.",
+    category: ["JavaScript"],
+    tags: ["javascript", "temporal", "date-time", "time-zones", "immutability", "es2027", "polyfills", "best-practices"],
+    image: {
+      path: "/assets/img/posts/javascript/why-temporal-replaces-date/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "A single overloaded JavaScript Date object splitting into Temporal's separate types, with the Date pitfalls it fixes: zero-based months, mutation, a birthday shown a day early and a reminder an hour late after a DST change.",
+      caption: "One Date doing every job, next to a Temporal type for each, and the bugs that disappear on the way."
+    },
+    toc: { maxLevel: 3 },
+    signoff: "I've lost more hours than I'd like to admit to birthdays showing a day early and reminders drifting an hour after the clocks changed, so tracing each of those bugs back to a specific `Date` design decision was oddly satisfying. Every example was checked against the real 2026 calendar, from New York's 8 March clock change to the 31 January month-end overflow, and pinning down which claims about Temporal's edition and browser support actually hold up took more digging than writing any single section. I hope the side-by-side fixes and the six migration steps make the move to Temporal feel like a series of small, safe changes rather than a rewrite. 🕰️",
+    changelog: [
+      { date: "2026-11-08", change: "Initial publication" }
+    ]
   }
 ];
 
