@@ -1,0 +1,163 @@
+import { buildSnippetMetadata } from "@/utils/snippet-metadata";
+
+export const metadata = buildSnippetMetadata("intl-durationformat");
+
+## Introduction
+
+Showing how long something took, such as a video, a workout or a build, used to mean gluing strings together:
+`h + "h " + m + "m"` in English, plus different plural rules and word order for every other language.
+
+**`Intl.DurationFormat`** does that for you. Give it `{ hours: 1, minutes: 46 }` and a locale, and it returns
+`"1 hour, 46 minutes"`, `"1 Stunde, 46 Minuten"` or `"1:46:00"`, depending on the style you pick. The helper below
+wraps it so you can pass a number of milliseconds straight in.
+
+<RainbowDivider />
+
+## The Code
+
+<CodeBlock language="js">
+{`
+  const formatters = new Map();
+
+  function formatDuration(ms, { locale, style = "short" } = {}) {
+    const total = Math.max(0, Math.round(ms / 1000));
+    const duration = {
+      hours: Math.floor(total / 3600),
+      minutes: Math.floor(total / 60) % 60,
+      seconds: total % 60
+    };
+
+    // Word styles format an all-zero duration as "", so always show the seconds for zero.
+    const options = total === 0 ? { style, secondsDisplay: "always" } : { style };
+    const key = \`\${locale}|\${style}|\${total === 0}\`;
+
+    if (!formatters.has(key)) formatters.set(key, new Intl.DurationFormat(locale, options));
+    return formatters.get(key).format(duration);
+  }
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## How It Works
+
+1. **Round to whole seconds**, then split into hours, minutes and seconds. `Intl.DurationFormat` never converts
+   between units itself, so `{ minutes: 90 }` would print as `"90 minutes"`, not `"1 hour, 30 minutes"`.
+2. **Zero units are hidden** in the word styles (`"long"`, `"short"` and `"narrow"`), so 2 hours prints as
+   `"2 hours"`, not `"2 hours, 0 minutes, 0 seconds"`. The `"digital"` style always shows hours, minutes and seconds.
+3. **A zero duration is the exception.** With every unit hidden, the word styles return an empty string, so the
+   helper sets `secondsDisplay: "always"` to get `"0 sec"` instead.
+4. **Formatters are cached** per locale and style. Creating one does the locale lookup, which is the slow part, so
+   it's worth doing once rather than on every render.
+5. **`locale` is optional.** Leave it out and the runtime uses the visitor's own language.
+
+<RainbowDivider />
+
+## Example Usage
+
+### The Four Styles
+
+<CodeBlock language="js">
+{`
+  const elapsed = 6_405_250; // 1 hour, 46 minutes and 45.25 seconds
+
+  formatDuration(elapsed, { locale: "en", style: "long" });    // "1 hour, 46 minutes, 45 seconds"
+  formatDuration(elapsed, { locale: "en", style: "short" });   // "1 hr, 46 min, 45 sec"
+  formatDuration(elapsed, { locale: "en", style: "narrow" });  // "1h 46m 45s"
+  formatDuration(elapsed, { locale: "en", style: "digital" }); // "1:46:45"
+`}
+</CodeBlock>
+
+### Other Languages
+
+The locale decides the words, the plurals and the "and" before the last unit. Even `"en"` and `"en-GB"` differ:
+
+<CodeBlock language="js">
+{`
+  formatDuration(elapsed, { locale: "en-GB" });                // "1 hr, 46 mins, 45 secs"
+  formatDuration(elapsed, { locale: "fr", style: "long" });    // "1 heure, 46 minutes et 45 secondes"
+  formatDuration(elapsed, { locale: "de", style: "long" });    // "1 Stunde, 46 Minuten und 45 Sekunden"
+  formatDuration(elapsed, { locale: "ja", style: "long" });    // "1 時間 46 分 45 秒"
+`}
+</CodeBlock>
+
+### Lap Times with Fractional Seconds
+
+For stopwatches and lap splits, pass milliseconds to the digital style and fix the number of decimals with
+`fractionalDigits` (0 to 9). Extra digits are cut off, not rounded:
+
+<CodeBlock language="js">
+{`
+  const lap = new Intl.DurationFormat("en", { style: "digital", fractionalDigits: 2 });
+
+  lap.format({ minutes: 3, seconds: 7, milliseconds: 456 }); // "0:03:07.45"
+`}
+</CodeBlock>
+
+### Per-Unit Options
+
+Each unit has its own style option, and a matching `*Display` option (`"auto"` or `"always"`) that controls whether
+a zero value is shown:
+
+<CodeBlock language="js">
+{`
+  new Intl.DurationFormat("en", { style: "digital", hours: "2-digit" })
+    .format({ hours: 1, minutes: 5, seconds: 9 }); // "01:05:09"
+
+  new Intl.DurationFormat("en", { style: "long", minutesDisplay: "always" })
+    .format({ hours: 2, seconds: 5 }); // "2 hours, 0 minutes, 5 seconds"
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Use Cases
+
+- **Media players:** video and podcast lengths in the digital style, `"1:46:45"`.
+- **Build and job dashboards:** `"2 min, 14 sec"` instead of `"134 s"`.
+- **Fitness and timers:** workout times and lap splits.
+- **Accessible labels:** a long-style string for `aria-label` next to a compact digital one on screen.
+
+<RainbowDivider />
+
+## Notes & Tips
+
+- **Browser support:** Chrome and Edge 129, Firefox 136, Safari 16.4 and Node.js 23. Check with
+  `typeof Intl.DurationFormat === "function"` and fall back to your own formatting where it's missing.
+- **Longer than a day:** the helper stops at hours, so 26 hours prints as `"26 hr"`. Add a `days` unit the same way
+  if you need one.
+- **Integers only:** `{ hours: 1.5 }` throws a `RangeError`. Split it into `{ hours: 1, minutes: 30 }` first.
+- **Plural keys:** `{ hour: 1 }` isn't recognised, and with no valid keys at all `format()` throws a `TypeError`.
+- **Negative values** must all share a sign, which is printed once: `{ hours: -1, minutes: -5 }` gives
+  `"-1 hr, 5 min"`. Mixing signs throws a `RangeError`. The helper clamps negatives to zero.
+- **Custom markup:** `formatToParts()` returns each number and label separately, for example to make the numbers bold.
+
+<RainbowDivider />
+
+## Frequently Asked Questions
+
+<Details summary="How is Intl.DurationFormat different from Intl.RelativeTimeFormat?">
+  `Intl.RelativeTimeFormat` describes a moment relative to now, like "in 3 days" or "2 hours ago", one unit at a time.
+  `Intl.DurationFormat` describes a length of time across several units, like "2 hours, 15 minutes", with no "ago" or
+  "in".
+</Details>
+
+<Details summary="Does it work with Temporal.Duration?">
+  Yes. `format()` accepts a `Temporal.Duration`, and Temporal can do the balancing for you:
+  `df.format(Temporal.Duration.from({ minutes: 90 }).round({ largestUnit: "hours" }))` gives `"1 hour, 30 minutes"`.
+  Temporal ships in Chrome and Edge 144, Firefox 139 and Node.js 26, but not yet in Safari.
+  The rest of the API is covered in [What's New in ES2027: Temporal, `using` and More](/post/javascript/whats-new-in-es2027#temporal).
+</Details>
+
+<Details summary="Is Intl.DurationFormat part of ES2025?">
+  Not quite. It's defined in ECMA-402, the separate Internationalization API standard, and was added in its 2025
+  edition, published alongside ES2025.
+</Details>
+
+<RainbowDivider />
+
+## Key Takeaway
+
+`Intl.DurationFormat` turns a duration object into a localised string in long, short, narrow or digital style. It
+formats exactly the units you give it, so split milliseconds into hours, minutes and seconds first, handle the empty
+string it returns for zero, and create each formatter once. The `formatDuration()` helper above does all three.
