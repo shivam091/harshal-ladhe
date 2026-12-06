@@ -364,6 +364,25 @@ export const snippets: Snippet[] = [
     changelog: [
       { date: "2026-12-01", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "intl-durationformat",
+    title: "Format Durations in JavaScript with `Intl.DurationFormat`",
+    excerpt: "Turn milliseconds into readable, localised durations in any language.",
+    description: "Turn milliseconds into localised durations with Intl.DurationFormat: a ready-to-paste helper, four styles, fractional seconds and the zero-duration gotcha.",
+    category: ["JavaScript"],
+    tags: ["javascript", "modern-js", "intl", "i18n", "date-time", "browser-support"],
+    image: {
+      path: "/assets/img/goodies/snippets/intl-durationformat/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Format Durations in JavaScript with Intl.DurationFormat': 6,405,250 milliseconds split into 1 hour, 46 minutes and 45 seconds, then formatted in long, short, narrow and digital styles (1:46:45), and in French, German, Japanese and British English.",
+      caption: "One duration, split first and then formatted four ways and in four locales by Intl.DurationFormat."
+    },
+    changelog: [
+      { date: "2026-12-06", change: "Initial publication." }
+    ]
   }
 ];
 
