@@ -1374,5 +1374,9 @@ export const tagMeta: Record<string, TagMeta> = {
   "date-time": {
     title: "Dates and Times in JavaScript",
     description: "Working with dates, times and durations in JavaScript: parsing, formatting, arithmetic and the pitfalls of the built-in `Date` object."
+  },
+  "time-zones": {
+    title: "Time Zones and Daylight Saving Time",
+    description: "Converting between IANA time zones and keeping date arithmetic correct across daylight saving time changes."
   }
 };
