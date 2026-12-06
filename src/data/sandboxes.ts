@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "temporal-api-dates-and-time-zones",
+    title: "A Meeting Planner with Temporal",
+    description: "Pick a meeting date, time and organiser's zone to see it in each attendee's zone with ZonedDateTime, next to what new Date() gets wrong, then load a DST change to compare adding one day, adding 24 hours and adding milliseconds to a Date.",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "iterator-helpers-lazy-pipelines",
     title: "Lazy Iterator Pipeline vs Eager Arrays",
     description: "Run filter(), map() and take() lazily over an endless source and watch each value travel down the chain and the source close, then run the same steps as array methods and compare values read, callback calls and arrays created, or pull one value at a time with next().",
