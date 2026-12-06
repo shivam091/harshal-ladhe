@@ -782,6 +782,7 @@ export const tutorials: Tutorial[] = [
       caption: "Pick the Temporal type that fits, then see one moment in every time zone, a DST-safe day and 31 January plus one month."
     },
     changelog: [
+      { date: "2026-12-06", change: "Added cross-reference to post 'Why Temporal Replaces Date in JavaScript'" },
       { date: "2026-12-06", change: "Initial publication." }
     ]
   }
