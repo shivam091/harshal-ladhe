@@ -6,7 +6,9 @@ export const metadata = buildTutorialMetadata("temporal-api-dates-and-time-zones
 
 JavaScript's `Date` stores one thing: milliseconds since 1 January 1970 UTC, read back in either UTC or the device's
 own zone. There's no way to say "9 March, no time", "09:00 in Tokyo" or "two months", so code fakes them, and the fakes
-break around month ends, daylight saving changes and users in other countries.
+break around month ends, daylight saving changes and users in other countries. For each of those bugs in detail, and a
+plan for migrating an existing codebase, read the companion post,
+[Why Temporal Replaces Date in JavaScript](/post/javascript/why-temporal-replaces-date).
 
 **Temporal** is the replacement: a global namespace, like `Math` or `Intl`, holding a family of types that each model
 one kind of date or time value exactly. Every Temporal object is immutable, months run from 1 to 12, time zones are
@@ -398,6 +400,7 @@ proposal's champions.
 Temporal replaces one overloaded `Date` with a type for each kind of value: `Instant` for exact moments,
 `ZonedDateTime` for events in a place, `PlainDate`, `PlainTime` and friends for wall-clock values, and `Duration` for
 lengths of time. Choose the type that carries exactly the information you have, add calendar units when you mean
-"the same time tomorrow", convert `Date` values at the edges, and load a polyfill until Safari ships it. For the rest
-of the edition, see
+"the same time tomorrow", convert `Date` values at the edges, and load a polyfill until Safari ships it. For why
+`Date` behaves the way it does and how to move a codebase across, see
+[Why Temporal Replaces Date in JavaScript](/post/javascript/why-temporal-replaces-date), and for the rest of the edition,
 [What's New in ES2027: Temporal, using and More](/post/javascript/whats-new-in-es2027#temporal).
