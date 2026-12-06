@@ -115,6 +115,10 @@ same `Intl` machinery as `Date`:
 `}
 </CodeBlock>
 
+A `Temporal.Duration` formats the same way, through `Intl.DurationFormat`. Turning a number of milliseconds into
+`"1 hour, 46 minutes, 45 seconds"` or `"1:46:45"` in any language is covered in
+[Format Durations in JavaScript with `Intl.DurationFormat`](/snippet/intl-durationformat).
+
 **Support:** Chrome and Edge 144, Firefox 139, Node 26. Safari has it in Technology Preview only. For production code
 that has to run in Safari today, load a polyfill such as `temporal-polyfill` or `@js-temporal/polyfill` only when
 `globalThis.Temporal` is missing.
