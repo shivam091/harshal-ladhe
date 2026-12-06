@@ -381,6 +381,7 @@ export const snippets: Snippet[] = [
       caption: "One duration, split first and then formatted four ways and in four locales by Intl.DurationFormat."
     },
     changelog: [
+      { date: "2026-12-06", change: "Added cross-reference to tutorial 'The Temporal API: Dates and Time Zones Without the `Date` Pitfalls'" },
       { date: "2026-12-06", change: "Initial publication." }
     ]
   }
