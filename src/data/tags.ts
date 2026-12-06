@@ -1366,5 +1366,13 @@ export const tagMeta: Record<string, TagMeta> = {
   "generators": {
     title: "JavaScript Generators",
     description: "Producing sequences on demand with `function*` and `yield`, including infinite sequences, cleanup in `finally` and the iterator protocol behind them."
+  },
+  "intl": {
+    title: "The Intl API",
+    description: "JavaScript's built-in `Intl` formatters for numbers, dates, lists, plurals and durations in the user's own language."
+  },
+  "date-time": {
+    title: "Dates and Times in JavaScript",
+    description: "Working with dates, times and durations in JavaScript: parsing, formatting, arithmetic and the pitfalls of the built-in `Date` object."
   }
 };
