@@ -1,0 +1,403 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("temporal-api-dates-and-time-zones");
+
+## Introduction
+
+JavaScript's `Date` stores one thing: milliseconds since 1 January 1970 UTC, read back in either UTC or the device's
+own zone. There's no way to say "9 March, no time", "09:00 in Tokyo" or "two months", so code fakes them, and the fakes
+break around month ends, daylight saving changes and users in other countries.
+
+**Temporal** is the replacement: a global namespace, like `Math` or `Intl`, holding a family of types that each model
+one kind of date or time value exactly. Every Temporal object is immutable, months run from 1 to 12, time zones are
+real IANA zones such as `"Europe/London"`, and arithmetic knows the difference between a day and 24 hours.
+
+<Info title="ES2027, not ES2026">
+  Temporal reached stage 4 in March 2026, but it's listed for ES2027, not ES2026 as it's sometimes reported. It's
+  already shipping in Chrome, Edge, Firefox and Node, and polyfills cover Safari.
+</Info>
+
+<RainbowDivider />
+
+## The Type Family
+
+Each type carries a different amount of information. The "Plain" types have no time zone: they're the numbers you'd
+read off a calendar or a clock.
+
+| Type | Holds | Example string |
+| --- | --- | --- |
+| `Temporal.Instant` | An exact moment, with no calendar or zone | `2026-11-08T04:00:00Z` |
+| `Temporal.ZonedDateTime` | An exact moment in a particular time zone | `2026-11-08T09:30:00+05:30[Asia/Kolkata]` |
+| `Temporal.PlainDateTime` | A date and a wall-clock time, no zone | `2026-11-08T09:30:00` |
+| `Temporal.PlainDate` | A calendar date | `2026-11-08` |
+| `Temporal.PlainTime` | A wall-clock time | `09:30:00` |
+| `Temporal.PlainYearMonth` | A month in a particular year | `2026-11` |
+| `Temporal.PlainMonthDay` | A day in a month, every year | `11-08` |
+| `Temporal.Duration` | A length of time | `P1DT2H30M` |
+
+`Temporal.Now` isn't a type but a set of functions that read the current time. The `ISO` suffix means the ordinary
+Gregorian calendar:
+
+<CodeBlock language="js">
+{`
+  Temporal.Now.instant();                       // the current exact moment
+  Temporal.Now.timeZoneId();                    // the system time zone, e.g. "Europe/London"
+  Temporal.Now.zonedDateTimeISO("Asia/Tokyo");  // now, in Tokyo
+  Temporal.Now.plainDateISO();                  // today's date in the system time zone
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Choosing the Right Type
+
+Pick the type that carries **exactly** the information you have. A made-up time or zone is where most date bugs
+come from.
+
+- **When something happened** (a log line, a `createdAt` column, a token's expiry): `Instant`. It's the same moment
+  everywhere, and it's what you store.
+- **Something at a local time in a place** (a meeting, a flight, a 9am reminder): `ZonedDateTime`. It's the only type
+  that does arithmetic across daylight saving changes correctly.
+- **A date with no time** (a birthday, a due date, a holiday): `PlainDate`. No time means no midnight to slip into
+  the previous day.
+- **A time with no date** (opening hours, an alarm): `PlainTime`.
+- **A date and time whose zone you don't know yet** (the values from date and time inputs): `PlainDateTime`. Convert
+  it to a `ZonedDateTime` once you know where the user is.
+- **A month** (a card expiry): `PlainYearMonth`. **A yearly date** (an anniversary): `PlainMonthDay`.
+- **A length of time** (a timer, "3 days"): `Duration`.
+
+The types convert into each other, adding or dropping information as they go:
+
+<CodeBlock language="js">
+{`
+  const meeting = Temporal.ZonedDateTime.from("2026-11-08T09:30[Asia/Kolkata]");
+
+  meeting.toInstant().toString();       // "2026-11-08T04:00:00Z"
+  meeting.toPlainDate().toString();     // "2026-11-08"
+  meeting.toPlainTime().toString();     // "09:30:00"
+
+  Temporal.PlainDate.from("2026-11-08")
+    .toZonedDateTime({ timeZone: "Asia/Tokyo", plainTime: "09:30" })
+    .toString();
+  // "2026-11-08T09:30:00+09:00[Asia/Tokyo]"
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Creating Values
+
+Every type has a static `from()` that accepts an ISO string, an object of fields or another Temporal object. Each
+value exposes its parts as properties, plus calendar facts that would need a helper with `Date`:
+
+<CodeBlock language="js">
+{`
+  const date = Temporal.PlainDate.from({ year: 2026, month: 11, day: 8 });   // month 11 is November
+
+  date.dayOfWeek;     // 7 (Monday is 1, Sunday is 7)
+  date.daysInMonth;   // 30
+  date.inLeapYear;    // false
+
+  Temporal.PlainTime.from("14:05");
+  Temporal.Duration.from({ hours: 1, minutes: 30 });
+  Temporal.ZonedDateTime.from({ timeZone: "Europe/Paris", year: 2026, month: 11, day: 8, hour: 9 });
+`}
+</CodeBlock>
+
+Months are numbered 1 to 12, so `month: 11` is November. With `Date`, 11 is December.
+
+Temporal objects never change. Methods that look like setters, such as `with()` and `add()`, return a new object, so
+you can pass a value to any function or keep it in state without it changing behind your back:
+
+<CodeBlock language="js">
+{`
+  const due = Temporal.PlainDate.from("2026-11-08");
+  const firstOfMonth = due.with({ day: 1 });
+
+  due.toString();            // "2026-11-08", unchanged
+  firstOfMonth.toString();   // "2026-11-01"
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Arithmetic
+
+`add()` and `subtract()` take a `Duration`, or an object or string that can become one. `a.until(b)` returns the
+`Duration` between two values, and `largestUnit` controls how it's broken down:
+
+<CodeBlock language="js">
+{`
+  const date = Temporal.PlainDate.from("2026-11-08");
+
+  date.add({ days: 47 }).toString();          // "2026-12-25"
+  date.subtract({ months: 1 }).toString();    // "2026-10-08"
+
+  Temporal.PlainTime.from("23:30").add({ hours: 1 }).toString();
+  // "00:30:00": a PlainTime wraps around midnight
+
+  const start = Temporal.PlainDate.from("2026-01-15");
+  start.until(date).toString();                             // "P297D"
+  start.until(date, { largestUnit: "months" }).toString();  // "P9M24D"
+`}
+</CodeBlock>
+
+### Month-End Overflow
+
+Not every month has a 31st. When arithmetic or `from()` lands on a day that doesn't exist, the default
+`overflow: "constrain"` clamps to the last valid day, and `"reject"` throws a `RangeError`:
+
+<CodeBlock language="js">
+{`
+  const jan31 = Temporal.PlainDate.from("2026-01-31");
+
+  jan31.add({ months: 1 }).toString();                   // "2026-02-28"
+  jan31.add({ months: 1 }, { overflow: "reject" });      // throws RangeError
+
+  [1, 2, 3].map((n) => jan31.add({ months: n }).toString());
+  // ["2026-02-28", "2026-03-31", "2026-04-30"]
+
+  jan31.add({ months: 1 }).add({ months: 1 }).toString();
+  // "2026-03-28": the clamped 28th carries on
+`}
+</CodeBlock>
+
+`Date` rolls the extra days over instead: `new Date(2026, 0, 31)` followed by `setMonth(1)` gives **3 March**. Use
+`"reject"` for user input, where an impossible date should be an error, and keep `"constrain"` for billing-style
+"same day next month" logic. For a monthly schedule, add `n` months to the original date, never one month to the
+previous result.
+
+<RainbowDivider />
+
+## DST-Safe Arithmetic with `ZonedDateTime`
+
+In most of Europe and North America, one day a year has 23 hours and another has 25. In the UK, clocks go forward at
+01:00 on 29 March 2026. A `ZonedDateTime` knows that, so it can tell "the same time tomorrow" from "24 hours later":
+
+<CodeBlock language="js">
+{`
+  const standup = Temporal.ZonedDateTime.from("2026-03-28T09:00[Europe/London]");
+
+  standup.add({ days: 1 }).toString();
+  // "2026-03-29T09:00:00+01:00[Europe/London]": same wall-clock time
+
+  standup.add({ hours: 24 }).toString();
+  // "2026-03-29T10:00:00+01:00[Europe/London]": exactly 24 hours later
+
+  standup.until(standup.add({ days: 1 })).toString();
+  // "PT23H": that day was only 23 hours long
+`}
+</CodeBlock>
+
+Days, weeks, months and years are **calendar units**: they keep the wall-clock time and let the length in hours vary.
+Hours and smaller are **exact units**: they always add that much real time. A daily reminder should add days, and a
+24-hour countdown should add hours. A `PlainDateTime` has no zone, so it can't tell the two apart, which is why
+scheduling code belongs in `ZonedDateTime`.
+
+### Times That Don't Exist, or Happen Twice
+
+When clocks go forward, 01:30 on 29 March doesn't exist in London. When they go back, 01:30 on 25 October happens
+twice. Turning a wall-clock time into a `ZonedDateTime` has to pick, and the `disambiguation` option decides how:
+
+<CodeBlock language="js">
+{`
+  const gap = Temporal.PlainDateTime.from("2026-03-29T01:30");
+  gap.toZonedDateTime("Europe/London").toString();
+  // "2026-03-29T02:30:00+01:00[Europe/London]": moved forward past the gap
+  gap.toZonedDateTime("Europe/London", { disambiguation: "reject" });
+  // throws RangeError
+
+  const overlap = Temporal.PlainDateTime.from("2026-10-25T01:30");
+  overlap.toZonedDateTime("Europe/London", { disambiguation: "later" }).toString();
+  // "2026-10-25T01:30:00+00:00[Europe/London]": the second 01:30
+`}
+</CodeBlock>
+
+The default, `"compatible"`, matches what `Date` does and suits most apps. Use `"reject"` when a user is typing the
+time and should be told it doesn't exist.
+
+<RainbowDivider />
+
+## Converting Between Time Zones
+
+`withTimeZone()` keeps the exact moment and changes the zone it's shown in, which is the core of any "what time is
+this for everyone else" feature:
+
+<CodeBlock language="js">
+{`
+  const meeting = Temporal.ZonedDateTime.from("2026-11-08T09:30[Asia/Kolkata]");
+
+  meeting.withTimeZone("America/New_York").toString();
+  // "2026-11-07T23:00:00-05:00[America/New_York]": still the previous evening there
+`}
+</CodeBlock>
+
+Use city-based IANA names such as `"America/Los_Angeles"` rather than fixed offsets like `"+05:30"`. An offset is
+something a zone's rules work out for each date, not a property of the place.
+
+<RainbowDivider />
+
+## Comparing Values
+
+`<` and `>` throw a `TypeError` on Temporal objects, and `===` only checks identity. Use the static `compare()`, which
+returns -1, 0 or 1 and drops straight into `sort()`, and `equals()`:
+
+<CodeBlock language="js">
+{`
+  ["2026-12-01", "2026-03-15", "2026-07-04"]
+    .map((s) => Temporal.PlainDate.from(s))
+    .sort(Temporal.PlainDate.compare)
+    .map(String);
+  // ["2026-03-15", "2026-07-04", "2026-12-01"]
+
+  const london = Temporal.ZonedDateTime.from("2026-03-28T09:00[Europe/London]");
+  Temporal.ZonedDateTime.compare(london, london.withTimeZone("UTC"));   // 0: the same moment
+  london.equals(london.withTimeZone("UTC"));                            // false: different zones
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Working with Durations
+
+A `Duration` keeps each unit separate, so `{ minutes: 90 }` stays 90 minutes until you balance it. `round()` balances
+and rounds, and `total()` converts to a single number:
+
+<CodeBlock language="js">
+{`
+  const elapsed = Temporal.Duration.from({ hours: 1, minutes: 47, seconds: 30 });
+
+  elapsed.round({ smallestUnit: "minutes" }).toString();                     // "PT1H48M"
+  elapsed.total({ unit: "minutes" });                                        // 107.5
+  Temporal.Duration.from("PT90M").round({ largestUnit: "hours" }).toString(); // "PT1H30M"
+
+  Temporal.Duration.compare({ months: 1 }, { days: 30 });
+  // throws RangeError: a month has no fixed length
+
+  Temporal.Duration.compare({ months: 1 }, { days: 30 }, { relativeTo: Temporal.PlainDate.from("2026-02-01") });
+  // -1: February 2026 has 28 days
+`}
+</CodeBlock>
+
+To show a duration to people, `toLocaleString()` uses `Intl.DurationFormat`, covered in
+[Format Durations in JavaScript with `Intl.DurationFormat`](/snippet/intl-durationformat).
+
+<RainbowDivider />
+
+## Formatting and Parsing
+
+`toString()` gives the ISO 8601 form you send to an API or store, and `toJSON()` returns the same string. For people,
+`toLocaleString()` takes the same options as `Intl.DateTimeFormat`:
+
+<CodeBlock language="js">
+{`
+  const date = Temporal.PlainDate.from("2026-11-08");
+
+  date.toLocaleString("en-GB", { dateStyle: "full" });   // "Sunday, 8 November 2026"
+  date.toLocaleString("en-US");                          // "11/8/2026"
+
+  const standup = Temporal.ZonedDateTime.from("2026-03-28T09:00[Europe/London]");
+  standup.toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+  // "Sat, 09:00 GMT"
+`}
+</CodeBlock>
+
+A `ZonedDateTime` is always formatted in its own zone, so passing it a `timeZone` option throws a `TypeError`: call
+`withTimeZone()` first. A shared `Intl.DateTimeFormat` accepts the Plain types and `Instant` but not a
+`ZonedDateTime`, so pass `zdt.toInstant()` to it instead.
+
+Parsing only accepts ISO 8601 strings and the RFC 9557 extension that adds the zone in square brackets. There's no
+guessing at `"03/10/2026"`, which is the biggest difference from `Date`'s parser:
+
+<CodeBlock language="js">
+{`
+  const s = "2026-11-08T09:30:00+05:30[Asia/Kolkata]";
+
+  Temporal.ZonedDateTime.from(s).toString();   // "2026-11-08T09:30:00+05:30[Asia/Kolkata]"
+  Temporal.Instant.from(s).toString();         // "2026-11-08T04:00:00Z"
+
+  Temporal.ZonedDateTime.from("2026-11-08T09:30:00+05:30");
+  // throws RangeError: an offset alone doesn't say which zone's rules to follow
+`}
+</CodeBlock>
+
+To save a `ZonedDateTime`, store the whole `toString()` output, brackets included. An `Instant` loses the zone the
+user meant, and an offset loses the DST rules.
+
+<RainbowDivider />
+
+## Converting to and from `Date`
+
+Libraries and browser APIs will hand you `Date` objects for years yet. A `Date` is an exact moment, so it maps onto
+`Instant`:
+
+<CodeBlock language="js">
+{`
+  const legacy = new Date("2026-11-08T10:30:00Z");
+
+  const instant = legacy.toTemporalInstant();
+  instant.toZonedDateTimeISO("Europe/Berlin").toString();   // "2026-11-08T11:30:00+01:00[Europe/Berlin]"
+
+  // Where toTemporalInstant() isn't available, go through the millisecond count
+  Temporal.Instant.fromEpochMilliseconds(legacy.getTime());
+
+  // Back to a Date (anything below a millisecond is dropped)
+  new Date(instant.epochMilliseconds);
+`}
+</CodeBlock>
+
+Convert at the edges: turn a `Date` into a Temporal value as soon as it enters your code, work in Temporal, and
+convert back only where a library insists on a `Date`.
+
+<RainbowDivider />
+
+## Try It Live
+
+The playground is a small meeting planner. It shows the meeting in each attendee's zone using Temporal, next to
+`new Date("<date>T<time>")`, which reads the time in **your** zone, so pick an organiser zone other than your own to
+see the rows disagree. **Load a DST change** compares `add({ days: 1 })`, `add({ hours: 24 })` and adding
+86,400,000 ms to a `Date`.
+
+<Sandbox slug="temporal-api-dates-and-time-zones" defaultLayout="vertical" readOnly />
+
+<RainbowDivider />
+
+## Browser Support and Polyfills
+
+Temporal is supported in Chrome and Edge 144, Firefox 139 and Node 26. Safari hasn't shipped it in a stable release
+yet, so sites with Safari users need a polyfill. Load it only where it's missing:
+
+<CodeBlock language="js">
+{`
+  if (typeof Temporal === "undefined") {
+    await import("temporal-polyfill/global");
+  }
+`}
+</CodeBlock>
+
+`temporal-polyfill` is the smaller of the two maintained polyfills. `@js-temporal/polyfill` comes from the
+proposal's champions.
+
+<RainbowDivider />
+
+## Common Pitfalls
+
+- **`PlainDateTime` for events:** it has no zone, so adding a day is always the same as adding 24 hours. Events
+  in a place need `ZonedDateTime`.
+- **Birthdays as timestamps:** midnight UTC shows as the previous day for everyone west of Greenwich. Store a
+  `PlainDate` string such as `"2026-11-08"`.
+- **Ignoring the result of `add()`:** `date.add({ days: 1 })` on its own line does nothing, because the original
+  never changes. Assign the result.
+- **Storing only the moment:** an `Instant` can't be turned back into the zone the user chose. Store the full
+  `ZonedDateTime` string for anything shown or edited in that zone later.
+
+<RainbowDivider />
+
+## Key Takeaway
+
+Temporal replaces one overloaded `Date` with a type for each kind of value: `Instant` for exact moments,
+`ZonedDateTime` for events in a place, `PlainDate`, `PlainTime` and friends for wall-clock values, and `Duration` for
+lengths of time. Choose the type that carries exactly the information you have, add calendar units when you mean
+"the same time tomorrow", convert `Date` values at the edges, and load a polyfill until Safari ships it. For the rest
+of the edition, see
+[What's New in ES2027: Temporal, using and More](/post/javascript/whats-new-in-es2027#temporal).
