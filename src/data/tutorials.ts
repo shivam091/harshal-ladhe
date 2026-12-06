@@ -765,6 +765,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-11-29", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "temporal-api-dates-and-time-zones",
+    title: "The Temporal API: Dates and Time Zones Without the `Date` Pitfalls",
+    excerpt: "Immutable dates, real time zones and DST-safe date maths.",
+    description: "Learn JavaScript's Temporal API: choose the right type, convert time zones, add days safely across DST, format and parse dates, and migrate from Date.",
+    category: ["JavaScript"],
+    tags: ["javascript", "temporal", "date-time", "time-zones", "immutability", "es2027", "polyfills"],
+    image: {
+      path: "/assets/img/goodies/tutorials/temporal-api-dates-and-time-zones/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'The Temporal API: Dates and Time Zones Without the Date Pitfalls': a JavaScript Temporal type picker for Instant, ZonedDateTime, PlainDate, PlainTime, PlainDateTime and Duration, one meeting at 09:30 in Kolkata shown in Tokyo, Berlin and New York, and cards on immutability, months 1 to 12, DST-safe arithmetic and month-end overflow.",
+      caption: "Pick the Temporal type that fits, then see one moment in every time zone, a DST-safe day and 31 January plus one month."
+    },
+    changelog: [
+      { date: "2026-12-06", change: "Initial publication." }
+    ]
   }
 ];
 
