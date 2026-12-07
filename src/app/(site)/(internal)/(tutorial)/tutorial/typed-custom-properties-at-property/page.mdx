@@ -130,7 +130,9 @@ reads it always gets a colour. This is also how registration gives
 ### Values Are Computed Where They're Set
 
 An unregistered property passes its text down unchanged. A registered one is computed first, so with
-`--gap: 1em` on a 20px parent, children inherit `20px`, not `1em` resolved against their own font size.
+`--gap: 1em` on a 20px parent, children inherit `20px`, not `1em` resolved against their own font size. The typed
+value is also what [container style queries](/tutorial/css-container-style-queries#using-registered-property-values)
+compare, so `style(--accent: red)` matches `--accent: #ff0000` once `--accent` is registered as a `<color>`.
 
 <RainbowDivider />
 
