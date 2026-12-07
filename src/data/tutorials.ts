@@ -785,6 +785,25 @@ export const tutorials: Tutorial[] = [
       { date: "2026-12-06", change: "Added cross-reference to post 'Why Temporal Replaces Date in JavaScript'" },
       { date: "2026-12-06", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "css-container-style-queries",
+    title: "Container Style Queries with `@container style()`",
+    excerpt: "Switch component variants from a parent's custom property.",
+    description: "Use CSS container style queries to switch component variants from a custom property on a parent: how @container style() picks its container, and/or/not conditions, typed @property values, if() and fallbacks.",
+    category: ["CSS"],
+    tags: ["css", "style-queries", "container-queries", "named-containers", "css-custom-properties", "at-property", "component-driven-design", "progressive-enhancement", "css-2027"],
+    image: {
+      path: "/assets/img/goodies/tutorials/css-container-style-queries/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for a CSS container style queries tutorial: an @container style(--variant: featured) code sample beside three pricing cards whose parents set --variant to standard, featured and sold-out, giving a plain card, a gold Popular card and a greyed-out Sold out card, on a dark warm-toned background.",
+      caption: "Three pricing cards, each styled by the --variant custom property its parent sets."
+    },
+    changelog: [
+      { date: "2026-11-08", change: "Initial publication." }
+    ]
   }
 ];
 
