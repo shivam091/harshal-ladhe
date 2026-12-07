@@ -676,6 +676,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "This one is built around four diagrams and a three-tab sandbox: two containment panels that make the size-collapse pitfall impossible to miss, nested boxes where one arrow has to visibly skip past the nearer container, a single box showing cqmin and cqmax borrowing their values from cqi and cqb, and two identical cards that only a custom property tells apart. The named-container diagram took the most redrawing — an arrow that skips past a box can very easily look like one pointing at the wrong thing. The sandbox's middle tab is the one I'm proudest of: the same @container rule, the same 400px breakpoint, and a single radio button alone decides which box gets measured. Getting every tab's live CSS readout to match what the browser actually applies took more back-and-forth than I'd like to admit. I hope the next time a component looks wrong in a sidebar, you ask which box it's measuring before reaching for another media query. Thanks for containing yourself with me. 📦",
     changelog: [
+      { date: "2026-12-07", change: "Added cross-reference to tutorial 'Container Style Queries with `@container style()`'" },
       { date: "2026-11-11", change: "Added cross-reference to post 'Interop 2026 and CSS Snapshot 2026: What They Mean for CSS'" },
       { date: "2026-11-10", change: "Added cross-reference to post 'What's New in CSS in 2026: What You Can Use Now'" },
       { date: "2026-11-06", change: "Added cross-reference to post 'CSS `@starting-style` Entry Animations: Practical Patterns'" },
@@ -807,6 +808,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Sorting a whole year of CSS into \"works everywhere\", \"two engines\" and \"Chromium only\" meant checking every feature against the compatibility data rather than the launch posts, and a few surprised me, Safari shipping masonry first among them. I hope it helps you decide what to reach for on your next project. 🎨",
     changelog: [
+      { date: "2026-12-07", change: "Added cross-reference to tutorial 'Container Style Queries with `@container style()`'" },
       { date: "2026-11-29", change: "Added cross-reference to tutorial 'CSS `@scope`: Component-Level Style Isolation'" },
       { date: "2026-11-19", change: "Added cross-reference to tutorial 'The `:open` Pseudo-Class for `<details>`, `<dialog>` and `<select>`'" },
       { date: "2026-11-16", change: "Added cross-reference to tutorial 'CSS Custom Highlight API: `::highlight()` for Search Results'" },
@@ -862,6 +864,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Every time a new Interop list or CSS Snapshot comes out, I see it shared as a list of things we can finally use, and I wanted one place that untangles the three sources that actually answer different questions. I hope the next time one of them lands in your feed, you know exactly which question it answers, and which tool to open for the rest. 🧭",
     changelog: [
+      { date: "2026-12-07", change: "Added cross-reference to tutorial 'Container Style Queries with `@container style()`'" },
       { date: "2026-11-22", change: "Added cross-reference to snippet '`:playing` and `:paused`: Style Media by Playback State'" },
       { date: "2026-11-19", change: "Added cross-reference to tutorial 'The `:open` Pseudo-Class for `<details>`, `<dialog>` and `<select>`'" },
       { date: "2026-11-16", change: "Added cross-reference to tutorial 'CSS Custom Highlight API: `::highlight()` for Search Results'" },
@@ -888,6 +891,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Predictions are easy to get wrong, so this post took far more checking than writing: browser release notes, the Interop 2026 announcement, preview builds and MDN's compatibility data, so that every prediction rests on something already shipping or in testing rather than a vendor promise. I'll revisit the list as 2027 unfolds, and I hope the tracking links help you keep score too. 🔭",
     changelog: [
+      { date: "2026-12-07", change: "Updated cross-reference to tutorial 'Container Style Queries with `@container style()`'" },
       { date: "2026-11-22", change: "Added cross-reference to snippet '`:playing` and `:paused`: Style Media by Playback State'" },
       { date: "2026-11-19", change: "Added cross-reference to tutorial 'The `:open` Pseudo-Class for `<details>`, `<dialog>` and `<select>`'" },
       { date: "2026-11-16", change: "Added cross-reference to tutorial 'CSS Custom Highlight API: `::highlight()` for Search Results'" },
