@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "css-container-style-queries",
+    title: "Container Style Queries Playground",
+    description: "A pricing card whose featured, sale and sold-out variants and compact density come entirely from @container style() rules: set --variant and --density on its parent, or move them onto the card itself to see that an element never queries its own custom properties.",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "temporal-api-dates-and-time-zones",
     title: "A Meeting Planner with Temporal",
     description: "Pick a meeting date, time and organiser's zone to see it in each attendee's zone with ZonedDateTime, next to what new Date() gets wrong, then load a DST change to compare adding one day, adding 24 hours and adding milliseconds to a Date.",
