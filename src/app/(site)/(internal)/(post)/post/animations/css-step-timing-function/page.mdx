@@ -486,7 +486,7 @@ Unlike CSS, `element.animate()` returns an `Animation` object, so you can pause,
 
 ### Stepping a Scroll-Driven Animation
 
-Timing functions still apply when an animation is driven by scroll position instead of time. Pair `steps()` with [`animation-timeline`](/post/animations/css-keyframes-guide#9-animation-timeline) and a reading-progress bar fills in whole chunks as you scroll, instead of creeping forward pixel by pixel.
+Timing functions still apply when an animation is driven by scroll position instead of time. Pair `steps()` with [`animation-timeline`](/post/animations/scroll-driven-animations-animation-timeline) and a reading-progress bar fills in whole chunks as you scroll, instead of creeping forward pixel by pixel.
 
 <CodeBlock language="css">
 {`
@@ -508,7 +508,7 @@ Timing functions still apply when an animation is driven by scroll position inst
 `}
 </CodeBlock>
 
-Scroll-driven animations are currently supported only in Chromium-based browsers, so treat this as a progressive enhancement.
+Scroll-driven animations have been Baseline since Firefox 159 joined Chrome, Edge and Safari in October 2026, but visitors on older versions won't have them, so treat this as a progressive enhancement. The [browser support section of CSS Scroll-Driven Animations with `animation-timeline`](/post/animations/scroll-driven-animations-animation-timeline#browser-support-and-fallbacks) shows how.
 
 ## Troubleshooting Common `steps()` Bugs
 
