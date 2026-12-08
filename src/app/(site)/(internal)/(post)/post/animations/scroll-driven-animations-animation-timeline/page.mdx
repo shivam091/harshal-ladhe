@@ -96,7 +96,9 @@ split into three equal parts and the keyframes play once in each.
 
 The default easing for animations is `ease`, which would make the effect run slowly at the start and end of the
 scroll and quickly in the middle. `linear` keeps the animation in step with the scrollbar, and you can still put a
-different easing on individual keyframes if you want one.
+different easing on individual keyframes if you want one. For an effect that moves in whole chunks instead, such as a
+progress bar that fills 10% at a time, see
+[stepping a scroll-driven animation with `steps()`](/post/animations/css-step-timing-function#stepping-a-scroll-driven-animation).
 
 `both` (the fill mode) keeps the first keyframe applied before the animation's range starts and the last keyframe
 applied after it ends. Without it, an element reverts to its unanimated style outside the range: a card that has
@@ -515,7 +517,9 @@ A horizontal gallery where the photo nearest the centre is full size and the oth
 
 `view(inline)` tracks each image along the gallery's horizontal axis. On the default `cover` range, 50% is the halfway
 point of the image's pass across the gallery, which, for an image narrower than the gallery, is when it's centred.
-Scroll snap lands each image on that point, so the image you stop on is the full-size one.
+Scroll snap lands each image on that point, so the image you stop on is the full-size one. To add dots and
+previous/next buttons to a gallery like this without JavaScript, see
+[Pure CSS Carousels with `::scroll-marker` and `::scroll-button()`](/tutorial/native-css-carousel-scroll-markers).
 
 ### Sticky Header Shrink
 
@@ -652,7 +656,7 @@ How cheap each frame is depends on what you animate:
 - **`width`, `height`, `padding`, `top`, `margin`** trigger layout on every frame of scrolling, for the element and
   potentially everything around it. Avoid them, or confine them to small, isolated elements.
 
-You rarely need `will-change` for these animations. Keep the number of animated elements reasonable too: a hundred
+You rarely need [`will-change`](/tutorial/will-change-property) for these animations. Keep the number of animated elements reasonable too: a hundred
 cards each with their own view timeline is fine, but a filtered `blur()` on every one of them is not.
 
 <RainbowDivider />
