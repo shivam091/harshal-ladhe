@@ -1016,6 +1016,27 @@ export const posts: Post[] = [
     changelog: [
       { date: "2026-11-08", change: "Initial publication" }
     ]
+  },
+  {
+    slug: "scroll-driven-animations-animation-timeline",
+    title: "CSS Scroll-Driven Animations with `animation-timeline`",
+    excerpt: "Drive CSS animations with scroll position, not time.",
+    description: "Learn CSS scroll-driven animations with animation-timeline: scroll() and view() timelines, animation-range, timeline-scope, the JavaScript API and fallbacks.",
+    category: ["Animations"],
+    tags: ["css", "animation", "css-animation", "animation-timeline", "scroll-animation", "view-timeline", "keyframes", "web-animations-api", "prefers-reduced-motion", "progressive-enhancement", "baseline", "css-2027"],
+    image: {
+      path: "/assets/img/posts/animations/scroll-driven-animations-animation-timeline/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "CSS scroll-driven animations with animation-timeline: a reading progress bar at 74% on scroll(root), a reveal-on-scroll card on view(), a horizontal gallery on view(inline), the matching CSS rule, a keyframe track at 62% scroll progress, and the entry, contain, cover and exit ranges.",
+      caption: "Three everyday scroll effects, each driven by one timeline: scroll(root) for reading progress, view() for reveals and view(inline) for a gallery, all without a scroll listener."
+    },
+    toc: { maxLevel: 3 },
+    signoff: "Scroll-driven animations look simple until you try to explain why a card's `entry` range ends before it's fully on screen, so most of the effort here went into getting the ranges right: the range diagram, the `-crossing` cases for tall elements, and a playground readout that puts timeline progress next to animation progress so you can watch one map onto the other. The sandbox grew well past a single demo along the way, with named timelines shared through `timeline-scope`, the same cards rebuilt with `ViewTimeline` in JavaScript, a reduced-motion switch, and a toggle that deliberately breaks the shorthand order so the most common bug is something you've seen rather than just read about. Every support claim was checked against Firefox 159's release, the last piece that made the feature Baseline. I hope it saves you from writing another throttled `scroll` listener. 📜",
+    changelog: [
+      { date: "2026-12-08", change: "Initial publication" }
+    ]
   }
 ];
 
