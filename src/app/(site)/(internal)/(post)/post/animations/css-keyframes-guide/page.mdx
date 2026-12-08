@@ -570,6 +570,9 @@ Here's how those four ranges map onto the element's actual pass through the view
 
 <Sandbox slug="css-scroll-driven-animations" defaultLayout="vertical" />
 
+This section covers the essentials. For both timeline types and all their arguments, named timelines, every range name
+including the `-crossing` ranges, `timeline-scope` and the JavaScript API, see [CSS Scroll-Driven Animations with `animation-timeline`](/post/animations/scroll-driven-animations-animation-timeline).
+
 ### 10. `animation`
 
 Instead of writing multiple CSS animation properties separately, you can combine them into the `animation` **shorthand property**. This property is essential for clean code, especially when defining complex or layered effects.
@@ -808,7 +811,7 @@ The core `@keyframes` rule and all nine `animation-*` properties covered above h
 | `@keyframes` and the `animation-*` longhands (name, duration, timing-function, delay, iteration-count, direction, fill-mode, play-state) | All current browsers |
 | `animation-timeline` (`scroll()`, `view()`, `animation-range`) | Chrome/Edge 115, Safari 26, Firefox 159 (Baseline since October 2026) |
 
-An unsupported browser doesn't error — it just never starts the animation, leaving the element frozen at its `0%` keyframe. If that matters for your design, treat `animation-timeline` as a progressive enhancement: give the element a sensible static appearance by default, then opt into the scroll-driven version only where it's actually supported.
+An unsupported browser doesn't error, but it doesn't leave the element alone either: it ignores `animation-timeline` and still applies the `animation` shorthand, so the keyframes run as an ordinary time-based animation with a `0s` duration and, with `both`, jump straight to their last keyframe. That's harmless for a reveal and wrong for a progress bar stuck at 100%, so treat `animation-timeline` as a progressive enhancement: give the element a sensible static appearance by default, then opt into the scroll-driven version only where it's actually supported. The [feature queries section of CSS Scroll-Driven Animations with `animation-timeline`](/post/animations/scroll-driven-animations-animation-timeline#feature-queries) walks through this, along with an IntersectionObserver fallback for reveals.
 
 <CodeBlock language="css">
 {`
