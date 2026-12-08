@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>animation-timeline and animation-range Playground</title>
+  </head>
+  <body>
+    <main class="playground" id="playground">
+      <header class="playground-header">
+        <h1>Scroll-Driven Animations with animation-timeline</h1>
+        <p>Scroll the panel below. The bar at its top runs on the scroll timeline you pick, and the cards run on a view or scroll timeline of their own. Change where each card's animation starts and ends with <code>animation-range</code>, then build the same animations in JavaScript, try reduced motion, or break the declaration order to see the most common pitfall. Further down, a horizontal gallery shares named timelines with elements outside it through <code>timeline-scope</code>.</p>
+      </header>
+
+      <p class="tip" id="support-tip" hidden>Your browser doesn't support scroll-driven animations. They're supported in Chrome and Edge 115, Safari 26 and Firefox 159 or later.</p>
+
+      <fieldset class="control-group">
+        <legend>Progress bar timeline</legend>
+        <div class="fields-grid">
+          <div class="field field--full">
+            <label for="bar-select">animation-timeline</label>
+            <select id="bar-select">
+              <option value="scroll(nearest)" selected>scroll(nearest): the panel, the nearest ancestor that scrolls</option>
+              <option value="--panel">--panel: a named timeline from scroll-timeline on the panel</option>
+              <option value="scroll(root)">scroll(root): the preview page itself, not the panel</option>
+              <option value="scroll(x nearest)">scroll(x nearest): the panel's horizontal axis, which can't scroll</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint" id="bar-hint" hidden></p>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>Card timeline</legend>
+        <div class="fields-grid">
+          <div class="field field--full">
+            <label for="timeline-select">animation-timeline</label>
+            <select id="timeline-select">
+              <option value="view()" selected>view(): each card tracks its own visibility</option>
+              <option value="view(block 0% 25%)">view(block 0% 25%): ignore the bottom quarter of the panel</option>
+              <option value="scroll(nearest)">scroll(nearest): every card tracks the panel's scroll position</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>animation-range</legend>
+        <div class="fields-grid">
+          <div class="field">
+            <label for="start-name">Start range</label>
+            <select id="start-name">
+              <option value="cover">cover</option>
+              <option value="contain">contain</option>
+              <option value="entry" selected>entry</option>
+              <option value="exit">exit</option>
+              <option value="entry-crossing">entry-crossing</option>
+              <option value="exit-crossing">exit-crossing</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="start-offset">Start offset (%)</label>
+            <input type="number" id="start-offset" min="0" max="100" step="5" value="0">
+          </div>
+          <div class="field">
+            <label for="end-name">End range</label>
+            <select id="end-name">
+              <option value="cover">cover</option>
+              <option value="contain">contain</option>
+              <option value="entry" selected>entry</option>
+              <option value="exit">exit</option>
+              <option value="entry-crossing">entry-crossing</option>
+              <option value="exit-crossing">exit-crossing</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="end-offset">End offset (%)</label>
+            <input type="number" id="end-offset" min="0" max="100" step="5" value="100">
+          </div>
+        </div>
+        <p class="hint" id="range-hint">Range names only exist on view progress timelines. With <code>scroll()</code>, the offsets are percentages of the whole scroll range.</p>
+        <div class="actions">
+          <button type="button" class="secondary-btn" id="reset-btn">Reset to entry</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>How the cards are animated</legend>
+        <label class="checkbox-field">
+          <input type="checkbox" id="js-toggle">
+          Build the card animations in JavaScript with <code>new ViewTimeline()</code> or <code>new ScrollTimeline()</code>
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="reduce-toggle">
+          Simulate <code>prefers-reduced-motion: reduce</code> (fade only, no movement)
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="order-toggle">
+          Write <code>animation-timeline</code> before the <code>animation</code> shorthand (the pitfall)
+        </label>
+        <p class="hint" id="mode-hint" hidden></p>
+      </fieldset>
+
+      <section class="demo-area scroller" id="scroller" aria-label="Scrollable demo panel" tabindex="0">
+        <div class="progress" id="progress" aria-hidden="true"></div>
+        <p class="scroller-intro">Scroll down inside this panel.</p>
+        <ol class="cards">
+          <li class="card"><span class="card-badge">1</span>Fades and rises as its range plays.</li>
+          <li class="card"><span class="card-badge">2</span>The same keyframes on every card.</li>
+          <li class="card"><span class="card-badge">3</span>No scroll listener moves anything.</li>
+          <li class="card"><span class="card-badge">4</span>Scroll back up and it plays in reverse.</li>
+          <li class="card"><span class="card-badge">5</span>Outside its range, fill-mode holds the end state.</li>
+          <li class="card"><span class="card-badge">6</span>The last card.</li>
+        </ol>
+        <p class="scroller-outro">End of the panel.</p>
+      </section>
+
+      <section class="gallery-demo has-scope" id="gallery-demo" aria-labelledby="gallery-title">
+        <h2 class="gallery-title" id="gallery-title">Named timelines and <code>timeline-scope</code></h2>
+        <p class="hint">The gallery declares <code>scroll-timeline: --gallery inline</code>, and photo 4 declares <code>view-timeline: --featured inline</code>. The meter and the badge sit <em>beside</em> the gallery, not inside it, so they can only use those names because the wrapper lifts them with <code>timeline-scope</code>. Each photo also scales on its own <code>view(inline)</code> timeline, and scroll snap stops it at the centre, where it's full size.</p>
+
+        <div class="gallery-status">
+          <div class="gallery-meter" aria-hidden="true"><div class="gallery-meter-fill" id="gallery-meter-fill"></div></div>
+          <span class="featured-badge" id="featured-badge">Photo 4 is crossing the gallery</span>
+        </div>
+
+        <div class="gallery" id="gallery" tabindex="0" aria-label="Horizontal gallery">
+          <figure class="photo" style="--hue: 200">Photo 1</figure>
+          <figure class="photo" style="--hue: 250">Photo 2</figure>
+          <figure class="photo" style="--hue: 290">Photo 3</figure>
+          <figure class="photo photo--featured" style="--hue: 330">Photo 4</figure>
+          <figure class="photo" style="--hue: 20">Photo 5</figure>
+          <figure class="photo" style="--hue: 140">Photo 6</figure>
+        </div>
+
+        <label class="checkbox-field">
+          <input type="checkbox" id="scope-toggle" checked>
+          <code>timeline-scope: --gallery, --featured</code> on the shared wrapper
+        </label>
+      </section>
+
+      <output class="readout" id="readout" aria-live="off">Scroll the panel to see progress.</output>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
