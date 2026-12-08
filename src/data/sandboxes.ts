@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "scroll-driven-animations-animation-timeline",
+    title: "animation-timeline and animation-range Playground",
+    description: "Scroll a panel with a progress bar on scroll(), a named scroll-timeline or an inactive axis, drive cards with view() or scroll() and animation-range, rebuild them with ViewTimeline and ScrollTimeline, simulate reduced motion, break the shorthand order, and share a gallery's named timelines through timeline-scope.",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "css-container-style-queries",
     title: "Container Style Queries Playground",
     description: "A pricing card whose featured, sale and sold-out variants and compact density come entirely from @container style() rules: set --variant and --density on its parent, or move them onto the card itself to see that an element never queries its own custom properties.",
