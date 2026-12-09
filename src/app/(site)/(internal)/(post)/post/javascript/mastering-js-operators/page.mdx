@@ -1283,7 +1283,9 @@ The table below lists the operators covered in this guide, ordered from highest 
 <Details summary="Why does 0.1 + 0.2 not equal 0.3?">
   JavaScript numbers are 64-bit floating-point values, and neither `0.1` nor `0.2` can be stored exactly in binary,
   so the sum comes out as `0.30000000000000004`. Compare decimals with a tolerance, such as
-  `Math.abs(a - b) < Number.EPSILON`, and do money calculations in whole units like pence or cents.
+  `Math.abs(a - b) < Number.EPSILON`, and do money calculations in whole units like pence or cents. When summing long
+  lists of floats, [Exact Floating-Point Sums with `Math.sumPrecise()`](/snippet/math-sumprecise-exact-sums) stops the
+  rounding errors from piling up.
 </Details>
 
 <Details summary="Is it ever fine to use == instead of ===?">
