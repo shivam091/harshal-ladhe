@@ -384,6 +384,29 @@ export const snippets: Snippet[] = [
       { date: "2026-12-06", change: "Added cross-reference to tutorial 'The Temporal API: Dates and Time Zones Without the `Date` Pitfalls'" },
       { date: "2026-12-06", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "math-sumprecise-exact-sums",
+    title: "Exact Floating-Point Sums with `Math.sumPrecise()`",
+    excerpt: "Sum floats exactly, rounding once at the end.",
+    description: "Sum numbers exactly with ES2026's Math.sumPrecise(): why reduce() drifts, -0 for empty input, strict types, a Neumaier fallback, and why money still needs integer cents.",
+    link: {
+      label: "Read the full post: What's New in ES2026",
+      href: "/post/javascript/whats-new-in-es2026"
+    },
+    category: ["JavaScript"],
+    tags: ["javascript", "math-sumprecise", "floating-point", "es2026", "polyfills"],
+    image: {
+      path: "/assets/img/goodies/snippets/math-sumprecise-exact-sums/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Exact Floating-Point Sums with Math.sumPrecise()': [0.1, 0.2, 0.3] summed with reduce(), which rounds after each addition and gives 0.6000000000000001, and with Math.sumPrecise(), which rounds once and gives 0.6. Smaller cards repeat the comparison for ten 0.1s, [1e20, 0.1, -1e20], reordered input and integer cents.",
+      caption: "reduce() rounds after every addition and drifts to 0.6000000000000001; Math.sumPrecise() rounds once and returns 0.6."
+    },
+    changelog: [
+      { date: "2026-12-09", change: "Initial publication." }
+    ]
   }
 ];
 
