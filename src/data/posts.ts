@@ -263,6 +263,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 4 },
     signoff: "Every operator in this guide—from `+` to `??=`—got its own runnable example, and the precedence table alone went through more revisions than I'd like to admit before it was scannable at a glance. This is the most thorough reference on the site so far; thanks for working through all of it with me. Go write cleaner conditionals. ✨",
     changelog: [
+      { date: "2026-12-09", change: "Added cross-reference to snippet 'Exact Floating-Point Sums with `Math.sumPrecise()`'" },
       { date: "2026-11-10", change: "Added cross-reference to post 'What's New in ES2026: Every Feature Explained'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
       { date: "2025-08-23", change: "Initial publication" }
@@ -844,6 +845,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "No new syntax this year, just seven helpers I'm glad to delete from my own utility files. The time went into checking rather than writing: running the examples, matching every version number against MDN's compatibility data, and confirming each feature against the published specification, which is also how I untangled the Temporal and using mix-up that keeps doing the rounds. I hope the support table saves you a few searches. 🧰",
     changelog: [
+      { date: "2026-12-09", change: "Added cross-reference to snippet 'Exact Floating-Point Sums with `Math.sumPrecise()`'" },
       { date: "2026-12-06", change: "Added cross-reference to tutorial 'The Temporal API: Dates and Time Zones Without the `Date` Pitfalls'" },
       { date: "2026-12-01", change: "Added cross-reference to snippet 'First N Matches from Any Iterable with `filter()` and `take()`'" },
       { date: "2026-11-29", change: "Added cross-reference to tutorial 'Iterator Helpers: Lazy Pipelines over Any Iterator'" },
@@ -955,6 +957,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "This one took more reading than writing: Baseline's status definitions and the 30-month rule, the core-js and Babel docs, TypeScript's release notes on downlevelling `using`, and the polyfill.io incident reports, so the advice rests on how the tools behave today rather than on habit. Most compatibility bugs I've chased came down to mixing up a missing API with missing syntax, which is why the whole post is built around that one table. I hope it helps you pick the right tool first time, and maybe delete a polyfill or two you no longer need. 🧰",
     changelog: [
+      { date: "2026-12-09", change: "Added cross-reference to snippet 'Exact Floating-Point Sums with `Math.sumPrecise()`'" },
       { date: "2026-12-06", change: "Added cross-reference to post 'Why Temporal Replaces Date in JavaScript'" },
       { date: "2026-12-06", change: "Updated cross-reference to tutorial 'The Temporal API: Dates and Time Zones Without the `Date` Pitfalls'" },
       { date: "2026-11-22", change: "Added cross-reference to post 'Trusted Types and `eval`: The Dynamic Code Brand Checks Proposal'" },
