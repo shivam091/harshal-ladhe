@@ -1378,5 +1378,9 @@ export const tagMeta: Record<string, TagMeta> = {
   "time-zones": {
     title: "Time Zones and Daylight Saving Time",
     description: "Converting between IANA time zones and keeping date arithmetic correct across daylight saving time changes."
+  },
+  "floating-point": {
+    title: "Floating-Point Numbers in JavaScript",
+    description: "How 64-bit floats store and round numbers in JavaScript, why 0.1 + 0.2 isn't 0.3, and when to use integers or exact summation instead."
   }
 };
