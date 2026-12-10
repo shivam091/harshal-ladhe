@@ -1048,6 +1048,27 @@ export const posts: Post[] = [
     changelog: [
       { date: "2026-12-08", change: "Initial publication" }
     ]
+  },
+  {
+    slug: "resource-management-try-finally-to-using",
+    title: "Resource Management in JavaScript: From `try`/`finally` to `using`",
+    excerpt: "Stop leaking files, listeners, timers and locks.",
+    description: "Clean up files, locks and listeners in JavaScript: try/finally, AbortController, generators and ES2027's using, compared with C#, Python, Java and Go.",
+    category: ["JavaScript"],
+    tags: ["javascript", "explicit-resource-management", "es2027", "error-handling", "memory-leaks", "abortcontroller", "generators", "async-await", "typescript", "design-patterns", "clean-code", "best-practices", "nodejs"],
+    image: {
+      path: "/assets/img/posts/javascript/resource-management-try-finally-to-using/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Resource Management in JavaScript': three nested try/finally blocks for a lock and two files, beside the same code flattened into one using and two await using declarations, released in reverse order (dst, src, lock) even when the body throws. Below, four steps: try...finally, callback helpers, AbortSignal and using.",
+      caption: "Three nested try/finally blocks become three using declarations, released in reverse order even when the body throws."
+    },
+    toc: { maxLevel: 3 },
+    signoff: "Most of the effort here went into proving things rather than writing them: running the hand-written `try`/`finally` against real `using` blocks in Node 26 with failures in the body, in disposal and in both, until every combination threw the same error, then lining up five languages' answers to \"what if clean-up throws too?\" without hand-waving, since that's exactly where C#, Python, Java and Go part ways. Pinning down why `using` is ES2027 and not the ES2026 feature it keeps being called took its own detour through the stage 4 timeline. I hope it makes the next leaked listener or swallowed error easier to spot, and the switch to `using` an easy one when your targets allow it. 🧹",
+    changelog: [
+      { date: "2026-12-09", change: "Initial publication" }
+    ]
   }
 ];
 
