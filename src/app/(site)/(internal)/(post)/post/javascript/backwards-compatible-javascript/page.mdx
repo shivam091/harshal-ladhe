@@ -317,8 +317,8 @@ into a `try`/`finally` block, and TypeScript has supported that since version 5.
 But the rewritten code still calls `[Symbol.dispose]()` on your objects, and `DisposableStack` and `SuppressedError`
 are plain APIs. So the transpiled output still needs those to exist at runtime, which means a polyfill (core-js
 includes them) in browsers that lack them. Note that `using` is part of ES2027, not ES2026 as it's sometimes reported.
-[Explicit Resource Management with `using` and `await using`](/tutorial/explicit-resource-management-using) covers the
-feature itself.
+[Resource Management in JavaScript: From `try`/`finally` to `using`](/post/javascript/resource-management-try-finally-to-using)
+covers the feature itself, and what the `try`/`finally` it compiles to looks like.
 
 <RainbowDivider />
 
