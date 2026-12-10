@@ -1382,5 +1382,13 @@ export const tagMeta: Record<string, TagMeta> = {
   "floating-point": {
     title: "Floating-Point Numbers in JavaScript",
     description: "How 64-bit floats store and round numbers in JavaScript, why 0.1 + 0.2 isn't 0.3, and when to use integers or exact summation instead."
+  },
+  "memory-leaks": {
+    title: "Finding and Preventing Memory Leaks",
+    description: "Spotting and fixing leaks from forgotten listeners, timers, handles and closures in browser and Node.js code."
+  },
+  "abortcontroller": {
+    title: "AbortController and AbortSignal",
+    description: "Cancelling requests and tearing down listeners, timers and other work with `AbortController` and `AbortSignal`."
   }
 };
