@@ -806,6 +806,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-11-08", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "css-random-function",
+    title: "Random Values in CSS with the `random()` Function",
+    excerpt: "Add random sizes, angles and colours with pure CSS.",
+    description: "Use the CSS random() function to give each element its own size, angle, colour or delay, with steps, shared keys, browser support and a JavaScript fallback.",
+    category: ["CSS"],
+    tags: ["css", "random-function", "css-functions", "css-custom-properties", "oklch", "css-animation", "modern-css", "progressive-enhancement", "css-2026"],
+    image: {
+      path: "/assets/img/goodies/tutorials/css-random-function/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Random Values in CSS with the random() Function': a .confetti rule using random() for rotate, inline-size and an oklch() hue, beside scattered coloured confetti, randomly tilted cards and icons for random sizes, angles, colours, steps and keys.",
+      caption: "One CSS rule with random() gives every piece of confetti its own rotation, size and oklch() hue, with no JavaScript."
+    },
+    changelog: [
+      { date: "2026-12-11", change: "Initial publication." }
+    ]
   }
 ];
 
