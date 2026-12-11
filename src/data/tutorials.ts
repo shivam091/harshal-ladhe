@@ -314,6 +314,7 @@ export const tutorials: Tutorial[] = [
       caption: "List items animating in one after another, timed by their position alone."
     },
     changelog: [
+      { date: "2026-12-11", change: "Added cross-reference to tutorial 'Random Values in CSS with the `random()` Function'" },
       { date: "2026-11-10", change: "Added cross-reference to post 'What's New in CSS in 2026: What You Can Use Now'" },
       { date: "2026-11-10", change: "Updated browser support for `sibling-index()` and `sibling-count()`" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
