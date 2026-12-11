@@ -177,11 +177,13 @@ scattered layouts, jittered animations and decorative variety without JavaScript
 `}
 </CodeBlock>
 
-It shipped in Safari 26.2 and in Chrome and Edge 156, and Firefox has had it behind a flag
-(`layout.css.random.enabled`) since 158. Two engines shipped and experimental work in the third make it a reasonable
-candidate, though the flag hasn't reached a stable default yet. If you want variation that's
+It shipped in Safari 26.2 and in Chrome and Edge 156, and Firefox turned it on by default in 161, which went stable
+on 24 November 2026, so all three engines now ship it. Visitors still on older versions won't have it yet, so declare a
+fixed value first, as above. If you want variation that's
 predictable rather than random, such as staggered delays, `sibling-index()` already does that; see
 [CSS-Only Staggered Animations with `sibling-index()` and `sibling-count()`](/tutorial/sibling-index-count-functions).
+To start using `random()` with a fallback, see
+[Random Values in CSS with the `random()` Function](/tutorial/css-random-function).
 
 ### `@function` and `corner-shape`
 
@@ -247,7 +249,7 @@ that would make a 2027 prediction honest.
 | `:playing`, `:paused` | 158 | 150 | 15.4 | All three engines, Interop 2026 |
 | `appearance: base-select` | 135 | Behind a flag | 27 | Two engines, third behind a flag |
 | `text-decoration-inset` | 157 | 146 | Technology Preview | Two engines, third in preview |
-| `random()` | 156 | Behind a flag | 26.2 | Two engines, third behind a flag |
+| `random()` | 156 | 161 | 26.2 | All three engines |
 | `@function` | 139 | No | Technology Preview | One engine, one in preview |
 | `corner-shape` | 139 | No | Technology Preview | One engine, one in preview |
 | Cross-document view transitions | 126 | No | 18.2 | Two engines |
@@ -343,9 +345,9 @@ list will be the best single guide to what the browser vendors intend to work on
 Nobody can tell you exactly what CSS 2027 will bring, but the evidence points in a clear direction:
 
 - **Typed `attr()`** has the strongest case: two engines, Safari's preview build, and an Interop 2026 commitment
-- **Customisable `<select>`**, **`text-decoration-inset`** and **`random()`** all have work underway in the last
-  engine
-- **Media pseudo-classes** are already in all three engines, since Chrome and Edge 158 in November 2026
+- **Customisable `<select>`** and **`text-decoration-inset`** both have work underway in the last engine
+- **Media pseudo-classes** and **`random()`** are already in all three engines, since Chrome and Edge 158 and
+  Firefox 161 shipped them in November 2026
 - **Cross-document view transitions** and **`text-wrap: pretty`** are in two engines and need Firefox
 - **`@function`** and **`corner-shape`** are likely to reach a second engine before a third
 - **`if()`**, **`grid-lanes`** and the other single-engine features are further away
