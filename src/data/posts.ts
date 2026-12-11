@@ -816,6 +816,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Sorting a whole year of CSS into \"works everywhere\", \"two engines\" and \"Chromium only\" meant checking every feature against the compatibility data rather than the launch posts, and a few surprised me, Safari shipping masonry first among them. I hope it helps you decide what to reach for on your next project. 🎨",
     changelog: [
+      { date: "2026-12-11", change: "Added cross-reference to tutorial 'Random Values in CSS with the `random()` Function'" },
       { date: "2026-12-08", change: "Added cross-reference to post 'CSS Scroll-Driven Animations with `animation-timeline`'" },
       { date: "2026-12-07", change: "Added cross-reference to tutorial 'Container Style Queries with `@container style()`'" },
       { date: "2026-11-29", change: "Added cross-reference to tutorial 'CSS `@scope`: Component-Level Style Isolation'" },
@@ -903,6 +904,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Predictions are easy to get wrong, so this post took far more checking than writing: browser release notes, the Interop 2026 announcement, preview builds and MDN's compatibility data, so that every prediction rests on something already shipping or in testing rather than a vendor promise. I'll revisit the list as 2027 unfolds, and I hope the tracking links help you keep score too. 🔭",
     changelog: [
+      { date: "2026-12-11", change: "Added cross-reference to tutorial 'Random Values in CSS with the `random()` Function'" },
       { date: "2026-12-08", change: "Added cross-reference to post 'CSS Scroll-Driven Animations with `animation-timeline`'" },
       { date: "2026-12-07", change: "Updated cross-reference to tutorial 'Container Style Queries with `@container style()`'" },
       { date: "2026-11-22", change: "Added cross-reference to snippet '`:playing` and `:paused`: Style Media by Playback State'" },
