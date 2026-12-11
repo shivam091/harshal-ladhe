@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "css-random-function",
+    title: "CSS random() Playground",
+    description: "Confetti pieces whose position, size, rotation and colour all come from random(), with auto, element-scoped, --size and fixed 0.5 random keys, a step that snaps them to a 10% grid, a measured report of what the browser shares, and a JavaScript fallback where random() isn't supported.",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "scroll-driven-animations-animation-timeline",
     title: "animation-timeline and animation-range Playground",
     description: "Scroll a panel with a progress bar on scroll(), a named scroll-timeline or an inactive axis, drive cards with view() or scroll() and animation-range, rebuild them with ViewTimeline and ScrollTimeline, simulate reduced motion, break the shorthand order, and share a gallery's named timelines through timeline-scope.",
