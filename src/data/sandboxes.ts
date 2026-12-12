@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "iterators-vs-arrays-lazy-evaluation",
+    title: "Iterators vs Arrays Trade-off Lab",
+    description: "Run one job with array methods, iterator helpers and a for...of loop over up to a million numbers, switch between needing the first 10 results and every result, and compare values read, callback calls, intermediate arrays and median time, then try four laziness pitfalls: one-shot reads, live source data, late errors and early exit closing the source.",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "css-relative-color-syntax",
     title: "Relative Colour Syntax Playground",
     description: "A palette of lighter, darker, muted, translucent, hue-rotated, complementary and triadic swatches all derived in CSS from one --brand colour, with lightness, hue and alpha controls and an oklch()/hsl() switch that shows why perceptual lightness matters.",
