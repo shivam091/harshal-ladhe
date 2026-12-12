@@ -826,6 +826,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-11", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "css-relative-color-syntax",
+    title: "Building Colour Palettes with CSS Relative Colour Syntax",
+    excerpt: "Derive tints, shades and transparency from one CSS colour.",
+    description: "Derive tints, shades, translucent and hue-shifted colours from one CSS token with relative colour syntax, and learn why oklch() beats hsl() for palettes.",
+    category: ["CSS"],
+    tags: ["css", "relative-color-syntax", "oklch", "color-theory", "theming", "design-tokens", "css-custom-properties", "css-functions", "modern-css"],
+    image: {
+      path: "/assets/img/goodies/tutorials/css-relative-color-syntax/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Building Colour Palettes with CSS Relative Colour Syntax': an oklch(from var(--brand) …) card turning the indigo #6366f1 into lighter, darker, muted, complement and 40% focus-ring swatches, each beside its channel formula, next to a 100–900 scale from one token and four strips for the l, c, h and alpha channels on a dark gradient background.",
+      caption: "One --brand colour, five relative-colour variants and a full 100–900 scale, all worked out in CSS from its l, c, h and alpha channels."
+    },
+    changelog: [
+      { date: "2026-12-12", change: "Initial publication." }
+    ]
   }
 ];
 
