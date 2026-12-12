@@ -316,7 +316,9 @@ with `yield* items`, or call `.flat()` on the result.
 ### 6. Collecting Too Much
 
 The whole result is kept in memory until the iterable finishes. For a very large sequence, process each value as it
-arrives with `for await...of` instead of collecting them all first.
+arrives with `for await...of` instead of collecting them all first. The same trade-off for synchronous iterators,
+with diagrams of what each approach holds in memory, is in
+[JavaScript Iterators vs Arrays: When Lazy Evaluation Wins](/post/javascript/iterators-vs-arrays-lazy-evaluation#memory-no-intermediate-arrays).
 
 <RainbowDivider />
 

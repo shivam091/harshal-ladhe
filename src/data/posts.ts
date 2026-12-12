@@ -848,6 +848,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "No new syntax this year, just seven helpers I'm glad to delete from my own utility files. The time went into checking rather than writing: running the examples, matching every version number against MDN's compatibility data, and confirming each feature against the published specification, which is also how I untangled the Temporal and using mix-up that keeps doing the rounds. I hope the support table saves you a few searches. 🧰",
     changelog: [
+      { date: "2026-12-12", change: "Added cross-reference to post 'JavaScript Iterators vs Arrays: When Lazy Evaluation Wins'" },
       { date: "2026-12-10", change: "Added cross-reference to post 'Resource Management in JavaScript: From `try`/`finally` to `using`'" },
       { date: "2026-12-09", change: "Added cross-reference to snippet 'Exact Floating-Point Sums with `Math.sumPrecise()`'" },
       { date: "2026-12-06", change: "Added cross-reference to tutorial 'The Temporal API: Dates and Time Zones Without the `Date` Pitfalls'" },
@@ -1075,6 +1076,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Most of the effort here went into proving things rather than writing them: running the hand-written `try`/`finally` against real `using` blocks in Node 26 with failures in the body, in disposal and in both, until every combination threw the same error, then lining up five languages' answers to \"what if clean-up throws too?\" without hand-waving, since that's exactly where C#, Python, Java and Go part ways. Pinning down why `using` is ES2027 and not the ES2026 feature it keeps being called took its own detour through the stage 4 timeline. I hope it makes the next leaked listener or swallowed error easier to spot, and the switch to `using` an easy one when your targets allow it. 🧹",
     changelog: [
+      { date: "2026-12-12", change: "Added cross-reference to post 'JavaScript Iterators vs Arrays: When Lazy Evaluation Wins'" },
       { date: "2026-12-09", change: "Initial publication" }
     ]
   },
