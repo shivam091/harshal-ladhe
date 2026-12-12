@@ -159,7 +159,8 @@ million numbers and builds a 1,000-element array first.
 - **Generators are closed properly:** when `take()` stops early it calls `return()` on the source, so a generator's
   `finally` block runs.
 - **Small arrays don't need this:** for a few hundred items that are already in an array, `filter().slice()` is just
-  as good. The lazy version pays off on large or unbounded sources and expensive predicates.
+  as good. The lazy version pays off on large or unbounded sources and expensive predicates. For where the line
+  falls, see [JavaScript Iterators vs Arrays: When Lazy Evaluation Wins](/post/javascript/iterators-vs-arrays-lazy-evaluation).
 - **Browser support:** iterator helpers work in Chrome and Edge 122, Firefox 131, Safari 18.4 and Node 22. For older
   environments, use a polyfill such as `core-js`, or the plain loop below.
 
