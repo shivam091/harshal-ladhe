@@ -406,6 +406,7 @@ export const snippets: Snippet[] = [
       caption: "reduce() rounds after every addition and drifts to 0.6000000000000001; Math.sumPrecise() rounds once and returns 0.6."
     },
     changelog: [
+      { date: "2026-12-12", change: "Added cross-reference to tutorial 'BigInt-Safe JSON with `JSON.parse` Source Text and `JSON.rawJSON()`'" },
       { date: "2026-12-09", change: "Initial publication." }
     ]
   }
