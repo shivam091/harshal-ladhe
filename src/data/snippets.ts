@@ -362,6 +362,7 @@ export const snippets: Snippet[] = [
       caption: "filter().take(3) stops at the third match after 3,000 checks, where filter().slice(0, 3) makes 1,000,000."
     },
     changelog: [
+      { date: "2026-12-12", change: "Added cross-reference to post 'JavaScript Iterators vs Arrays: When Lazy Evaluation Wins'" },
       { date: "2026-12-01", change: "Initial publication." }
     ]
   },
