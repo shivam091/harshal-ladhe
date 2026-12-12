@@ -326,6 +326,10 @@ any amount of reading about it.
   When writing gradients in modern CSS, prefer `linear-gradient(in oklch …)` or explicit `oklch()` color stops, with an RGB fallback if older browser support is required.
 </Info>
 
+The stops don't have to be hard-coded either. Relative colour syntax can work them out from one brand colour, so
+`linear-gradient(to right, var(--brand), oklch(from var(--brand) l c calc(h + 60)))` follows `--brand` wherever it
+changes. See [Building Colour Palettes with CSS Relative Colour Syntax](/tutorial/css-relative-color-syntax).
+
 ### Layered Gradients: The "Glassmorphism" Secret
 
 High-end UI design rarely relies on a single gradient. The real depth comes from **layering multiple gradients**, each simulating how
