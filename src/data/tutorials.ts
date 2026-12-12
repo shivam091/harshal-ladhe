@@ -623,6 +623,7 @@ export const tutorials: Tutorial[] = [
       caption: "Three pages from an async generator collected into one array, beside the loop it replaces, its one-at-a-time timing and its all-or-nothing errors."
     },
     changelog: [
+      { date: "2026-12-12", change: "Added cross-reference to post 'JavaScript Iterators vs Arrays: When Lazy Evaluation Wins'" },
       { date: "2026-11-28", change: "Added cross-reference to tutorial 'JavaScript Iterator `chunks()`, `windows()`, `includes()` and `join()`'" },
       { date: "2026-11-14", change: "Added cross-reference to post 'Backwards-Compatible JavaScript: Polyfills and Baseline'" },
       { date: "2026-11-12", change: "Added cross-reference to post 'What's New in ES2027: Temporal, using and More'" },
@@ -728,6 +729,7 @@ export const tutorials: Tutorial[] = [
       caption: "Chunks, windows, an includes() that stops at the first match, and a join() straight to a string."
     },
     changelog: [
+      { date: "2026-12-12", change: "Added cross-reference to post 'JavaScript Iterators vs Arrays: When Lazy Evaluation Wins'" },
       { date: "2026-12-01", change: "Added cross-reference to snippet 'First N Matches from Any Iterable with `filter()` and `take()`'" },
       { date: "2026-11-29", change: "Added cross-reference to tutorial 'Iterator Helpers: Lazy Pipelines over Any Iterator'" },
       { date: "2026-11-28", change: "Initial publication." }
@@ -768,6 +770,7 @@ export const tutorials: Tutorial[] = [
       caption: "An endless generator through filter, map and take(2) to [4, 16], with less work than arrays and the source closed."
     },
     changelog: [
+      { date: "2026-12-12", change: "Added cross-reference to post 'JavaScript Iterators vs Arrays: When Lazy Evaluation Wins'" },
       { date: "2026-11-29", change: "Initial publication." }
     ]
   },
