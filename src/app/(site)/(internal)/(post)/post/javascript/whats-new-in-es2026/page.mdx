@@ -160,7 +160,9 @@ but a replacer can turn each one into raw JSON:
 </CodeBlock>
 
 `JSON.rawJSON()` only accepts text for a primitive JSON value. Passing `"{}"` or `"[1, 2]"` throws a `SyntaxError`,
-so it can't be used to splice arbitrary structures into the output.
+so it can't be used to splice arbitrary structures into the output. For a reviver that converts only the numbers
+that need it, exact decimals, older engines and common pitfalls, see
+[BigInt-Safe JSON with `JSON.parse` Source Text and `JSON.rawJSON()`](/tutorial/json-parse-source-text-rawjson).
 
 **Support:** Chrome and Edge 114, Firefox 135, Safari 18.4, Node 21.
 
