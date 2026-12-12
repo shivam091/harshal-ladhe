@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iterators vs Arrays Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>Iterators vs Arrays: Trade-off Lab</h1>
+        <p>Run one job three ways, with array methods, iterator helpers and a plain <code>for...of</code> loop, and see how much work each does. Then try the pitfalls that come with laziness.</p>
+      </header>
+
+      <p class="tip" id="support-tip" hidden>Your browser doesn't support iterator helpers, so the iterator rows and the pitfalls are disabled. They're supported in Chrome and Edge 122, Firefox 131, Safari 18.4 and Node 22 or later.</p>
+
+      <div class="tabs" role="tablist" aria-label="Playground mode" id="mode-switch">
+        <button class="tab tab--active" type="button" data-mode="lab" role="tab" aria-selected="true">Trade-off Lab</button>
+        <button class="tab" type="button" data-mode="pitfalls" role="tab" aria-selected="false">Pitfalls</button>
+      </div>
+
+      <div id="lab-demo" class="tab-panel tab-panel--active">
+        <fieldset class="control-group">
+          <legend>The job</legend>
+          <div class="fields-grid fields-grid--3">
+            <div class="field">
+              <label for="size-select">Source size</label>
+              <select id="size-select">
+                <option value="1000">1,000 numbers</option>
+                <option value="100000">100,000 numbers</option>
+                <option value="1000000" selected>1,000,000 numbers</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="match-select">filter() keeps</label>
+              <select id="match-select">
+                <option value="3">1 in 3 (common)</option>
+                <option value="1000">1 in 1,000 (rare)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="need-select">You need</label>
+              <select id="need-select">
+                <option value="first">The first 10 results</option>
+                <option value="all">Every result, summed</option>
+              </select>
+            </div>
+          </div>
+          <pre class="code" id="lab-code"></pre>
+          <div class="actions">
+            <button type="button" class="toggle-btn" id="run-btn">Run all three</button>
+          </div>
+        </fieldset>
+
+        <section class="demo-area" aria-label="Lab results">
+          <div class="table-wrap">
+            <table class="results-table">
+              <caption class="sr-only">Work done by each approach</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Approach</th>
+                  <th scope="col">Values read</th>
+                  <th scope="col">Callback calls</th>
+                  <th scope="col">Intermediate arrays</th>
+                  <th scope="col">Time (median)</th>
+                </tr>
+              </thead>
+              <tbody id="lab-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <output class="readout" id="lab-readout" aria-live="polite">Pick a job and press "Run all three".</output>
+      </div>
+
+      <div id="pitfalls-demo" class="tab-panel">
+        <fieldset class="control-group">
+          <legend>Try a pitfall</legend>
+          <div class="actions">
+            <button type="button" class="secondary-btn pitfall-btn" data-pitfall="oneShot">Read it twice</button>
+            <button type="button" class="secondary-btn pitfall-btn" data-pitfall="liveData">Change the source later</button>
+            <button type="button" class="secondary-btn pitfall-btn" data-pitfall="errorTiming">Where errors surface</button>
+            <button type="button" class="secondary-btn pitfall-btn" data-pitfall="earlyExit">Early exit closes the source</button>
+          </div>
+          <pre class="code" id="pitfall-code">Pick a pitfall to see its code.</pre>
+        </fieldset>
+
+        <output class="readout" id="pitfall-readout" aria-live="polite">The output appears here, in the order it happened.</output>
+      </div>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
