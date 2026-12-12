@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "json-parse-source-text-rawjson",
+    title: "BigInt-Safe JSON with context.source and JSON.rawJSON()",
+    description: "Editable JSON parsed three ways: a plain JSON.parse that rounds large integers, a reviver that reads context.source into BigInt, and a JSON.rawJSON() round trip that checks every number.",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "iterators-vs-arrays-lazy-evaluation",
     title: "Iterators vs Arrays Trade-off Lab",
     description: "Run one job with array methods, iterator helpers and a for...of loop over up to a million numbers, switch between needing the first 10 results and every result, and compare values read, callback calls, intermediate arrays and median time, then try four laziness pitfalls: one-shot reads, live source data, late errors and early exit closing the source.",
