@@ -72,6 +72,8 @@ import ResizeBoxModelDiagram from "@/components/mdx/ResizeBoxModelDiagram";
 import IntersectionGeometryDiagram from "@/components/mdx/IntersectionGeometryDiagram";
 import EventLoopDiagram from "@/components/mdx/EventLoopDiagram";
 import MicrotaskMacrotaskTimelineDiagram from "@/components/mdx/MicrotaskMacrotaskTimelineDiagram";
+import EagerLazyPipelineDiagram from "@/components/mdx/EagerLazyPipelineDiagram";
+import PipelineMemoryDiagram from "@/components/mdx/PipelineMemoryDiagram";
 import AnimationRangeDiagram from "@/components/mdx/AnimationRangeDiagram";
 import KeyframeStopsDiagram from "@/components/mdx/KeyframeStopsDiagram";
 import AnimationShorthandBuilder from "@/components/mdx/AnimationShorthandBuilder";
@@ -187,6 +189,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     IntersectionGeometryDiagram,
     EventLoopDiagram,
     MicrotaskMacrotaskTimelineDiagram,
+    EagerLazyPipelineDiagram,
+    PipelineMemoryDiagram,
     AnimationRangeDiagram,
     KeyframeStopsDiagram,
     AnimationShorthandBuilder,

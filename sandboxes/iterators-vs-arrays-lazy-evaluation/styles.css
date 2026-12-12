@@ -1,0 +1,106 @@
+.playground-header code,
+.tip code {
+  font-family: var(--pg-mono);
+  font-size: 0.85em;
+  color: var(--pg-text);
+}
+
+.tip {
+  margin: 0;
+}
+
+.tabs {
+  margin-block-end: 1rem;
+}
+
+/* The code preview sits between the fields and the run button, so it needs a gap on both sides. */
+.code {
+  margin-block: 0 0.875rem;
+  margin-inline: 0;
+  padding-block: 0.625rem;
+  padding-inline: 0.75rem;
+  font-family: var(--pg-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--pg-text);
+  background: var(--pg-surface-muted);
+  border: 0.0625rem solid var(--pg-border);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-block-end: 0.875rem;
+}
+
+.toggle-btn:disabled,
+.secondary-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.pitfall-btn[aria-pressed="true"] {
+  color: var(--pg-text);
+  border-color: var(--pg-primary);
+  background: var(--pg-primary-soft);
+}
+
+/* Five columns don't fit a phone, so the table scrolls sideways inside its own box instead of the page. */
+.table-wrap {
+  inline-size: 100%;
+  overflow-x: auto;
+}
+
+.results-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.results-table th,
+.results-table td {
+  padding-block: 0.5rem;
+  padding-inline: 0.625rem;
+  text-align: end;
+  border-block-end: 0.0625rem solid var(--pg-border);
+  white-space: nowrap;
+}
+
+.results-table th:first-child,
+.results-table td:first-child {
+  text-align: start;
+}
+
+.results-table th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--pg-text-muted);
+}
+
+.results-table td {
+  font-family: var(--pg-mono);
+  color: var(--pg-text);
+}
+
+.results-table td:first-child {
+  font-family: inherit;
+  font-weight: 600;
+}
+
+/* The fewest reads, calls or milliseconds in each column, marked with text as well as colour. */
+.results-table .best {
+  color: var(--pg-primary);
+  font-weight: 700;
+}
+
+.results-table .best::after {
+  content: " ★";
+}
+
+.readout {
+  max-block-size: 18rem;
+  overflow-y: auto;
+}
