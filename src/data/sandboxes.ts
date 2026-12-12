@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "css-relative-color-syntax",
+    title: "Relative Colour Syntax Playground",
+    description: "A palette of lighter, darker, muted, translucent, hue-rotated, complementary and triadic swatches all derived in CSS from one --brand colour, with lightness, hue and alpha controls and an oklch()/hsl() switch that shows why perceptual lightness matters.",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "css-random-function",
     title: "CSS random() Playground",
     description: "Confetti pieces whose position, size, rotation and colour all come from random(), with auto, element-scoped, --size and fixed 0.5 random keys, a step that snaps them to a 10% grid, a measured report of what the browser shares, and a JavaScript fallback where random() isn't supported.",
