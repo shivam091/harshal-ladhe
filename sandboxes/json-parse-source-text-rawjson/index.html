@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Source Text Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>Large Numbers Through JSON, Without Losing Digits</h1>
+        <p>A plain <code>JSON.parse()</code> rounds integers above <code>Number.MAX_SAFE_INTEGER</code>. The reviver's <code>context.source</code> and <code>JSON.rawJSON()</code> keep every digit, in and out.</p>
+      </header>
+
+      <p class="tip" id="support-tip" hidden>Your browser doesn't support <code>JSON.parse</code> source text access or <code>JSON.rawJSON()</code>, so only the plain parse runs. They're supported in Chrome and Edge 114, Firefox 135, Safari 18.4 and Node 21 or later.</p>
+
+      <fieldset class="control-group">
+        <legend>Input</legend>
+        <div class="field">
+          <label for="input">JSON</label>
+          <textarea id="input" rows="8" spellcheck="false">{
+  "orderId": 12345678901234567890,
+  "customerId": 9007199254740993,
+  "quantity": 3,
+  "price": 19.99,
+  "parentIds": [18014398509481985, 42]
+}</textarea>
+        </div>
+        <button type="button" class="toggle-btn" id="parse">Parse</button>
+      </fieldset>
+
+      <section class="demo-area result" aria-labelledby="plain-heading">
+        <h2 id="plain-heading">1. <code>JSON.parse(json)</code></h2>
+        <ul class="values" id="plain"></ul>
+      </section>
+
+      <section class="demo-area result" aria-labelledby="revived-heading">
+        <h2 id="revived-heading">2. <code>JSON.parse(json, reviveBigInts)</code></h2>
+        <ul class="values" id="revived"></ul>
+      </section>
+
+      <section class="demo-area result" aria-labelledby="output-heading">
+        <h2 id="output-heading">3. <code>JSON.stringify(result, replaceBigInts)</code></h2>
+        <output class="readout" id="output"></output>
+        <p class="status" id="round-trip" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
