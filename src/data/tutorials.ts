@@ -851,6 +851,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-12", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "json-parse-source-text-rawjson",
+    title: "BigInt-Safe JSON with `JSON.parse` Source Text and `JSON.rawJSON()`",
+    excerpt: "Parse and stringify big JSON numbers without losing digits.",
+    description: "Read large JSON integers as BigInt with the JSON.parse reviver's context.source, keep exact decimals, and write them back with JSON.rawJSON().",
+    category: ["JavaScript"],
+    tags: ["javascript", "json", "json-rawjson", "bigint", "floating-point", "es2026", "modern-js", "api-calls"],
+    image: {
+      path: "/assets/img/goodies/tutorials/json-parse-source-text-rawjson/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'BigInt-Safe JSON': the 20-digit ID 12345678901234567890 shown digit by digit three times, as the JSON text the API sent, as JSON.parse() rounds it with the last three digits turned to 000, and as context.source keeps it with every digit plus a BigInt n, above a reviver that calls BigInt(ctx.source) and a replacer that writes BigInt values back with JSON.rawJSON().",
+      caption: "A plain JSON.parse() silently rounds 12345678901234567890 to 12345678901234567000; reading context.source keeps every digit as a BigInt, and JSON.rawJSON() writes it back exactly."
+    },
+    changelog: [
+      { date: "2026-12-12", change: "Initial publication." }
+    ]
   }
 ];
 

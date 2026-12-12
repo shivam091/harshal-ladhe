@@ -1402,5 +1402,17 @@ export const tagMeta: Record<string, TagMeta> = {
   "abortcontroller": {
     title: "AbortController and AbortSignal",
     description: "Cancelling requests and tearing down listeners, timers and other work with `AbortController` and `AbortSignal`."
+  },
+  "json": {
+    title: "Working with JSON in JavaScript",
+    description: "Parsing and serialising JSON with `JSON.parse()` and `JSON.stringify()`, from revivers and replacers to keeping large numbers exact."
+  },
+  "json-rawjson": {
+    title: "JSON.parse Source Text and JSON.rawJSON()",
+    description: "Reading the exact source text of each JSON value with the reviver's `context.source`, and writing values verbatim with `JSON.rawJSON()`."
+  },
+  "bigint": {
+    title: "BigInt in JavaScript",
+    description: "Arbitrary-size integers with `BigInt`: when you need them, mixing them with numbers, and getting them in and out of JSON."
   }
 };
