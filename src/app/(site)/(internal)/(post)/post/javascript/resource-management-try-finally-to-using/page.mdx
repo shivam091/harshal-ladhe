@@ -232,7 +232,8 @@ runs that `finally`:
 
 `for...of`, `for await...of` and array destructuring all close an iterator they stop reading early, and so do the
 iterator helpers. That's the same "acquire, use, always release" shape as `try...finally`, tied to a loop rather
-than a block.
+than a block. How `take()` and `find()` use this to close a source early is covered in
+[JavaScript Iterators vs Arrays: When Lazy Evaluation Wins](/post/javascript/iterators-vs-arrays-lazy-evaluation#stopping-early-closes-the-source).
 
 The weak spot is iterators you drive yourself. If you call `next()` by hand and then drop the generator, nothing calls
 `return()`, and the `finally` never runs. And if a generator is closed before its first `next()`, its body never ran,
