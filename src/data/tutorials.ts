@@ -96,6 +96,7 @@ export const tutorials: Tutorial[] = [
       caption: "One colour declaration switching between light and dark themes automatically."
     },
     changelog: [
+      { date: "2026-12-12", change: "Added cross-reference to tutorial 'Building Colour Palettes with CSS Relative Colour Syntax'" },
       { date: "2026-11-15", change: "Added cross-reference to tutorial '`contrast-color()`: Automatic Readable Text on Any Background'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
       { date: "2026-10-08", change: "Added cross-reference to tutorial 'Theming Native Controls with `accent-color`'" },
@@ -645,6 +646,7 @@ export const tutorials: Tutorial[] = [
       caption: "Eight background colours, each with black or white text chosen by one contrast-color() rule."
     },
     changelog: [
+      { date: "2026-12-12", change: "Added cross-reference to tutorial 'Building Colour Palettes with CSS Relative Colour Syntax'" },
       { date: "2026-11-15", change: "Initial publication." }
     ]
   },
@@ -824,6 +826,7 @@ export const tutorials: Tutorial[] = [
       caption: "One CSS rule with random() gives every piece of confetti its own rotation, size and oklch() hue, with no JavaScript."
     },
     changelog: [
+      { date: "2026-12-12", change: "Added cross-reference to tutorial 'Building Colour Palettes with CSS Relative Colour Syntax'" },
       { date: "2026-12-11", change: "Initial publication." }
     ]
   },
