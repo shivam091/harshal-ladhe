@@ -1371,6 +1371,10 @@ export const tagMeta: Record<string, TagMeta> = {
     title: "Lazy Evaluation in JavaScript",
     description: "Deferring work until a value is actually needed, with iterators, generators and iterator helpers, and when it saves time and memory compared with arrays."
   },
+  "array-methods": {
+    title: "JavaScript Array Methods",
+    description: "Built-in array methods such as `map()`, `filter()`, `reduce()` and `toSorted()`: how they work, what they cost and when to use something else."
+  },
   "generators": {
     title: "JavaScript Generators",
     description: "Producing sequences on demand with `function*` and `yield`, including infinite sequences, cleanup in `finally` and the iterator protocol behind them."
