@@ -146,6 +146,9 @@ For money, store **integer minor units** (cents, pence, paise) and sum those. In
 `}
 </CodeBlock>
 
+If amounts arrive as JSON with more digits than a float can hold, they're rounded before your code sees them. To read
+them exactly, see [BigInt-Safe JSON with `JSON.parse` Source Text and `JSON.rawJSON()`](/tutorial/json-parse-source-text-rawjson).
+
 <RainbowDivider />
 
 ## Use Cases

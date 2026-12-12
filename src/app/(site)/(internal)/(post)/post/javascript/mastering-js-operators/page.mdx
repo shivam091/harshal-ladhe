@@ -1303,7 +1303,8 @@ The table below lists the operators covered in this guide, ordered from highest 
 <Details summary="Can I use arithmetic operators with BigInt?">
   Yes — `+`, `-`, `*`, `/`, `%` and `**` all work on `BigInt` values, but both operands must be `BigInt`. Mixing a
   `BigInt` with a regular number throws a `TypeError`, `/` rounds towards zero, and the unary `+` isn't allowed at
-  all. Convert explicitly with `BigInt()` or `Number()` first.
+  all. Convert explicitly with `BigInt()` or `Number()` first. To read and write `BigInt` values as JSON numbers
+  without losing digits, see [BigInt-Safe JSON with `JSON.parse` Source Text and `JSON.rawJSON()`](/tutorial/json-parse-source-text-rawjson).
 </Details>
 
 <Details summary="What's the difference between the in operator and Object.hasOwn()?">
