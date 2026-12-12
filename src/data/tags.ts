@@ -979,6 +979,10 @@ export const tagMeta: Record<string, TagMeta> = {
     title: "CSS `::scroll-marker` and `::scroll-button()`",
     description: "Generating a carousel's pagination dots and previous and next buttons in CSS, with the current slide tracked by `:target-current`."
   },
+  "relative-color-syntax": {
+    title: "CSS Relative Colour Syntax",
+    description: "Deriving new colours from an existing one with `oklch(from …)`, `rgb(from …)` and friends — tints, shades, transparency and hue shifts from a single token."
+  },
   "css-2025": {
     title: "Modern CSS Features of 2025",
     description: "Recently supported CSS features and units worth adopting now, from dynamic viewport units to conditional values."
