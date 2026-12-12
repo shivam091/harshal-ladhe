@@ -1077,6 +1077,27 @@ export const posts: Post[] = [
     changelog: [
       { date: "2026-12-09", change: "Initial publication" }
     ]
+  },
+  {
+    slug: "iterators-vs-arrays-lazy-evaluation",
+    title: "JavaScript Iterators vs Arrays: When Lazy Evaluation Wins",
+    excerpt: "Know when lazy iterators beat eager array methods.",
+    description: "JavaScript iterator helpers vs array methods: when lazy evaluation saves work with take(), generators and big data, and when arrays are faster and simpler.",
+    category: ["JavaScript"],
+    tags: ["javascript", "iterators", "iterator-helpers", "lazy-evaluation", "array-methods", "generators", "performance", "es2025", "modern-js", "functional-programming"],
+    image: {
+      path: "/assets/img/posts/javascript/iterators-vs-arrays-lazy-evaluation/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Iterators vs Arrays: the eager pipeline data.filter(even).map(×10).slice(0, 2) builds a new array at every step, 12 callbacks and 3 arrays, while the lazy iterator version reads only 1 to 4 and stops after two results, 6 callbacks and no arrays, above lists of when each one wins.",
+      caption: "Same pipeline, same two results, but the lazy version never reads 5 to 8. Arrays still win for indexing, reuse, sorting and small data."
+    },
+    toc: { maxLevel: 3 },
+    signoff: "I went into this one expecting to write \"lazy is faster\" and came out with \"lazy does less work, when there's work to skip\", which is a less exciting headline and a much more useful rule. Getting there meant counting rather than guessing: two to-scale diagrams, one tracing eight values cell by cell through both pipelines and one weighing what each holds in memory, a trade-off lab that times array methods, iterator helpers and a plain loop side by side while tallying every read, callback and throwaway array, a pitfalls tab that runs the one-shot, live-data, late-error and early-exit traps for real, and rerunning the benchmark on Node 26.7 until the numbers in the prose matched what the engine actually did. Run the lab in your own browser before you trust my numbers, and next time you write filter().slice(), ask whether you really needed every match. 🔁",
+    changelog: [
+      { date: "2026-12-12", change: "Initial publication" }
+    ]
   }
 ];
 
