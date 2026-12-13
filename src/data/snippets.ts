@@ -410,6 +410,29 @@ export const snippets: Snippet[] = [
       { date: "2026-12-12", change: "Added cross-reference to tutorial 'BigInt-Safe JSON with `JSON.parse` Source Text and `JSON.rawJSON()`'" },
       { date: "2026-12-09", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "getorinsertcomputed-lazy-cache",
+    title: "Lazy Caching in JavaScript with `getOrInsertComputed()`",
+    excerpt: "Memoise functions and dedupe requests with getOrInsertComputed().",
+    description: "Build lazy caches in JavaScript with ES2026 getOrInsertComputed(): memoised functions, WeakMap per-object caches and promise caches that dedupe requests.",
+    link: {
+      label: "Read the full tutorial: JavaScript Map `getOrInsert()` and `getOrInsertComputed()` Explained",
+      href: "/tutorial/map-upsert-getorinsert"
+    },
+    category: ["JavaScript"],
+    tags: ["javascript", "map-upsert", "memoization", "caching", "weakmap", "promises", "es2026"],
+    image: {
+      path: "/assets/img/goodies/snippets/getorinsertcomputed-lazy-cache/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for a JavaScript lazy caching snippet: a cache.getOrInsertComputed(key, fn) panel showing fibonacci(40) and getUser(42) as one MISS each followed by HITs from the cache, beside cards for memoize, a WeakMap per-object cache and a promise cache that evicts on rejection, on a dark green background.",
+      caption: "Cache misses run fn(key) once; every hit reuses the stored result or promise."
+    },
+    changelog: [
+      { date: "2026-12-13", change: "Initial publication." }
+    ]
   }
 ];
 
