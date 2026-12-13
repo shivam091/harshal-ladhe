@@ -48,7 +48,9 @@ wraps it so you can pass a number of milliseconds straight in.
 3. **A zero duration is the exception.** With every unit hidden, the word styles return an empty string, so the
    helper sets `secondsDisplay: "always"` to get `"0 sec"` instead.
 4. **Formatters are cached** per locale and style. Creating one does the locale lookup, which is the slow part, so
-   it's worth doing once rather than on every render.
+   it's worth doing once rather than on every render. In Chrome 145, Firefox 144, Safari 26.2 and Node 26 or later,
+   `formatters.getOrInsertComputed(key, () => new Intl.DurationFormat(locale, options))` does the same in one call; see
+   [JavaScript Map `getOrInsert()` and `getOrInsertComputed()` Explained](/tutorial/map-upsert-getorinsert).
 5. **`locale` is optional.** Leave it out and the runtime uses the visitor's own language.
 
 <RainbowDivider />
