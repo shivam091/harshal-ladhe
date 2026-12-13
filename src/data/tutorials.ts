@@ -887,6 +887,7 @@ export const tutorials: Tutorial[] = [
       caption: "Three has/set/get lookups replaced by one getOrInsertComputed() call."
     },
     changelog: [
+      { date: "2026-12-13", change: "Added cross-reference to snippet 'Lazy Caching in JavaScript with `getOrInsertComputed()`'" },
       { date: "2026-12-13", change: "Initial publication." }
     ]
   }
