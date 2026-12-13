@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "map-upsert-getorinsert",
+    title: "Grouping Words with getOrInsertComputed()",
+    description: "Group a sentence's words into a Map with has/set/get, getOrInsert(key, []) and getOrInsertComputed(key, () => []), comparing map calls and arrays created, then count words with getOrInsert(word, 0).",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "json-parse-source-text-rawjson",
     title: "BigInt-Safe JSON with context.source and JSON.rawJSON()",
     description: "Editable JSON parsed three ways: a plain JSON.parse that rounds large integers, a reviver that reads context.source into BigInt, and a JSON.rawJSON() round trip that checks every number.",
