@@ -1414,5 +1414,9 @@ export const tagMeta: Record<string, TagMeta> = {
   "bigint": {
     title: "BigInt in JavaScript",
     description: "Arbitrary-size integers with `BigInt`: when you need them, mixing them with numbers, and getting them in and out of JSON."
+  },
+  "weakmap": {
+    title: "JavaScript WeakMap",
+    description: "Attaching data to objects without keeping them alive using `WeakMap`, its key rules, and patterns such as per-object caches."
   }
 };
