@@ -508,6 +508,9 @@ This operator is also known as _**Nullish Coalescing Assignment**_.
 `}
 </CodeBlock>
 
+`??=` can't target a `Map` entry, because `map.get(key)` isn't something you can assign to. For the `Map` equivalent,
+see [JavaScript Map `getOrInsert()` and `getOrInsertComputed()` Explained](/tutorial/map-upsert-getorinsert).
+
 **Compatibility: ES2021+**
 
 ### Bitwise Assignment Operators
