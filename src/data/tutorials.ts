@@ -870,6 +870,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-12", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "map-upsert-getorinsert",
+    title: "JavaScript Map `getOrInsert()` and `getOrInsertComputed()` Explained",
+    excerpt: "Replace Map has/set/get boilerplate with one upsert call.",
+    description: "Replace has/set/get with ES2026 Map and WeakMap getOrInsert() and getOrInsertComputed(): counters, grouping, nested maps, caches and browser support.",
+    category: ["JavaScript"],
+    tags: ["javascript", "map-upsert", "data-structures", "weakmap", "es2026", "polyfills"],
+    image: {
+      path: "/assets/img/goodies/tutorials/map-upsert-getorinsert/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for a JavaScript Map getOrInsert() tutorial: a 'Before: three lookups' card with has, set and get code, an arrow to an 'After: one call' card with map.getOrInsertComputed(id, () => []).push(order), and three cards below for getOrInsert() counters, getOrInsertComputed() building a Set, and Map and WeakMap support in Chrome 145, Firefox 144, Safari 26.2 and Node 26, on a light teal background.",
+      caption: "Three has/set/get lookups replaced by one getOrInsertComputed() call."
+    },
+    changelog: [
+      { date: "2026-12-13", change: "Initial publication." }
+    ]
   }
 ];
 
