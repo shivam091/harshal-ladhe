@@ -433,6 +433,29 @@ export const snippets: Snippet[] = [
     changelog: [
       { date: "2026-12-13", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "error-iserror-cross-realm",
+    title: "Reliable Error Detection in JavaScript with `Error.isError()`",
+    excerpt: "Detect genuine JavaScript errors across iframes and realms.",
+    description: "Detect genuine errors with ES2026's Error.isError(): why instanceof fails across iframes and node:vm realms, spoof-proof checks and a toString fallback.",
+    link: {
+      label: "Read the full post: What's New in ES2026",
+      href: "/post/javascript/whats-new-in-es2026"
+    },
+    category: ["JavaScript"],
+    tags: ["javascript", "error-handling", "error-iserror", "cross-realm", "nodejs", "es2026", "polyfills"],
+    image: {
+      path: "/assets/img/goodies/snippets/error-iserror-cross-realm/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Reliable Errors with Error.isError()': a TypeError from an iframe or node:vm realm crossing into your page, and a table comparing instanceof Error, a toString check and Error.isError() on that error and two lookalikes. Only Error.isError() gets all three right.",
+      caption: "instanceof trusts the prototype, toString trusts the tag; Error.isError() gets every case right."
+    },
+    changelog: [
+      { date: "2026-12-14", change: "Initial publication." }
+    ]
   }
 ];
 
