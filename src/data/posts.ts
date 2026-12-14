@@ -263,6 +263,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 4 },
     signoff: "Every operator in this guide—from `+` to `??=`—got its own runnable example, and the precedence table alone went through more revisions than I'd like to admit before it was scannable at a glance. This is the most thorough reference on the site so far; thanks for working through all of it with me. Go write cleaner conditionals. ✨",
     changelog: [
+      { date: "2026-12-14", change: "Added cross-reference to snippet 'Reliable Error Detection in JavaScript with `Error.isError()`'" },
       { date: "2026-12-13", change: "Added cross-reference to tutorial 'JavaScript Map `getOrInsert()` and `getOrInsertComputed()` Explained'" },
       { date: "2026-12-12", change: "Added cross-reference to tutorial 'BigInt-Safe JSON with `JSON.parse` Source Text and `JSON.rawJSON()`'" },
       { date: "2026-12-09", change: "Added cross-reference to snippet 'Exact Floating-Point Sums with `Math.sumPrecise()`'" },
@@ -850,6 +851,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "No new syntax this year, just seven helpers I'm glad to delete from my own utility files. The time went into checking rather than writing: running the examples, matching every version number against MDN's compatibility data, and confirming each feature against the published specification, which is also how I untangled the Temporal and using mix-up that keeps doing the rounds. I hope the support table saves you a few searches. 🧰",
     changelog: [
+      { date: "2026-12-14", change: "Added cross-reference to snippet 'Reliable Error Detection in JavaScript with `Error.isError()`'" },
       { date: "2026-12-13", change: "Added cross-reference to snippet 'Lazy Caching in JavaScript with `getOrInsertComputed()`'" },
       { date: "2026-12-13", change: "Added cross-reference to tutorial 'JavaScript Map `getOrInsert()` and `getOrInsertComputed()` Explained'" },
       { date: "2026-12-12", change: "Added cross-reference to tutorial 'BigInt-Safe JSON with `JSON.parse` Source Text and `JSON.rawJSON()`'" },
