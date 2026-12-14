@@ -358,7 +358,8 @@ The cross-realm case is easy to reproduce with an iframe, which has its own set 
 </CodeBlock>
 
 It's most useful in logging, error-reporting and serialisation code that receives values from places you don't
-control.
+control. For a `node:vm` demo, the lookalikes each check gets wrong and a fallback for older engines, see
+[Reliable Error Detection in JavaScript with `Error.isError()`](/snippet/error-iserror-cross-realm).
 
 **Support:** Chrome and Edge 134, Firefox 138, Node 24.3. Safari 18.4 has a partial implementation that returns `false`
 for `DOMException` instances, with full support in Technology Preview. Feature-detect with
