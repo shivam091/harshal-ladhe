@@ -667,6 +667,7 @@ export const tutorials: Tutorial[] = [
       caption: "Search matches painted with ::highlight(), with 0 mark elements added to the DOM."
     },
     changelog: [
+      { date: "2026-12-15", change: "Added cross-reference to tutorial 'Safer Dynamic Regex: `RegExp.escape()`, Modifiers and Duplicate Named Groups'" },
       { date: "2026-11-16", change: "Initial publication." }
     ]
   },
