@@ -890,6 +890,25 @@ export const tutorials: Tutorial[] = [
       { date: "2026-12-13", change: "Added cross-reference to snippet 'Lazy Caching in JavaScript with `getOrInsertComputed()`'" },
       { date: "2026-12-13", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "regexp-escape-and-modifiers",
+    title: "Safer Dynamic Regex: `RegExp.escape()`, Modifiers and Duplicate Named Groups",
+    excerpt: "Escape regex input, scope flags and share group names.",
+    description: "Build JavaScript regex from user input safely with RegExp.escape(), scope i, m and s flags with (?i:...) modifiers and reuse duplicate named capture groups.",
+    category: ["JavaScript"],
+    tags: ["javascript", "regex", "es2025", "secure-coding", "feature-detection", "transpilation", "polyfills"],
+    image: {
+      path: "/assets/img/goodies/tutorials/regexp-escape-and-modifiers/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Safer Dynamic Regex': cards showing RegExp.escape() making 1.5, c++ and $5.00 literal, (?i:...) modifiers applying a flag to one group, and duplicate named groups reading 2025-06-26 and 26/06/2025 into the same year.",
+      caption: "Escape the data, write the syntax yourself: RegExp.escape(), inline modifiers and duplicate named groups."
+    },
+    changelog: [
+      { date: "2026-12-15", change: "Initial publication." }
+    ]
   }
 ];
 

@@ -1430,5 +1430,9 @@ export const tagMeta: Record<string, TagMeta> = {
   "cross-realm": {
     title: "Cross-Realm JavaScript: iframes and vm Contexts",
     description: "How separate realms such as iframes and `node:vm` contexts get their own built-ins, why `instanceof` fails across them, and the checks that don't."
+  },
+  "regex": {
+    title: "Regular Expressions (Regex) in JavaScript",
+    description: "Writing, escaping and debugging JavaScript regular expressions: flags, named groups, building patterns from user input safely and the newest regex syntax."
   }
 };
