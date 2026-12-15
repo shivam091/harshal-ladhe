@@ -456,6 +456,29 @@ export const snippets: Snippet[] = [
     changelog: [
       { date: "2026-12-14", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "regexp-escape-user-input",
+    title: "Escape User Input for JavaScript Regex with `RegExp.escape()`",
+    excerpt: "Escape user input safely for JavaScript regex patterns.",
+    description: "Escape user input for JavaScript regex with RegExp.escape(): a one-line fallback for older engines, a safe search highlighter and whole-word matching.",
+    link: {
+      label: "Read the full tutorial: Safer Dynamic Regex: RegExp.escape(), Modifiers and Duplicate Named Groups",
+      href: "/tutorial/regexp-escape-and-modifiers"
+    },
+    category: ["JavaScript"],
+    tags: ["javascript", "regex", "es2025", "secure-coding", "polyfills", "feature-detection"],
+    image: {
+      path: "/assets/img/goodies/snippets/regexp-escape-user-input/cover.webp",
+      width: 1344,
+      height: 896,
+      type: "image/webp",
+      alt: "Cover for 'Escape User Input for JavaScript Regex with RegExp.escape()': a search for c++ highlighting C++ and c++, wholeWord(\"c++\") skipping c++11, new RegExp(\"c++\") throwing a SyntaxError, RegExp.escape(\"c++\") returning \\x63\\+\\+, and a fallback for older engines.",
+      caption: "Raw input throws; RegExp.escape() makes c++ match literally, even as a whole word, with a fallback for older engines."
+    },
+    changelog: [
+      { date: "2026-12-15", change: "Initial publication." }
+    ]
   }
 ];
 
