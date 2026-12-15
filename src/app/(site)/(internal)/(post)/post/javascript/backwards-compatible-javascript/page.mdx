@@ -205,8 +205,10 @@ becomes a rejection, which is exactly the behaviour `Promise.try` promises.
 Hand-written polyfills are fine for something this small, but spec details add up quickly: argument validation,
 edge cases, property attributes. For anything bigger, use a maintained library. For cases small enough to hand-write, see
 [Bytes to Hex and Back with `Uint8Array.fromHex()` and `toHex()`](/snippet/uint8array-hex-encoding), which pairs the native
-methods with a `padStart()` fallback, and [Exact Floating-Point Sums with `Math.sumPrecise()`](/snippet/math-sumprecise-exact-sums),
-which falls back to Neumaier summation.
+methods with a `padStart()` fallback, [Exact Floating-Point Sums with `Math.sumPrecise()`](/snippet/math-sumprecise-exact-sums),
+which falls back to Neumaier summation, and
+[Escape User Input for JavaScript Regex with `RegExp.escape()`](/snippet/regexp-escape-user-input), which falls back to a
+one-line `replace()`.
 
 ### core-js
 
