@@ -972,6 +972,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "This one took more reading than writing: Baseline's status definitions and the 30-month rule, the core-js and Babel docs, TypeScript's release notes on downlevelling `using`, and the polyfill.io incident reports, so the advice rests on how the tools behave today rather than on habit. Most compatibility bugs I've chased came down to mixing up a missing API with missing syntax, which is why the whole post is built around that one table. I hope it helps you pick the right tool first time, and maybe delete a polyfill or two you no longer need. 🧰",
     changelog: [
+      { date: "2026-12-15", change: "Added cross-reference to snippet 'Escape User Input for JavaScript Regex with `RegExp.escape()`'" },
       { date: "2026-12-15", change: "Added cross-reference to tutorial 'Safer Dynamic Regex: `RegExp.escape()`, Modifiers and Duplicate Named Groups'" },
       { date: "2026-12-12", change: "Removed broken link to post 'What's New in ES2025'" },
       { date: "2026-12-10", change: "Replaced broken tutorial link with cross-reference to post 'Resource Management in JavaScript: From `try`/`finally` to `using`'" },
