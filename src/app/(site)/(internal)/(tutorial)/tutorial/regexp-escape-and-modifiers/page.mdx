@@ -365,8 +365,9 @@ The fallback escapes pattern syntax, which covers the common case: user text on 
 It doesn't escape a leading letter or digit, so don't append its output straight after a backreference or `\c`. It
 leaves `-` unescaped, because `\-` outside a character class is a `SyntaxError` with the `u` or `v` flag, so don't use
 it inside `[...]`. For full compatibility, `core-js` has a polyfill. The
-[CSS Custom Highlight API](/tutorial/css-custom-highlight-api) tutorial uses a fallback like this to highlight search
-results.
+[Escape User Input for JavaScript Regex with `RegExp.escape()`](/snippet/regexp-escape-user-input) snippet packages
+this fallback with a search highlighter, and the [CSS Custom Highlight API](/tutorial/css-custom-highlight-api)
+tutorial uses one like it to highlight search results.
 
 ### Modifiers and Duplicate Groups Can't Be Polyfilled
 
