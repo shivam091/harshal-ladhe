@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "regexp-escape-and-modifiers",
+    title: "Escaped Search, Inline Modifiers and Duplicate Named Groups",
+    description: "Search a paragraph with a term built into new RegExp(), toggle RegExp.escape() to see 1.5, c++, (c) and $5.00 match too much, nothing or throw without it, then test (?i:...), (?-i:...), (?m:...) and (?s:...) modifiers and a duplicate named group date pattern on your own strings.",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "map-upsert-getorinsert",
     title: "Grouping Words with getOrInsertComputed()",
     description: "Group a sentence's words into a Map with has/set/get, getOrInsert(key, []) and getOrInsertComputed(key, () => []), comparing map calls and arrays created, then count words with getOrInsert(word, 0).",
