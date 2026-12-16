@@ -851,6 +851,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "No new syntax this year, just seven helpers I'm glad to delete from my own utility files. The time went into checking rather than writing: running the examples, matching every version number against MDN's compatibility data, and confirming each feature against the published specification, which is also how I untangled the Temporal and using mix-up that keeps doing the rounds. I hope the support table saves you a few searches. 🧰",
     changelog: [
+      { date: "2026-12-16", change: "Added cross-reference to tutorial 'JavaScript `Float16Array`: Half-Precision Numbers Explained'" },
       { date: "2026-12-15", change: "Added cross-reference to tutorial 'Safer Dynamic Regex: `RegExp.escape()`, Modifiers and Duplicate Named Groups'" },
       { date: "2026-12-14", change: "Added cross-reference to snippet 'Reliable Error Detection in JavaScript with `Error.isError()`'" },
       { date: "2026-12-13", change: "Added cross-reference to snippet 'Lazy Caching in JavaScript with `getOrInsertComputed()`'" },

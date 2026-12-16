@@ -17,7 +17,9 @@ it to the nearest number it can represent, and nothing tells you:
 </CodeBlock>
 
 The last digits are gone, and with them the ability to look the record up again. The same thing happens to decimals with
-more digits than a float holds, and formatting such as the trailing zero in `1.50` is lost too.
+more digits than a float holds, and formatting such as the trailing zero in `1.50` is lost too. For how a float's bits
+limit its range and digits, see
+[JavaScript `Float16Array`: Half-Precision Numbers Explained](/tutorial/float16array-half-precision).
 
 Two additions to `JSON` fix both directions. In `JSON.parse()`, the reviver function now receives the **original source
 text** of each value, so you can turn it into a `BigInt` or keep it as a string before it's rounded. In
