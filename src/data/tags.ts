@@ -1434,5 +1434,13 @@ export const tagMeta: Record<string, TagMeta> = {
   "regex": {
     title: "Regular Expressions (Regex) in JavaScript",
     description: "Writing, escaping and debugging JavaScript regular expressions: flags, named groups, building patterns from user input safely and the newest regex syntax."
+  },
+  "webgpu": {
+    title: "WebGPU in JavaScript: Buffers, Vertex Data and Shaders",
+    description: "Using the WebGPU API from JavaScript: requesting a device, filling GPU buffers, choosing vertex formats and using 16-bit floats in WGSL shaders."
+  },
+  "float16array": {
+    title: "JavaScript `Float16Array` and Half-Precision Floats",
+    description: "Storing 16-bit half-precision numbers with `Float16Array`, `Math.f16round()` and `DataView`: range, rounding, memory savings and browser support."
   }
 };
