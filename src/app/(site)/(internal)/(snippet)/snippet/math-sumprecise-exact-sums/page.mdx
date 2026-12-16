@@ -159,7 +159,9 @@ them exactly, see [BigInt-Safe JSON with `JSON.parse` Source Text and `JSON.rawJ
   swallow small ones.
 - **Tests and comparisons** that need the same total whatever order the values come in. With `reduce()`, reordering
   the input can change the result; with `Math.sumPrecise()`, it can't.
-- **Scientific and graphics code** that adds many small increments to a large value.
+- **Scientific and graphics code** that adds many small increments to a large value. If that data is stored as 16-bit
+  floats, a running total kept in the array can stop growing altogether; see
+  [JavaScript `Float16Array`: Half-Precision Numbers Explained](/tutorial/float16array-half-precision).
 
 <RainbowDivider />
 
