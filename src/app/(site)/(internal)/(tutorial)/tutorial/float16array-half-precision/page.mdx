@@ -1,0 +1,425 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("float16array-half-precision");
+
+## Introduction
+
+JavaScript numbers are 64-bit floats, and typed arrays have long offered two smaller options for storing them in bulk:
+`Float64Array` with 8 bytes per value and `Float32Array` with 4. GPUs and machine learning models often use a third
+format, **16-bit half precision**, which takes 2 bytes per value. Until ES2025, JavaScript had no way to read or write
+it, so code that handled half-precision data packed and unpacked the bits by hand in a `Uint16Array`.
+
+ES2025 added native support in three places:
+
+- **`Float16Array`**, a typed array that stores each element as a 16-bit float.
+- **`Math.f16round()`**, which rounds a number to the nearest half-precision value, the way `Math.fround()` does for
+  32-bit floats.
+- **`DataView.prototype.getFloat16()` and `setFloat16()`**, for reading and writing half-precision values at any
+  offset in binary data.
+
+Half the memory of `Float32Array` isn't a free win: a 16-bit float has a small range and only about three significant
+decimal digits. This tutorial shows where those limits are, when the savings are worth it, and the mistakes that are
+easy to make.
+
+<RainbowDivider />
+
+## Basic Usage
+
+Create a `Float16Array` like any other typed array. Each number is rounded to the nearest 16-bit value as it goes in:
+
+<CodeBlock language="js">
+{`
+  const readings = new Float16Array([0.5, 19.99, 3000.7]);
+
+  readings[0];          // 0.5: stored exactly
+  readings[1];          // 19.984375: close, but not exact
+  readings[2];          // 3000: the fraction is gone
+  readings.byteLength;  // 6: two bytes per number
+`}
+</CodeBlock>
+
+Small, simple values survive, and larger ones lose detail. The next two sections explain why.
+
+<RainbowDivider />
+
+## What Half Precision Means
+
+All three formats are IEEE 754 floating-point numbers. Each splits its bits into a **sign**, an **exponent** that sets
+the scale, and a **mantissa** that holds the digits. Fewer bits means a smaller range and fewer digits:
+
+| Format | Typed array | Bytes | Sign / exponent / mantissa bits | Largest finite value | Significant decimal digits |
+| --- | --- | --- | --- | --- | --- |
+| Double precision (binary64) | `Float64Array` | 8 | 1 / 11 / 52 | about 1.8 × 10³⁰⁸ | about 15.9 |
+| Single precision (binary32) | `Float32Array` | 4 | 1 / 8 / 23 | about 3.4 × 10³⁸ | about 7.2 |
+| Half precision (binary16) | `Float16Array` | 2 | 1 / 5 / 10 | 65504 | about 3.3 |
+
+Most float16 values are worked out as `(-1)^sign × 2^(exponent - 15) × (1 + mantissa / 1024)`. Subtracting 15 lets the
+stored exponent, which is never negative, stand for small scales as well as large ones. Two exponents are special: 31
+means `Infinity` or `NaN`, and 0 means zero or a **subnormal** number, a tiny value that gives up digits to get closer
+to zero.
+
+The value `3.14159`, for example, is stored as `0x4248`:
+
+<CodeBlock language="text">
+{`
+  0 10000 1001001000
+  │ │     └─ mantissa 584:  1 + 584 / 1024 = 1.5703125
+  │ └─ exponent 16:  2^(16 - 15) = 2
+  └─ sign 0: positive
+
+  2 × 1.5703125 = 3.140625
+`}
+</CodeBlock>
+
+The nearest float16 to `3.14159` is `3.140625`: three correct digits, and no more.
+
+<RainbowDivider />
+
+## Range and Precision in Numbers
+
+These are the limits to keep in mind:
+
+| Limit | Value |
+| --- | --- |
+| Largest finite value | `65504` |
+| Smallest positive normal value | `2^-14`, about `0.000061035` |
+| Smallest positive subnormal value | `2^-24`, about `0.0000000596` |
+| Gap between `1` and the next value (epsilon) | `2^-10`, about `0.000977` |
+| Largest range where every integer is exact | `-2048` to `2048` |
+
+The gap between neighbouring values doubles each time the value does:
+
+| Range | Gap between values |
+| --- | --- |
+| 1 to 2 | 0.0009765625 |
+| 512 to 1024 | 0.5 |
+| 2048 to 4096 | 2 |
+| 32768 to 65504 | 32 |
+
+So above 1024 there are no fractions, above 2048 odd integers disappear, and near the top values are 32 apart:
+
+<CodeBlock language="js">
+{`
+  Math.f16round(512.3);    // 512.5
+  Math.f16round(1000.7);   // 1000.5
+  Math.f16round(2049);     // 2048
+  Math.f16round(2051);     // 2052
+  Math.f16round(32785);    // 32800
+  Math.f16round(65519);    // 65504
+  Math.f16round(65520);    // Infinity
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## `Float16Array`
+
+`Float16Array` has the same constructors and methods as every other typed array, and a `BYTES_PER_ELEMENT` of `2`:
+
+<CodeBlock language="js">
+{`
+  const weights = new Float16Array([0.1, 0.5, 3.14159, 70000]);
+
+  weights;                         // Float16Array [0.0999755859375, 0.5, 3.140625, Infinity]
+  weights.byteLength;              // 8
+  Float16Array.BYTES_PER_ELEMENT;  // 2
+
+  new Float16Array(1_000_000).byteLength;  // 2000000 (a Float32Array would need 4000000)
+`}
+</CodeBlock>
+
+Values are rounded **when they're written**. Reading one gives back an ordinary JavaScript number, so arithmetic happens
+in full 64-bit precision, and the result is only rounded if you store it back in the array:
+
+<CodeBlock language="js">
+{`
+  const h = new Float16Array([1.5, 2.25]);
+
+  typeof h[0];     // "number"
+  h[0] * h[1];     // 3.375: computed as a normal 64-bit number
+
+  h[0] = 0.1;
+  h[0];            // 0.0999755859375: rounded on the way in
+`}
+</CodeBlock>
+
+Converting from another typed array rounds each value, which is a quick way to shrink existing data:
+
+<CodeBlock language="js">
+{`
+  const full = new Float32Array([0.25, 0.7333, 1]);
+  const half = new Float16Array(full);  // Float16Array [0.25, 0.7333984375, 1]
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## `Math.f16round()`
+
+`Math.f16round(x)` returns the number you'd get by storing `x` in a `Float16Array` and reading it back. Use it to check
+whether a value survives the conversion, or to compare against what's stored:
+
+<CodeBlock language="js">
+{`
+  Math.f16round(0.5);        // 0.5: exactly representable
+  Math.f16round(0.1);        // 0.0999755859375
+  Math.f16round(1 / 3);      // 0.333251953125
+  Math.f16round(1e-10);      // 0: too small, rounds to zero
+  Math.f16round("1.5");      // 1.5: the argument is converted to a number first
+
+  const fitsExactly = (x) => Math.f16round(x) === x;
+
+  fitsExactly(0.75);  // true
+  fitsExactly(0.7);   // false
+  fitsExactly(2049);  // false
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Reading and Writing Binary Data with `DataView`
+
+Binary formats often mix value types, such as a header of integers followed by half-precision floats. `DataView` reads
+and writes each one at any byte offset, and now handles float16 too:
+
+<CodeBlock language="js">
+{`
+  const buffer = new ArrayBuffer(6);
+  const view = new DataView(buffer);
+
+  view.setFloat16(0, 0.5, true);     // true = little-endian
+  view.setFloat16(2, -2, true);
+  view.setFloat16(4, 1000.3, true);  // rounded to 1000.5
+
+  view.getFloat16(4, true);          // 1000.5
+  new Uint8Array(buffer);            // Uint8Array [0, 56, 0, 192, 209, 99]
+`}
+</CodeBlock>
+
+The last argument sets the byte order, meaning which of a value's two bytes comes first. It defaults to **big-endian**
+(largest part first) when you leave it out. Typed arrays use the platform's order instead, which is little-endian on
+practically all current hardware. To read data written from a
+`Float16Array`, or almost any GPU or model file, pass `true`.
+
+`setFloat16()` is also the easiest way to see a value's raw bits:
+
+<CodeBlock language="js">
+{`
+  function float16Bits(value) {
+    const view = new DataView(new ArrayBuffer(2));
+    view.setFloat16(0, value);
+    return view.getUint16(0).toString(2).padStart(16, "0");
+  }
+
+  float16Bits(1);        // "0011110000000000"
+  float16Bits(-2.5);     // "1100000100000000"
+  float16Bits(65504);    // "0111101111111111"
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## How Rounding Works
+
+When a number falls between two half-precision values, it's rounded to the **nearest** one. If it's exactly halfway,
+it goes to the one whose last mantissa bit is 0, known as **round half to even**. That's why `2049`, halfway between
+`2048` and `2050`, becomes `2048`, while `2051` becomes `2052`.
+
+At the edges of the range:
+
+- **Overflow:** anything from `65520` upwards becomes `Infinity`, and from `-65520` downwards `-Infinity`.
+- **Underflow:** anything within `2^-25` of zero becomes `0`, keeping its sign. Between `2^-24` and `2^-14`, values are
+  subnormal and keep fewer digits.
+- **Special values:** `NaN`, `Infinity`, `-Infinity` and `-0` are stored as they are.
+
+<CodeBlock language="js">
+{`
+  Math.f16round(65519);     // 65504
+  Math.f16round(-70000);    // -Infinity
+  Math.f16round(6e-5);      // 0.00006002187728881836: subnormal, fewer digits
+  Math.f16round(2e-8);      // 0
+  Math.f16round(-1e-10);    // -0
+`}
+</CodeBlock>
+
+### Don't Round Twice
+
+Converting a number to float32 first and then to float16 can give a different answer from converting it directly. The
+first rounding can land exactly on a halfway point, and the second then goes the other way:
+
+<CodeBlock language="js">
+{`
+  const x = 1 + 2 ** -11 + 2 ** -30;  // just above halfway between 1 and 1.0009765625
+
+  Math.f16round(x);                // 1.0009765625: correct
+  Math.f16round(Math.fround(x));   // 1: float32 rounds to exactly halfway, then ties go to even
+`}
+</CodeBlock>
+
+It's only one step, so it rarely matters for graphics. Where results must match another tool's exactly, convert from the
+original 64-bit values.
+
+<RainbowDivider />
+
+## Where the Memory Savings Matter
+
+Half precision is a storage format. It pays off when you have a lot of numbers with a small, known range, and the bytes
+have to travel over the network or into GPU memory.
+
+### Vertex Data for the GPU
+
+In a 3D mesh, normals run from -1 to 1 and texture coordinates usually from 0 to 1, so both fit comfortably in half
+precision. Positions often don't, because a scene measured in metres can easily go past 1024, where float16 has no
+fractions left.
+
+For a mesh of 10,000 vertices:
+
+| Layout | Bytes per vertex | Total |
+| --- | --- | --- |
+| Everything as float32 (3 + 3 + 2 floats) | 32 | 320,000 bytes |
+| Position float32, normal and UV float16 | 24 | 240,000 bytes |
+
+The mixed layout stores each normal as four float16 values, because WebGPU has no three-value float16 vertex format,
+only `"float16"`, `"float16x2"` and `"float16x4"`. Even with the padding, it's a quarter smaller.
+
+If the GPU supports it, shaders can use 16-bit floats too. WGSL has an `f16` type, enabled with `enable f16;` at the top
+of the shader, and the device has to be requested with the `"shader-f16"` feature:
+
+<CodeBlock language="js">
+{`
+  const adapter = await navigator.gpu.requestAdapter();
+
+  if (adapter.features.has("shader-f16")) {
+    const device = await adapter.requestDevice({ requiredFeatures: ["shader-f16"] });
+    const data = new Float16Array([0.25, 0.5, 0.75, 1]);
+
+    const buffer = device.createBuffer({
+      size: data.byteLength,
+      usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST
+    });
+
+    device.queue.writeBuffer(buffer, 0, data);
+  }
+`}
+</CodeBlock>
+
+### Model Weights
+
+Many machine learning models are published in 16-bit floats: 100 million parameters take 400 MB as float32 and 200 MB as
+float16. `Float16Array` reads those weights straight from the downloaded bytes, with no conversion:
+
+<CodeBlock language="js">
+{`
+  const response = await fetch("/models/weights-f16.bin");
+  const weights = new Float16Array(await response.arrayBuffer());
+`}
+</CodeBlock>
+
+The buffer's length must be a multiple of 2, and the file must be little-endian. If the weights start partway through
+the file, as in `new Float16Array(buffer, offset)`, the offset must be even too, or you'll get a `RangeError`. Where any
+of that isn't guaranteed, use `DataView.getFloat16()` instead.
+
+<RainbowDivider />
+
+## Try It Live
+
+Type some numbers or pick a preset. Each value is written into all three arrays and read back, with changed values
+highlighted, the float16 error in the last column and the bytes each array uses at the bottom. Anything that isn't a
+number is skipped and listed.
+
+Choose a value under **Float16 bit layout** to see its 16 bits coloured by part and the gap to the next float16. Try
+**Integers past 2048** to watch odd numbers disappear, and **Tiny values** to see subnormals and underflow.
+
+<Sandbox slug="float16array-half-precision" defaultLayout="vertical" />
+
+<RainbowDivider />
+
+## Browser Support and Fallbacks
+
+`Float16Array`, `Math.f16round()` and the `DataView` methods are part of ES2025 and shipped together: Chrome and Edge
+135, Firefox 129, Safari 18.2 and Node 24.
+
+TypeScript's types for them are in the `ES2025` library. To check for support at runtime:
+
+<CodeBlock language="js">
+{`
+  const hasFloat16 =
+    typeof Float16Array === "function" &&
+    typeof Math.f16round === "function" &&
+    typeof DataView.prototype.getFloat16 === "function";
+`}
+</CodeBlock>
+
+For older engines, the `@petamoriken/float16` package provides all of them as functions and a `Float16Array` built on a
+`Proxy`, so expect it to be slower than the native one. If you only need to pass half-precision data along, such as to
+a GPU buffer, keep the raw bits in a `Uint16Array`.
+
+<RainbowDivider />
+
+## Common Pitfalls
+
+### 1. Storing Integers Above 2048
+
+`2049` is stored as `2048`, and `4099` as `4100`. Keep IDs, counters and indexes in a `Uint16Array`, `Uint32Array` or
+plain array.
+
+### 2. Accumulating in a `Float16Array`
+
+Every `+=` rounds the running total. Once the gap between values is too big for what you're adding, it stops growing:
+
+<CodeBlock language="js">
+{`
+  const total = new Float16Array(1);
+
+  for (let i = 0; i < 5000; i++) total[0] += 1;
+  total[0];  // 2048, not 5000
+
+  const sum = new Float16Array(1);
+  for (let i = 0; i < 10000; i++) sum[0] += 0.1;
+  sum[0];    // 256, not 1000
+`}
+</CodeBlock>
+
+Add up values in an ordinary JavaScript number, or with
+[`Math.sumPrecise()`](/snippet/math-sumprecise-exact-sums), and only store the result in half precision.
+
+### 3. Values Outside ±65504
+
+Large values become `Infinity`, which then spreads through any calculation it's part of. Scale values into a known range
+first, or check the result with `Number.isFinite()`.
+
+### 4. Comparing Stored Values with Literals
+
+`new Float16Array([0.1])[0] === 0.1` is `false`, because the stored value is `0.0999755859375`. Compare with
+`Math.f16round(0.1)`, or allow a tolerance.
+
+### 5. Confusing Float16 with bfloat16
+
+Some machine learning tools use **bfloat16**, a 16-bit format with the range of float32 and even less precision than
+float16. `Float16Array` doesn't support it, so bfloat16 data read into one comes out as wrong numbers.
+
+### 6. Expecting Faster Arithmetic
+
+Every read converts to a 64-bit number and every write rounds back, so don't expect faster sums than with a
+`Float32Array`. The speed-up comes from moving fewer bytes, especially to and from the GPU.
+
+<RainbowDivider />
+
+## Where Should You Use This?
+
+- Normals, texture coordinates, colours and HDR image data sent to WebGPU
+- 16-bit model weights for in-browser machine learning
+- Large sets of sensor readings, audio features or chart data, where three significant digits are plenty
+- Binary formats that contain half-precision fields, with `DataView`
+
+**Reach for something else** when values can be large or must be exact, such as positions in big scenes, money, IDs and
+running totals.
+
+<RainbowDivider />
+
+## Key Takeaway
+
+`Float16Array`, `Math.f16round()` and `DataView`'s `getFloat16()` and `setFloat16()` give JavaScript native
+half-precision floats at 2 bytes per value. They hold numbers up to `65504` with about three significant digits, and
+round on every write. Use them to store and move large amounts of low-precision data, and keep calculations and totals
+in ordinary JavaScript numbers.
