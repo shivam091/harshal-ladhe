@@ -912,6 +912,25 @@ export const tutorials: Tutorial[] = [
       { date: "2026-12-15", change: "Added cross-reference to snippet 'Escape User Input for JavaScript Regex with `RegExp.escape()`'" },
       { date: "2026-12-15", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "float16array-half-precision",
+    title: "JavaScript `Float16Array`: Half-Precision Numbers Explained",
+    excerpt: "Store numbers in two bytes, and know the limits.",
+    description: "Learn JavaScript Float16Array, Math.f16round() and DataView getFloat16(): half-precision range, rounding, memory savings, WebGPU use and common pitfalls.",
+    category: ["JavaScript"],
+    tags: ["javascript", "float16array", "floating-point", "typed-arrays", "binary-data", "webgpu", "es2025"],
+    image: {
+      path: "/assets/img/goodies/tutorials/float16array-half-precision/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for a JavaScript Float16Array tutorial: 3.14159 stored as 0x4248 and read back as 3.140625, with its 16 bits split into 1 sign, 5 exponent and 10 mantissa bits, above cards comparing 8, 4 and 2 bytes per value in Float64Array, Float32Array and Float16Array, the 65504 maximum, and about 3 significant digits with integers exact to 2048.",
+      caption: "How Float16Array stores 3.14159 in 16 bits as 3.140625, using a quarter of the memory of Float64Array."
+    },
+    changelog: [
+      { date: "2026-12-16", change: "Initial publication." }
+    ]
   }
 ];
 
