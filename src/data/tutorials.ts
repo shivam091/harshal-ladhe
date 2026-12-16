@@ -870,6 +870,7 @@ export const tutorials: Tutorial[] = [
       caption: "A plain JSON.parse() silently rounds 12345678901234567890 to 12345678901234567000; reading context.source keeps every digit as a BigInt, and JSON.rawJSON() writes it back exactly."
     },
     changelog: [
+      { date: "2026-12-16", change: "Added cross-reference to tutorial 'JavaScript `Float16Array`: Half-Precision Numbers Explained'" },
       { date: "2026-12-12", change: "Initial publication." }
     ]
   },
