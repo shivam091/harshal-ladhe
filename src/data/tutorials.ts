@@ -731,6 +731,7 @@ export const tutorials: Tutorial[] = [
       caption: "Chunks, windows, an includes() that stops at the first match, and a join() straight to a string."
     },
     changelog: [
+      { date: "2026-12-17", change: "Added cross-reference to tutorial 'JavaScript `Iterator.zip()` and `zipKeyed()`: Loop Over Lists Together'" },
       { date: "2026-12-12", change: "Added cross-reference to post 'JavaScript Iterators vs Arrays: When Lazy Evaluation Wins'" },
       { date: "2026-12-01", change: "Added cross-reference to snippet 'First N Matches from Any Iterable with `filter()` and `take()`'" },
       { date: "2026-11-29", change: "Added cross-reference to tutorial 'Iterator Helpers: Lazy Pipelines over Any Iterator'" },
@@ -772,6 +773,7 @@ export const tutorials: Tutorial[] = [
       caption: "An endless generator through filter, map and take(2) to [4, 16], with less work than arrays and the source closed."
     },
     changelog: [
+      { date: "2026-12-17", change: "Added cross-reference to tutorial 'JavaScript `Iterator.zip()` and `zipKeyed()`: Loop Over Lists Together'" },
       { date: "2026-12-12", change: "Added cross-reference to post 'JavaScript Iterators vs Arrays: When Lazy Evaluation Wins'" },
       { date: "2026-11-29", change: "Initial publication." }
     ]
