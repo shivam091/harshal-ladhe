@@ -851,6 +851,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "No new syntax this year, just seven helpers I'm glad to delete from my own utility files. The time went into checking rather than writing: running the examples, matching every version number against MDN's compatibility data, and confirming each feature against the published specification, which is also how I untangled the Temporal and using mix-up that keeps doing the rounds. I hope the support table saves you a few searches. 🧰",
     changelog: [
+      { date: "2026-12-17", change: "Updated Safari support for Temporal and explicit resource management to 27.3" },
       { date: "2026-12-16", change: "Added cross-reference to tutorial 'JavaScript `Float16Array`: Half-Precision Numbers Explained'" },
       { date: "2026-12-15", change: "Added cross-reference to tutorial 'Safer Dynamic Regex: `RegExp.escape()`, Modifiers and Duplicate Named Groups'" },
       { date: "2026-12-14", change: "Added cross-reference to snippet 'Reliable Error Detection in JavaScript with `Error.isError()`'" },
@@ -943,6 +944,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "An unfinished edition is a moving target, so this one took more reading than writing: TC39's finished proposals list and meeting notes to pin down what's really in ES2027, and the compatibility data behind every number in the support table. Temporal and using are the two I've waited on longest, and I hope the examples show why. I also cross-checked the edition boundaries against the ES2026 post, which is how Map upsert ended up there instead. I'll update this post once ES2027 is published. ⏳",
     changelog: [
+      { date: "2026-12-17", change: "Updated Safari support for Temporal, explicit resource management and the new iterator methods to 27.3" },
       { date: "2026-12-17", change: "Added cross-reference to tutorial 'JavaScript `Iterator.zip()` and `zipKeyed()`: Loop Over Lists Together'" },
       { date: "2026-12-10", change: "Added cross-reference to post 'Resource Management in JavaScript: From `try`/`finally` to `using`'" },
       { date: "2026-12-06", change: "Added cross-reference to post 'Why Temporal Replaces Date in JavaScript'" },
@@ -1046,6 +1048,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "I've lost more hours than I'd like to admit to birthdays showing a day early and reminders drifting an hour after the clocks changed, so tracing each of those bugs back to a specific `Date` design decision was oddly satisfying. Every example was checked against the real 2026 calendar, from New York's 8 March clock change to the 31 January month-end overflow, and pinning down which claims about Temporal's edition and browser support actually hold up took more digging than writing any single section. I hope the side-by-side fixes and the six migration steps make the move to Temporal feel like a series of small, safe changes rather than a rewrite. 🕰️",
     changelog: [
+      { date: "2026-12-17", change: "Updated Safari support for Temporal to 27.3" },
       { date: "2026-11-08", change: "Initial publication" }
     ]
   },
@@ -1088,6 +1091,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Most of the effort here went into proving things rather than writing them: running the hand-written `try`/`finally` against real `using` blocks in Node 26 with failures in the body, in disposal and in both, until every combination threw the same error, then lining up five languages' answers to \"what if clean-up throws too?\" without hand-waving, since that's exactly where C#, Python, Java and Go part ways. Pinning down why `using` is ES2027 and not the ES2026 feature it keeps being called took its own detour through the stage 4 timeline. I hope it makes the next leaked listener or swallowed error easier to spot, and the switch to `using` an easy one when your targets allow it. 🧹",
     changelog: [
+      { date: "2026-12-17", change: "Updated Safari support for explicit resource management to 27.3" },
       { date: "2026-12-12", change: "Added cross-reference to post 'JavaScript Iterators vs Arrays: When Lazy Evaluation Wins'" },
       { date: "2026-12-09", change: "Initial publication" }
     ]
