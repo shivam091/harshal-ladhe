@@ -1442,5 +1442,9 @@ export const tagMeta: Record<string, TagMeta> = {
   "float16array": {
     title: "JavaScript `Float16Array` and Half-Precision Floats",
     description: "Storing 16-bit half-precision numbers with `Float16Array`, `Math.f16round()` and `DataView`: range, rounding, memory savings and browser support."
+  },
+  "joint-iteration": {
+    title: "Joint Iteration in JavaScript",
+    description: "Walking several iterables in step with `Iterator.zip()` and `Iterator.zipKeyed()`: modes, padding, closing behaviour and fallbacks."
   }
 };
