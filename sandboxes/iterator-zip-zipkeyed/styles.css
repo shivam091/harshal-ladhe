@@ -1,0 +1,86 @@
+/* Shows at a glance whether the native methods or the generator fallback produced the output. */
+.playground-header .badge {
+  inline-size: fit-content;
+  margin-block-start: 0.75rem;
+  padding-block: 0.25rem;
+  padding-inline: 0.625rem;
+  font-family: var(--pg-mono);
+  font-size: 0.78rem;
+  color: var(--pg-text);
+  background: var(--pg-primary-soft);
+  border: 0.0625rem solid var(--pg-primary);
+}
+
+.playground-header .badge[data-source="fallback"] {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.playground-header code {
+  font-family: var(--pg-mono);
+  font-size: 0.85em;
+  color: var(--pg-text);
+}
+
+/* The shared stylesheet only styles number inputs and selects, so the text inputs get the same look here. */
+input[type="text"] {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding-block: 0.625rem;
+  padding-inline: 0.75rem;
+  font-size: 0.92rem;
+  font-family: var(--pg-mono);
+  color: var(--pg-text);
+  background-color: var(--pg-surface);
+  border: 0.0625rem solid var(--pg-border);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--pg-primary);
+  box-shadow: 0 0 0 0.1875rem var(--pg-primary-soft);
+}
+
+/* .field's display beats the browser's [hidden] rule, so hidden fields would otherwise stay visible. */
+.field[hidden] {
+  display: none;
+}
+
+.result-label {
+  margin-block: 0 0.5rem;
+  margin-inline: 0;
+  font-family: var(--pg-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--pg-text-muted);
+}
+
+/* Each step sits on its own line so the lining-up of values is easy to read. */
+.rows {
+  margin-block: 0 1rem;
+  margin-inline: 0;
+  font-family: var(--pg-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rows:last-of-type {
+  margin-block-end: 0;
+}
+
+/* Strict mode's TypeError is the point of that mode, so it gets a clear, separate box. */
+.error-box {
+  margin-block: 1rem 0;
+  margin-inline: 0;
+  padding-block: 0.625rem;
+  padding-inline: 0.75rem;
+  font-family: var(--pg-mono);
+  font-size: 0.82rem;
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.12);
+  border: 0.0625rem solid rgba(239, 68, 68, 0.45);
+}
