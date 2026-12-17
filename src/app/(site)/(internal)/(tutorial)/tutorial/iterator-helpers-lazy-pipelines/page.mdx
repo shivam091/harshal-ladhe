@@ -190,6 +190,10 @@ sequence as long as an answer exists. For a reusable version of the `filter().ta
 `drop(10)` still reads and discards ten values from the source: it can't jump over them the way `slice()` jumps to an
 array index.
 
+You can also pair an infinite sequence with a finite list, for example to number its items. ES2027's `Iterator.zip()`
+does that and stops when the list runs out:
+[JavaScript `Iterator.zip()` and `zipKeyed()`: Loop Over Lists Together](/tutorial/iterator-zip-zipkeyed).
+
 <RainbowDivider />
 
 ## Stopping Early and Closing Iterators

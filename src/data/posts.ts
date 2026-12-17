@@ -943,6 +943,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "An unfinished edition is a moving target, so this one took more reading than writing: TC39's finished proposals list and meeting notes to pin down what's really in ES2027, and the compatibility data behind every number in the support table. Temporal and using are the two I've waited on longest, and I hope the examples show why. I also cross-checked the edition boundaries against the ES2026 post, which is how Map upsert ended up there instead. I'll update this post once ES2027 is published. ⏳",
     changelog: [
+      { date: "2026-12-17", change: "Added cross-reference to tutorial 'JavaScript `Iterator.zip()` and `zipKeyed()`: Loop Over Lists Together'" },
       { date: "2026-12-10", change: "Added cross-reference to post 'Resource Management in JavaScript: From `try`/`finally` to `using`'" },
       { date: "2026-12-06", change: "Added cross-reference to post 'Why Temporal Replaces Date in JavaScript'" },
       { date: "2026-12-06", change: "Added cross-reference to tutorial 'The Temporal API: Dates and Time Zones Without the `Date` Pitfalls'" },
