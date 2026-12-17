@@ -485,8 +485,8 @@ are still the right tools there, and they can coexist with `using`. A `Disposabl
 disposed in its teardown hook, combines the two.
 
 **Shipping it untranspiled.** `using` is syntax, so it can't be polyfilled. A runtime that doesn't know it fails to
-parse the whole file. Safari only has it in the 27.3 beta so far, so browser code needs TypeScript, Babel or
-esbuild to compile it out, plus a polyfill for the symbols and stack classes.
+parse the whole file. Safari only added it in 27.3, in December 2026, so browser code still needs TypeScript, Babel or
+esbuild to compile it out for older versions, plus a polyfill for the symbols and stack classes.
 
 <RainbowDivider />
 
@@ -494,7 +494,7 @@ esbuild to compile it out, plus a polyfill for the symbols and stack classes.
 
 <Details summary="Is explicit resource management part of ES2026?">
   No. It's often reported that way, but it's in ES2027, together with Temporal. It's already supported in Chrome and
-  Edge 134, Firefox 141 and Node 24, with Safari supporting it only in the 27.3 beta so far.
+  Edge 134, Firefox 141, Safari 27.3 and Node 24.
 </Details>
 
 <Details summary="Does using replace try/finally?">
