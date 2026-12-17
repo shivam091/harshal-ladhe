@@ -1,0 +1,418 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("iterator-zip-zipkeyed");
+
+## Introduction
+
+You have a list of names and a list of scores, and you need them side by side. The usual answer is an index loop over
+`names[i]` and `scores[i]`. It only works for things you can index, and it quietly assumes both lists are the same
+length.
+
+ES2027 adds two methods for this job, known together as **joint iteration**. `Iterator.zip()` walks several iterables
+in step and gives you an array of values each time. `Iterator.zipKeyed()` does the same with named inputs and gives you
+objects:
+
+<CodeBlock language="js">
+{`
+  const names = ["Ada", "Grace", "Linus"];
+  const scores = [3, 5, 4];
+
+  for (const [name, score] of Iterator.zip([names, scores])) {
+    console.log(name, score); // Ada 3, then Grace 5, then Linus 4
+  }
+
+  for (const { name, score } of Iterator.zipKeyed({ name: names, score: scores })) {
+    console.log(name, score); // the same output, matched by name
+  }
+`}
+</CodeBlock>
+
+This tutorial covers the basics, then what happens when the lists differ in length, how inputs are cleaned up, and how
+to support environments that don't have these methods yet.
+
+<RainbowDivider />
+
+## A Quick Refresher on Iterables
+
+<Info title="Already comfortable with iterables?">
+  Skip ahead to **Zipping Two or More Iterables**.
+</Info>
+
+An **iterable** is anything you can loop over with `for...of`: arrays, strings, `Set`s, `Map`s and generator objects.
+An **iterator** is the object that does the walking. Its `next()` method returns `{ value, done }`:
+
+<CodeBlock language="js">
+{`
+  const iterator = ["a", "b"].values();
+
+  iterator.next(); // { value: "a", done: false }
+  iterator.next(); // { value: "b", done: false }
+  iterator.next(); // { value: undefined, done: true }
+`}
+</CodeBlock>
+
+A **generator** is a function declared with `function*` that returns an iterator, and each `yield` hands out the next
+value. Iterators are **lazy**: they produce a value only when asked, so a generator can describe a sequence that never
+ends. `Iterator.zip()` is lazy too, which is why it can work with such a sequence.
+
+<RainbowDivider />
+
+## Zipping Two or More Iterables
+
+`Iterator.zip()` takes **one** iterable that holds all the inputs, usually an array. Each step yields a new array with
+one value per input, in the order you listed them:
+
+<CodeBlock language="js">
+{`
+  const letters = ["a", "b", "c"];
+  const numbers = new Set([1, 2, 3]);
+  const flags = [true, false, true];
+
+  const rows = Iterator.zip([letters, numbers, flags]);
+
+  console.log([...rows]);
+  // [ ["a", 1, true], ["b", 2, false], ["c", 3, true] ]
+
+  console.log([...rows]);
+  // []: an iterator can only be walked once
+`}
+</CodeBlock>
+
+You can mix any kinds of iterable and pass as many as you like. The result works once, so call `.toArray()` if you need
+the rows again.
+
+Because the result is an iterator, you can chain lazy methods such as `.map()`, `.filter()` and `.take()` straight onto
+it. [Iterator Helpers: Lazy Pipelines over Any Iterator](/tutorial/iterator-helpers-lazy-pipelines) covers those in
+full:
+
+<CodeBlock language="js">
+{`
+  const prices = [2, 3, 4];
+  const quantities = [10, 20, 30];
+
+  const total = Iterator.zip([prices, quantities])
+    .map(([price, quantity]) => price * quantity)
+    .reduce((sum, line) => sum + line, 0);
+
+  console.log(total); // 20 + 60 + 120 = 200
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Unequal Lengths: `mode`
+
+Real data is rarely tidy. The second argument is an options object, and its `mode` decides what happens when one input
+runs out before the others:
+
+| `mode` | Stops when | If the lengths differ |
+| --- | --- | --- |
+| `"shortest"` (default) | The first input finishes | Extra values in longer inputs are dropped |
+| `"longest"` | Every input has finished | Gaps are filled with padding |
+| `"strict"` | Every input finishes together | A `TypeError` is thrown |
+
+<CodeBlock language="js">
+{`
+  const ids = [1, 2, 3];
+  const labels = ["one"];
+
+  [...Iterator.zip([ids, labels])];
+  // [ [1, "one"] ]
+
+  [...Iterator.zip([ids, labels], { mode: "longest" })];
+  // [ [1, "one"], [2, undefined], [3, undefined] ]
+
+  [...Iterator.zip([ids, labels], { mode: "strict" })];
+  // TypeError
+`}
+</CodeBlock>
+
+The default drops the extra values without a warning, so choose a mode on purpose. Use `"strict"` when the lists
+**must** match, because it turns a silent data bug into a visible one.
+
+<Info title="When the strict error appears">
+  Iterators don't know their length in advance, so `"strict"` can only throw when one input finishes before another.
+  Rows before that point are yielded normally, so don't save or send them until the loop has finished.
+</Info>
+
+<RainbowDivider />
+
+## Filling the Gaps: `padding`
+
+In `"longest"` mode, a missing value is `undefined` unless you supply `padding`: an iterable with **one value per
+input**, in the same order as the inputs.
+
+<CodeBlock language="js">
+{`
+  const letters = ["a", "b", "c"];
+  const numbers = [1];
+
+  const rows = Iterator.zip([letters, numbers], {
+    mode: "longest",
+    padding: ["[no letter]", 0]
+  });
+
+  console.log([...rows]);
+  // [ ["a", 1], ["b", 0], ["c", 0] ]
+`}
+</CodeBlock>
+
+If `padding` is shorter than the list of inputs, the rest are padded with `undefined`. The other two modes ignore it.
+
+<RainbowDivider />
+
+## Named Inputs: `Iterator.zipKeyed()`
+
+Arrays are fine for two inputs. By the fourth, nobody remembers what `row[3]` is. `Iterator.zipKeyed()` takes an
+**object** of iterables and yields objects with the same keys. Its `padding` is an object too:
+
+<CodeBlock language="js">
+{`
+  const rows = Iterator.zipKeyed(
+    { name: ["Pen", "Ink", "Pad"], price: [1.5, 4, 3], stock: [40, 12] },
+    { mode: "longest", padding: { stock: 0 } }
+  ).toArray();
+
+  // [
+  //   { name: "Pen", price: 1.5, stock: 40 },
+  //   { name: "Ink", price: 4, stock: 12 },
+  //   { name: "Pad", price: 3, stock: 0 }
+  // ]
+`}
+</CodeBlock>
+
+This is a neat way to turn data stored by column, such as chart series, into one object per row. Two details can
+surprise you:
+
+- **The objects have no prototype.** Consoles may label them `[Object: null prototype]`, and `row.hasOwnProperty()`
+  doesn't exist. Use `Object.hasOwn(row, "name")` instead.
+- **An input that's `undefined` is skipped.** With `{ name: names, price: undefined }`, the rows have no `price` key and
+  nothing throws, so a misspelt property name can go unnoticed. `Iterator.zip()` throws a `TypeError` in the same
+  situation.
+
+<RainbowDivider />
+
+## Try It Live
+
+Edit the comma-separated lists, pick a mode and compare the two outputs. The lists start with different lengths, so
+try these in order:
+
+1. Switch from **shortest** to **longest**, and see the missing score and tag filled in from **padding**.
+2. Switch to **strict**. The rows that matched still appear, followed by the `TypeError`.
+3. Remove `Margaret` from the names, and strict mode passes.
+
+The label at the top tells you whether your browser's own methods or the playground's fallback produced the output.
+
+<Sandbox slug="iterator-zip-zipkeyed" defaultLayout="vertical" />
+
+<RainbowDivider />
+
+## What Gets Closed, and When
+
+An iterator can hold something open, such as a file or a database cursor. When zipping stops early, the inputs that
+haven't finished are **closed** by calling their `return()` method, just as `for...of` does when you `break`. In a
+generator, that runs the `finally` block:
+
+<CodeBlock language="js">
+{`
+  function* counter() {
+    try {
+      for (let n = 1; ; n++) yield n;
+    } finally {
+      console.log("counter closed");
+    }
+  }
+
+  for (const [n, item] of Iterator.zip([counter(), ["milk", "eggs"]])) {
+    console.log(n + ". " + item);
+  }
+
+  // 1. milk
+  // 2. eggs
+  // counter closed
+`}
+</CodeBlock>
+
+The counter never ends, but the shorter list decides when to stop. Inputs are also closed if you leave the loop with
+`break`, or if `"strict"` mode throws.
+
+There's one catch if you want to keep using an input afterwards. Inputs are read in order, so an earlier one has
+already given up a value by the time a later one turns out to be empty:
+
+<CodeBlock language="js">
+{`
+  const queue = [1, 2, 3, 4].values();
+
+  [...Iterator.zip([queue, ["a", "b"]])]; // [ [1, "a"], [2, "b"] ]
+  [...queue];                             // [4]: the 3 was read, then dropped
+`}
+</CodeBlock>
+
+Putting the shortest input first avoids the lost value.
+
+<RainbowDivider />
+
+## Real-World Patterns
+
+### Building an Object from Headers and Cells
+
+Each row is already a `[key, value]` pair, which is what `Object.fromEntries()` expects. Strict mode rejects a row with
+a missing cell:
+
+<CodeBlock language="js">
+{`
+  const headers = ["id", "title", "views"];
+  const cells = [7, "Intro", 120];
+
+  const record = Object.fromEntries(Iterator.zip([headers, cells], { mode: "strict" }));
+  // { id: 7, title: "Intro", views: 120 }
+`}
+</CodeBlock>
+
+### Comparing Two Lists by Position
+
+With `"longest"`, a missing or extra item shows up as a mismatch instead of being ignored:
+
+<CodeBlock language="js">
+{`
+  const expected = ["red", "green", "blue"];
+  const actual = ["red", "grey"];
+
+  const mismatches = Iterator.zip([expected, actual], { mode: "longest" })
+    .map(([want, got], index) => ({ index, want, got }))
+    .filter(({ want, got }) => want !== got)
+    .toArray();
+
+  // [ { index: 1, want: "green", got: "grey" }, { index: 2, want: "blue", got: undefined } ]
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## `Iterator.zip()` vs Lodash and Index Loops
+
+| | `Iterator.zip()` | Lodash `_.zip()` | Index loop |
+| --- | --- | --- | --- |
+| Inputs | Any iterable, in one array | Arrays, as separate arguments | Anything with an index |
+| Result | Lazy iterator | Full array | Whatever you build |
+| Unequal lengths | Shortest, longest or strict | Always longest | Up to you |
+| Custom padding | Yes | No | Up to you |
+
+When you replace `_.zip(a, b)`, wrap the inputs in an array and add `{ mode: "longest" }` to keep the same rows. Keep
+the index loop when you need random access, or in a hot path where creating an array for every row would matter.
+
+<RainbowDivider />
+
+## Browser Support and Fallbacks
+
+| Chrome / Edge | Firefox | Safari | Bun | Node.js | Deno |
+| --- | --- | --- | --- | --- | --- |
+| 153 | 148 | 27.3 | 1.4 | Not yet | Not yet |
+
+Safari 27.3 completed the set of major browsers in December 2026, so many of your visitors won't have these methods
+yet. Check [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/zip) for the
+latest versions, and detect the feature before you use it:
+
+<CodeBlock language="js">
+{`
+  const hasZip = typeof Iterator !== "undefined" && typeof Iterator.zip === "function";
+`}
+</CodeBlock>
+
+For full behaviour in older environments, `core-js` and `es-iterator-helpers` both include `zip` and `zipKeyed`.
+[Backwards-Compatible JavaScript: Polyfills and Baseline](/post/javascript/backwards-compatible-javascript) explains
+how to load a polyfill only where it's needed.
+
+If the default `"shortest"` mode is all you need, a small generator will do:
+
+<CodeBlock language="js">
+{`
+  function* zipShortest(iterables) {
+    const iterators = [...iterables].map((iterable) => iterable[Symbol.iterator]());
+    const open = new Set(iterators);
+
+    try {
+      while (iterators.length > 0) {
+        const row = [];
+        for (const iterator of iterators) {
+          const { value, done } = iterator.next();
+          if (done) {
+            open.delete(iterator);
+            return;
+          }
+          row.push(value);
+        }
+        yield row;
+      }
+    } finally {
+      // Close whatever hasn't finished, as the native method does
+      for (const iterator of open) iterator.return?.();
+    }
+  }
+`}
+</CodeBlock>
+
+It skips the native method's argument checks, so it accepts strings, for example.
+
+<RainbowDivider />
+
+## Common Pitfalls
+
+### 1. Passing the Inputs Separately
+
+`Iterator.zip(a, b)` treats `b` as the options object. Write `Iterator.zip([a, b])`.
+
+### 2. Zipping Strings Directly
+
+`Iterator.zip(["abc", [1, 2, 3]])` throws a `TypeError`, because strings aren't accepted as inputs. Wrap them with
+`Iterator.from("abc")` first.
+
+### 3. Using `"longest"` with an Endless Input
+
+This mode waits for every input to finish, so it never stops. Limit it with `.take()`, or use `"shortest"`.
+
+<RainbowDivider />
+
+## Where Should You Use This?
+
+- Parallel lists that belong together, such as labels and values, table headers and cells, or expected and
+  actual results
+- Inputs that aren't arrays, such as `Set`s, `Map`s and generators, or sequences too long to load in full
+- Data where a length mismatch is a bug, because strict mode reports it for you
+
+**Use something else** when the lists are matched by an ID instead of by position: build a `Map` from one list and look
+values up as you loop over the other. And if you control the data, storing it as one array of objects from the start
+means there's nothing to zip.
+
+<RainbowDivider />
+
+## Frequently Asked Questions
+
+<Details summary="What is the difference between Iterator.zip() and Iterator.zipKeyed()?">
+  `Iterator.zip()` takes a list of iterables and yields arrays, matched by position. `Iterator.zipKeyed()` takes an
+  object of iterables and yields objects, matched by key. The modes and the closing behaviour are the same.
+</Details>
+
+<Details summary="How do I zip two arrays in JavaScript without Iterator.zip()?">
+  For two arrays of the same length, `a.map((value, i) => [value, b[i]])` gives the same pairs. For other iterables or
+  unequal lengths, use a polyfill or the generator above.
+</Details>
+
+<Details summary="How do I unzip rows back into columns?">
+  There's no built-in unzip, but zipping the rows does it: `[...Iterator.zip(rows)]` turns `[["a", 1], ["b", 2]]` into
+  `[["a", "b"], [1, 2]]`.
+</Details>
+
+<Details summary="How is Iterator.zip() different from Iterator.concat()?">
+  `Iterator.zip()` walks its inputs side by side. `Iterator.concat()` walks them one after another, as shown in
+  [What's New in ES2026](/post/javascript/whats-new-in-es2026#iterator-sequencing-iteratorconcat).
+</Details>
+
+<RainbowDivider />
+
+## Key Takeaway
+
+Use `Iterator.zip()` to walk lists side by side, and `Iterator.zipKeyed()` when names are clearer than positions. Choose
+the `mode` on purpose: `"shortest"` drops extra values, `"longest"` fills the gaps and `"strict"` reports a mismatch.
+Check for support before you rely on either, because Node.js and older browsers still need a fallback. For the rest of
+the edition, see [What's New in ES2027](/post/javascript/whats-new-in-es2027).
