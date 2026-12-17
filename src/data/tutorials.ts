@@ -932,6 +932,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-16", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "iterator-zip-zipkeyed",
+    title: "JavaScript `Iterator.zip()` and `zipKeyed()`: Loop Over Lists Together",
+    excerpt: "Loop over several lists together, even with different lengths.",
+    description: "Zip arrays and other iterables in JavaScript with Iterator.zip() and Iterator.zipKeyed(): shortest, longest and strict modes, padding, cleanup and fallbacks.",
+    category: ["JavaScript"],
+    tags: ["javascript", "joint-iteration", "iterator-helpers", "iterators", "generators", "lazy-evaluation", "es2027", "polyfills"],
+    image: {
+      path: "/assets/img/goodies/tutorials/iterator-zip-zipkeyed/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "JavaScript Iterator.zip() and zipKeyed() pairing a names list with a scores list as arrays and objects, with cards comparing the shortest, longest and strict modes.",
+      caption: "Iterator.zip() yields arrays, zipKeyed() yields objects, and the mode decides what happens when lists differ in length."
+    },
+    changelog: [
+      { date: "2026-12-17", change: "Initial publication." }
+    ]
   }
 ];
 

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iterator.zip Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>Walking Lists in Step</h1>
+        <p>Edit the lists, pick a <code>mode</code> and compare what <code>Iterator.zip()</code> and <code>Iterator.zipKeyed()</code> yield. Each line of output is one step.</p>
+        <p class="badge" id="badge"></p>
+      </header>
+
+      <fieldset class="control-group">
+        <legend>Lists (comma-separated)</legend>
+        <div class="fields-grid">
+          <div class="field">
+            <label for="list-names">names</label>
+            <input type="text" id="list-names" value="Ada, Grace, Linus, Margaret" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="list-scores">scores</label>
+            <input type="text" id="list-scores" value="3, 5, 4" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field" id="tags-field">
+            <label for="list-tags">tags</label>
+            <input type="text" id="list-tags" value="admin, dev, ops" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <label class="checkbox-field"><input type="checkbox" id="use-third" checked> Include the third list</label>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>Mode</legend>
+        <div class="segmented-control" role="radiogroup" aria-label="Zip mode" id="mode-picker"></div>
+        <div class="field" id="padding-field">
+          <label for="padding">padding: one value per list, in order (blank means undefined)</label>
+          <input type="text" id="padding" value="?, 0, none" autocomplete="off" spellcheck="false">
+        </div>
+        <p class="tip" id="tip"></p>
+      </fieldset>
+
+      <section class="demo-area" aria-label="Output">
+        <h2 class="result-label">Iterator.zip()</h2>
+        <pre class="rows" id="zip-rows"></pre>
+        <h2 class="result-label">Iterator.zipKeyed()</h2>
+        <pre class="rows" id="keyed-rows"></pre>
+        <p class="error-box" id="error" role="status" hidden></p>
+      </section>
+
+      <output class="readout" id="readout"></output>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
