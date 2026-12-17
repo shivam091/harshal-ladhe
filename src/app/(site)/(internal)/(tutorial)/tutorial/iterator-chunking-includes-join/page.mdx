@@ -355,13 +355,13 @@ for example, `chunks()` and `windows()` currently use the fallback.
 
 | Method | Chrome / Edge | Firefox | Safari | Node.js |
 | --- | --- | --- | --- | --- |
-| `chunks()` / `windows()` | Not yet | 154 | 27.3 (beta) | Not yet |
-| `join()` | 153 | 154 | 27.3 (beta) | Not yet |
-| `includes()` | 154 | 154 | 27.3 (beta) | Not yet |
+| `chunks()` / `windows()` | Not yet | 154 | 27.3 | Not yet |
+| `join()` | 153 | 154 | 27.3 | Not yet |
+| `includes()` | 154 | 154 | 27.3 | Not yet |
 
-Firefox is the only stable browser with all four, and Safari has them in the 27.3 beta. Chrome and Edge have `join()`
-and `includes()` but not the chunking methods, and Node.js 26 has none of them. The iterator helpers they build on are much older: Chrome and Edge 122,
-Firefox 131, Safari 18.4 and Node 22.
+Firefox and Safari have all four, and Safari only added them in 27.3, in December 2026. Chrome and Edge have `join()` and
+`includes()` but not the chunking methods, and Node.js 26 has none of them. The iterator helpers they build on are much
+older: Chrome and Edge 122, Firefox 131, Safari 18.4 and Node 22.
 
 Detect each method on its own, because support differs between them:
 
