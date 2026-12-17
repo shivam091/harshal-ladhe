@@ -16,7 +16,7 @@ real IANA zones such as `"Europe/London"`, and arithmetic knows the difference b
 
 <Info title="ES2027, not ES2026">
   Temporal reached stage 4 in March 2026, but it's listed for ES2027, not ES2026 as it's sometimes reported. It's
-  already shipping in Chrome, Edge, Firefox and Node, and polyfills cover Safari.
+  already shipping in Chrome, Edge, Firefox, Safari and Node, and polyfills cover older versions.
 </Info>
 
 <RainbowDivider />
@@ -366,8 +366,8 @@ see the rows disagree. **Load a DST change** compares `add({ days: 1 })`, `add({
 
 ## Browser Support and Polyfills
 
-Temporal is supported in Chrome and Edge 144, Firefox 139 and Node 26. Safari hasn't shipped it in a stable release
-yet, so sites with Safari users need a polyfill. Load it only where it's missing:
+Temporal is supported in Chrome and Edge 144, Firefox 139, Safari 27.3 and Node 26. Safari only added it in December
+2026, so most sites still need a polyfill for older versions. Load it only where it's missing:
 
 <CodeBlock language="js">
 {`
@@ -400,7 +400,7 @@ proposal's champions.
 Temporal replaces one overloaded `Date` with a type for each kind of value: `Instant` for exact moments,
 `ZonedDateTime` for events in a place, `PlainDate`, `PlainTime` and friends for wall-clock values, and `Duration` for
 lengths of time. Choose the type that carries exactly the information you have, add calendar units when you mean
-"the same time tomorrow", convert `Date` values at the edges, and load a polyfill until Safari ships it. For why
+"the same time tomorrow", convert `Date` values at the edges, and load a polyfill where it's missing. For why
 `Date` behaves the way it does and how to move a codebase across, see
 [Why Temporal Replaces Date in JavaScript](/post/javascript/why-temporal-replaces-date), and for the rest of the edition,
 [What's New in ES2027: Temporal, using and More](/post/javascript/whats-new-in-es2027#temporal).

@@ -6,10 +6,10 @@ ECMAScript 2027 doesn't exist yet. The edition is expected to be finalised and p
 until the specification is cut, more proposals can still join it. What does exist is a list of proposals that have
 already reached **stage 4** and are recorded by TC39 for publication in 2027, and it's an unusually strong list.
 
-<Info title="Status: as of November 2026">
-  Everything in this post reflects TC39's list of finished proposals and browser support as of November 2026. The
-  features below are confirmed for ES2027, but the list isn't closed: anything else that reaches stage 4 before the
-  edition is cut will be added.
+<Info title="Status: as of December 2026">
+  This post reflects TC39's list of finished proposals as of November 2026 and browser support as of December 2026,
+  after the release of Safari 27.3. The features below are confirmed for ES2027, but the list isn't closed: anything
+  else that reaches stage 4 before the edition is cut will be added.
 </Info>
 
 Two of the features here are the ones JavaScript developers have waited longest for. **Temporal** replaces `Date`
@@ -124,9 +124,9 @@ A `Temporal.Duration` formats the same way, through `Intl.DurationFormat`. Turni
 `"1 hour, 46 minutes, 45 seconds"` or `"1:46:45"` in any language is covered in
 [Format Durations in JavaScript with `Intl.DurationFormat`](/snippet/intl-durationformat).
 
-**Support:** Chrome and Edge 144, Firefox 139, Node 26. Safari has it in Technology Preview only. For production code
-that has to run in Safari today, load a polyfill such as `temporal-polyfill` or `@js-temporal/polyfill` only when
-`globalThis.Temporal` is missing.
+**Support:** Chrome and Edge 144, Firefox 139, Safari 27.3, Node 26. Safari only added it in December 2026, so for
+production code, load a polyfill such as `temporal-polyfill` or `@js-temporal/polyfill` when `globalThis.Temporal` is
+missing.
 
 <RainbowDivider />
 
@@ -257,10 +257,10 @@ whose `suppressed` is the original error, so neither is lost:
 `}
 </CodeBlock>
 
-**Support:** Chrome and Edge 134, Firefox 141, Node 24. Safari has it in the 27.3 beta only. TypeScript has
-compiled `using` and `await using` since version 5.2, which is the practical route for code that must run in Safari
-today. TypeScript only rewrites the syntax, though: you still need runtime polyfills for `Symbol.dispose`,
-`Symbol.asyncDispose`, `DisposableStack` and `SuppressedError`, such as the ones in `core-js`.
+**Support:** Chrome and Edge 134, Firefox 141, Safari 27.3, Node 24. TypeScript has compiled `using` and `await using`
+since version 5.2, which is the practical route for code that must run in older browsers. TypeScript only rewrites the
+syntax, though: you still need runtime polyfills for `Symbol.dispose`, `Symbol.asyncDispose`, `DisposableStack` and
+`SuppressedError`, such as the ones in `core-js`.
 
 For how `using` compares with the patterns it replaces, and with C#, Python, Java and Go, see
 [Resource Management in JavaScript: From `try`/`finally` to `using`](/post/javascript/resource-management-try-finally-to-using).
@@ -342,7 +342,7 @@ lengths:
 
 For `zip()`, `padding` is an iterable with one value per input; for `zipKeyed()`, it's an object with the same keys.
 
-**Support:** Chrome and Edge 153, Firefox 148. Safari has it in the 27.3 beta only, and Node doesn't have it yet.
+**Support:** Chrome and Edge 153, Firefox 148, Safari 27.3. Node doesn't have it yet.
 
 For strict mode, closing behaviour, a fallback and a playground, see
 [JavaScript `Iterator.zip()` and `zipKeyed()`: Loop Over Lists Together](/tutorial/iterator-zip-zipkeyed).
@@ -381,7 +381,7 @@ Pass `"allow-partial"` as the second argument to get a single, shorter window in
 `}
 </CodeBlock>
 
-**Support:** Firefox 154. Chrome doesn't have it yet, and Safari has it in the 27.3 beta only. This is the
+**Support:** Firefox 154 and Safari 27.3. Chrome, Edge and Node don't have it yet. This is the
 least-supported feature on the list, so plan on a polyfill if you want it now.
 
 <RainbowDivider />
@@ -412,8 +412,8 @@ separator:
 Like every iterator method, `includes()` consumes the iterator as it goes: it stops at the first match, and the values
 it read along the way are gone. On an infinite iterator with no match, it never returns.
 
-**Support:** `join()` is in Chrome and Edge 153 and Firefox 154. `includes()` is in Chrome and Edge 154 and Firefox
-154. Safari has both in the 27.3 beta only.
+**Support:** `join()` is in Chrome and Edge 153, Firefox 154 and Safari 27.3. `includes()` is in Chrome and Edge 154,
+Firefox 154 and Safari 27.3. Node has neither yet.
 
 For batching, calendar rows, moving averages and fallbacks for all four methods, see
 [JavaScript Iterator `chunks()`, `windows()`, `includes()` and `join()`](/tutorial/iterator-chunking-includes-join).
@@ -448,8 +448,8 @@ wait goes on:
 
 Most application code will never call it directly, but libraries that implement locks and queues will. For a complete, tested lock that combines it with `Atomics.wait()`, see the snippet [JavaScript Spin-Wait Lock with `Atomics.pause()`](/snippet/atomics-pause-spin-wait).
 
-**Support:** Chrome and Edge 133, Firefox 137, Safari 18.4, Node 24. It's the one ES2027 feature already in every
-current engine.
+**Support:** Chrome and Edge 133, Firefox 137, Safari 18.4, Node 24. It was the first ES2027 feature to
+reach every major engine.
 
 <RainbowDivider />
 
@@ -457,17 +457,20 @@ current engine.
 
 | Feature | Chrome / Edge | Firefox | Safari | Node |
 | --- | --- | --- | --- | --- |
-| Temporal | 144 | 139 | Technology Preview | 26 |
-| `using`, `await using`, `DisposableStack`, `SuppressedError` | 134 | 141 | 27.3 (beta) | 24 |
-| `Iterator.zip()`, `Iterator.zipKeyed()` | 153 | 148 | 27.3 (beta) | Not yet |
-| `.chunks()`, `.windows()` | Not yet | 154 | 27.3 (beta) | Not yet |
-| `.join()` | 153 | 154 | 27.3 (beta) | Not yet |
-| `.includes()` | 154 | 154 | 27.3 (beta) | Not yet |
+| Temporal | 144 | 139 | 27.3 | 26 |
+| `using`, `await using`, `DisposableStack`, `SuppressedError` | 134 | 141 | 27.3 | 24 |
+| `Iterator.zip()`, `Iterator.zipKeyed()` | 153 | 148 | 27.3 | Not yet |
+| `.chunks()`, `.windows()` | Not yet | 154 | 27.3 | Not yet |
+| `.join()` | 153 | 154 | 27.3 | Not yet |
+| `.includes()` | 154 | 154 | 27.3 | Not yet |
 | `Atomics.pause()` | 133 | 137 | 18.4 | 24 |
 
-Versions are the first stable release with support, as of November 2026. The obvious pattern is Safari: most of
-ES2027 is in the Safari 27.3 beta, and Temporal is still in Technology Preview. Until they reach a stable release, feature-detect, or use the
-polyfills and TypeScript compilation mentioned above. [Backwards-Compatible JavaScript: Polyfills and Baseline](/post/javascript/backwards-compatible-javascript) explains how to choose between them.
+Versions are the first stable release with support, as of December 2026. Safari 27.3 added everything on the list it was
+missing, so Firefox and Safari now have all of it, and Chrome and Edge lack only `.chunks()` and `.windows()`. These
+releases are recent, though, and Node still has none of the iterator additions, so feature-detect, or use the polyfills
+and TypeScript compilation mentioned above.
+[Backwards-Compatible JavaScript: Polyfills and Baseline](/post/javascript/backwards-compatible-javascript) explains
+how to choose between them.
 
 ### Feature Detection
 
@@ -516,9 +519,9 @@ Rather than guess which will make it, check the sources TC39 maintains itself:
 </Details>
 
 <Details summary="Can I use Temporal in production now?">
-  Yes, if you can cover Safari. Chrome, Edge, Firefox and Node already ship it. For Safari, which has it only in
-  Technology Preview, load `temporal-polyfill` or `@js-temporal/polyfill` when `globalThis.Temporal` is missing, and
-  remove the polyfill once Safari ships it in a stable release.
+  Yes, with a polyfill for older browsers. Chrome, Edge, Firefox, Safari and Node all ship it, but Safari only added it
+  in 27.3, in December 2026. Load `temporal-polyfill` or `@js-temporal/polyfill` when `globalThis.Temporal` is missing,
+  and remove the polyfill once the browsers you support all have it.
 </Details>
 
 <Details summary="Can I use using without browser support?">
@@ -554,5 +557,5 @@ ES2027 is still being written, but its confirmed features already make it a sign
 - **`.join()` and `.includes()`** bring two familiar array methods to iterators
 - **`Atomics.pause()`** makes spin-waits friendlier to the CPU
 
-The biggest thing holding most of them back is a stable Safari release, which makes ES2027 one to keep an eye on as
-the year turns.
+With Safari 27.3, most of them now work in every major browser. What's left is for Chrome and Edge to add chunking, for
+Node to catch up on the iterator methods, and for your visitors to update.
