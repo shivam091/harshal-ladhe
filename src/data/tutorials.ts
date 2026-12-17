@@ -731,6 +731,7 @@ export const tutorials: Tutorial[] = [
       caption: "Chunks, windows, an includes() that stops at the first match, and a join() straight to a string."
     },
     changelog: [
+      { date: "2026-12-17", change: "Updated Safari support for `chunks()`, `windows()`, `includes()` and `join()` to 27.3" },
       { date: "2026-12-17", change: "Added cross-reference to tutorial 'JavaScript `Iterator.zip()` and `zipKeyed()`: Loop Over Lists Together'" },
       { date: "2026-12-12", change: "Added cross-reference to post 'JavaScript Iterators vs Arrays: When Lazy Evaluation Wins'" },
       { date: "2026-12-01", change: "Added cross-reference to snippet 'First N Matches from Any Iterable with `filter()` and `take()`'" },
@@ -794,6 +795,7 @@ export const tutorials: Tutorial[] = [
       caption: "Pick the Temporal type that fits, then see one moment in every time zone, a DST-safe day and 31 January plus one month."
     },
     changelog: [
+      { date: "2026-12-17", change: "Updated Safari support for Temporal to 27.3" },
       { date: "2026-12-06", change: "Added cross-reference to post 'Why Temporal Replaces Date in JavaScript'" },
       { date: "2026-12-06", change: "Initial publication." }
     ]

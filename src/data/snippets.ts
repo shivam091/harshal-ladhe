@@ -382,6 +382,7 @@ export const snippets: Snippet[] = [
       caption: "One duration, split first and then formatted four ways and in four locales by Intl.DurationFormat."
     },
     changelog: [
+      { date: "2026-12-17", change: "Updated Safari support for Temporal to 27.3" },
       { date: "2026-12-13", change: "Added cross-reference to tutorial 'JavaScript Map `getOrInsert()` and `getOrInsertComputed()` Explained'" },
       { date: "2026-12-06", change: "Added cross-reference to tutorial 'The Temporal API: Dates and Time Zones Without the `Date` Pitfalls'" },
       { date: "2026-12-06", change: "Initial publication." }
