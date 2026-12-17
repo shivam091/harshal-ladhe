@@ -9,7 +9,7 @@ hour late after the clocks changed, the "add a month" helper that skipped Februa
 `Date` object makes them easy to write and hard to spot, and for three decades the only fix was a date library.
 
 **Temporal** is the language's own answer. It reached stage 4 in March 2026, and it's listed for ES2027, not ES2026 as
-it's often reported. It's already in Chrome, Edge, Firefox and Node, and a polyfill covers Safari until it ships there.
+it's often reported. It's already in Chrome, Edge, Firefox, Safari and Node, and a polyfill covers older versions.
 
 This post is about the *why*: where `Date` came from, the specific ways it goes wrong, how each part of Temporal answers
 one of those problems, and how to move an existing codebase across. For the API itself, with every type, method and
@@ -271,8 +271,8 @@ convert in one line each. A gradual migration works well:
 
 ### 1. Load a Polyfill Where Needed
 
-Temporal is supported in Chrome and Edge 144, Firefox 139 and Node 26, but Safari hasn't shipped it in a stable
-release yet. Until it does, load `temporal-polyfill` or `@js-temporal/polyfill` when
+Temporal is supported in Chrome and Edge 144, Firefox 139, Safari 27.3 and Node 26. Safari only added it in December
+2026, so many visitors won't have it yet. Load `temporal-polyfill` or `@js-temporal/polyfill` when
 `typeof Temporal === "undefined"`, so the same code runs everywhere.
 
 ### 2. Write New Code in Temporal
@@ -383,8 +383,9 @@ the migration strategy above works just as well from a library as from plain `Da
 </Details>
 
 <Details summary="Can I use Temporal in production today?">
-  Yes, with a polyfill for Safari, which hasn't shipped it in a stable release yet. Load `temporal-polyfill` or
-  `@js-temporal/polyfill` when `Temporal` is missing and the same code runs in every browser.
+  Yes, with a polyfill for older browsers. Every major browser has it now, but Safari only added it in 27.3, in December
+  2026. Load `temporal-polyfill` or `@js-temporal/polyfill` when `Temporal` is missing and the same code runs in all of
+  them.
 </Details>
 
 <Details summary="Which Temporal type should I use for a timestamp from my database?">
