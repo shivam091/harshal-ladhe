@@ -955,6 +955,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-17", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "css-alpha-function",
+    title: "CSS `alpha()`: Change a Colour's Opacity Without Touching Its Hue",
+    excerpt: "Set any colour's opacity while keeping its hue.",
+    description: "Use the CSS alpha() function to change a colour's transparency and keep its colour space: syntax, calc(alpha * n), color-mix() comparison and fallbacks.",
+    category: ["CSS"],
+    tags: ["css", "alpha-function", "relative-color-syntax", "color-mix", "oklch", "css-custom-properties", "design-tokens", "opacity", "modern-css", "progressive-enhancement", "css-2026"],
+    image: {
+      path: "/assets/img/goodies/tutorials/css-alpha-function/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'CSS alpha(): Change a Colour's Opacity Without Touching Its Hue': one coral colour shown at 100%, 75%, 50%, 25% and 10% over a chequerboard, the rule background: alpha(from var(--brand) / 50%) noting that only the alpha changes, and three cards for a scrim behind a readable title with alpha(from black / 70%), a Save button's focus ring at 25% and a hover tint at 12%.",
+      caption: "One brand colour at five opacities, then reused as a scrim, a focus ring and a hover tint, all with alpha()."
+    },
+    changelog: [
+      { date: "2026-12-18", change: "Initial publication." }
+    ]
   }
 ];
 
