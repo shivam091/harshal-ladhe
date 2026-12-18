@@ -647,6 +647,7 @@ export const tutorials: Tutorial[] = [
       caption: "Eight background colours, each with black or white text chosen by one contrast-color() rule."
     },
     changelog: [
+      { date: "2026-12-18", change: "Added cross-reference to tutorial 'CSS `alpha()`: Change a Colour's Opacity Without Touching Its Hue'" },
       { date: "2026-12-12", change: "Added cross-reference to tutorial 'Building Colour Palettes with CSS Relative Colour Syntax'" },
       { date: "2026-11-15", change: "Initial publication." }
     ]
@@ -855,6 +856,7 @@ export const tutorials: Tutorial[] = [
       caption: "One --brand colour, five relative-colour variants and a full 100–900 scale, all worked out in CSS from its l, c, h and alpha channels."
     },
     changelog: [
+      { date: "2026-12-18", change: "Added cross-reference to tutorial 'CSS `alpha()`: Change a Colour's Opacity Without Touching Its Hue'" },
       { date: "2026-12-12", change: "Initial publication." }
     ]
   },
