@@ -820,6 +820,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Sorting a whole year of CSS into \"works everywhere\", \"two engines\" and \"Chromium only\" meant checking every feature against the compatibility data rather than the launch posts, and a few surprised me, Safari shipping masonry first among them. I hope it helps you decide what to reach for on your next project. 🎨",
     changelog: [
+      { date: "2026-12-18", change: "Added cross-reference to tutorial 'CSS `alpha()`: Change a Colour's Opacity Without Touching Its Hue'" },
       { date: "2026-12-11", change: "Added cross-reference to tutorial 'Random Values in CSS with the `random()` Function'" },
       { date: "2026-12-08", change: "Added cross-reference to post 'CSS Scroll-Driven Animations with `animation-timeline`'" },
       { date: "2026-12-07", change: "Added cross-reference to tutorial 'Container Style Queries with `@container style()`'" },
