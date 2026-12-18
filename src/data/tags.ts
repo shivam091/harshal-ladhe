@@ -1446,5 +1446,13 @@ export const tagMeta: Record<string, TagMeta> = {
   "joint-iteration": {
     title: "Joint Iteration in JavaScript",
     description: "Walking several iterables in step with `Iterator.zip()` and `Iterator.zipKeyed()`: modes, padding, closing behaviour and fallbacks."
+  },
+  "alpha-function": {
+    title: "`alpha()` in CSS",
+    description: "The CSS Color 5 relative-alpha function that changes a colour's transparency and keeps everything else."
+  },
+  "color-mix": {
+    title: "`color-mix()` in CSS",
+    description: "Blending two CSS colours in a chosen colour space, including mixing with transparent."
   }
 };
