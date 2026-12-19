@@ -775,6 +775,7 @@ export const tutorials: Tutorial[] = [
       caption: "An endless generator through filter, map and take(2) to [4, 16], with less work than arrays and the source closed."
     },
     changelog: [
+      { date: "2026-12-19", change: "Added cross-reference to snippet 'Chain Iterables Lazily in JavaScript with `Iterator.concat()`'" },
       { date: "2026-12-17", change: "Added cross-reference to tutorial 'JavaScript `Iterator.zip()` and `zipKeyed()`: Loop Over Lists Together'" },
       { date: "2026-12-12", change: "Added cross-reference to post 'JavaScript Iterators vs Arrays: When Lazy Evaluation Wins'" },
       { date: "2026-11-29", change: "Initial publication." }
@@ -955,6 +956,7 @@ export const tutorials: Tutorial[] = [
       caption: "Iterator.zip() yields arrays, zipKeyed() yields objects, and the mode decides what happens when lists differ in length."
     },
     changelog: [
+      { date: "2026-12-19", change: "Added cross-reference to snippet 'Chain Iterables Lazily in JavaScript with `Iterator.concat()`'" },
       { date: "2026-12-17", change: "Initial publication." }
     ]
   },
