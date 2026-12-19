@@ -852,6 +852,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "No new syntax this year, just seven helpers I'm glad to delete from my own utility files. The time went into checking rather than writing: running the examples, matching every version number against MDN's compatibility data, and confirming each feature against the published specification, which is also how I untangled the Temporal and using mix-up that keeps doing the rounds. I hope the support table saves you a few searches. 🧰",
     changelog: [
+      { date: "2026-12-19", change: "Added cross-reference to snippet 'Chain Iterables Lazily in JavaScript with `Iterator.concat()`'" },
       { date: "2026-12-17", change: "Updated Safari support for Temporal and explicit resource management to 27.3" },
       { date: "2026-12-16", change: "Added cross-reference to tutorial 'JavaScript `Float16Array`: Half-Precision Numbers Explained'" },
       { date: "2026-12-15", change: "Added cross-reference to tutorial 'Safer Dynamic Regex: `RegExp.escape()`, Modifiers and Duplicate Named Groups'" },
@@ -945,6 +946,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "An unfinished edition is a moving target, so this one took more reading than writing: TC39's finished proposals list and meeting notes to pin down what's really in ES2027, and the compatibility data behind every number in the support table. Temporal and using are the two I've waited on longest, and I hope the examples show why. I also cross-checked the edition boundaries against the ES2026 post, which is how Map upsert ended up there instead. I'll update this post once ES2027 is published. ⏳",
     changelog: [
+      { date: "2026-12-19", change: "Added cross-reference to snippet 'Chain Iterables Lazily in JavaScript with `Iterator.concat()`'" },
       { date: "2026-12-17", change: "Updated Safari support for Temporal, explicit resource management and the new iterator methods to 27.3" },
       { date: "2026-12-17", change: "Added cross-reference to tutorial 'JavaScript `Iterator.zip()` and `zipKeyed()`: Loop Over Lists Together'" },
       { date: "2026-12-10", change: "Added cross-reference to post 'Resource Management in JavaScript: From `try`/`finally` to `using`'" },
@@ -1115,6 +1117,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "I went into this one expecting to write \"lazy is faster\" and came out with \"lazy does less work, when there's work to skip\", which is a less exciting headline and a much more useful rule. Getting there meant counting rather than guessing: two to-scale diagrams, one tracing eight values cell by cell through both pipelines and one weighing what each holds in memory, a trade-off lab that times array methods, iterator helpers and a plain loop side by side while tallying every read, callback and throwaway array, a pitfalls tab that runs the one-shot, live-data, late-error and early-exit traps for real, and rerunning the benchmark on Node 26.7 until the numbers in the prose matched what the engine actually did. Run the lab in your own browser before you trust my numbers, and next time you write filter().slice(), ask whether you really needed every match. 🔁",
     changelog: [
+      { date: "2026-12-19", change: "Added cross-reference to snippet 'Chain Iterables Lazily in JavaScript with `Iterator.concat()`'" },
       { date: "2026-12-12", change: "Initial publication" }
     ]
   }
