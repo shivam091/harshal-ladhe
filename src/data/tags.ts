@@ -1447,6 +1447,10 @@ export const tagMeta: Record<string, TagMeta> = {
     title: "Joint Iteration in JavaScript",
     description: "Walking several iterables in step with `Iterator.zip()` and `Iterator.zipKeyed()`: modes, padding, closing behaviour and fallbacks."
   },
+  "iterator-sequencing": {
+    title: "Iterator Sequencing in JavaScript",
+    description: "Chaining several iterables one after another with `Iterator.concat()`: lazy opening, early exit, argument rules and fallbacks."
+  },
   "alpha-function": {
     title: "`alpha()` in CSS",
     description: "The CSS Color 5 relative-alpha function that changes a colour's transparency and keeps everything else."
