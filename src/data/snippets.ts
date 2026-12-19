@@ -481,6 +481,29 @@ export const snippets: Snippet[] = [
     changelog: [
       { date: "2026-12-15", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "iterator-concat-lazy-sequences",
+    title: "Chain Iterables Lazily in JavaScript with `Iterator.concat()`",
+    excerpt: "Chain arrays, sets and generators lazily without copying.",
+    description: "Chain arrays, sets and generators lazily in JavaScript with ES2026's Iterator.concat(): spread vs yield* vs flatMap(), early exit, paging and a fallback.",
+    link: {
+      label: "Read the full post: What's New in ES2026",
+      href: "/post/javascript/whats-new-in-es2026"
+    },
+    category: ["JavaScript"],
+    tags: ["javascript", "iterator-sequencing", "iterator-helpers", "iterators", "generators", "lazy-evaluation", "es2026", "polyfills"],
+    image: {
+      path: "/assets/img/goodies/snippets/iterator-concat-lazy-sequences/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Chain Iterables Lazily in JavaScript with Iterator.concat()': an array, a Set and map.values() joined into one iterator yielding 1 to 5 with nothing copied, beside cards on lazy opening, spread copies and a generator fallback.",
+      caption: "One lazy iterator over an array, a Set and map values, each source opened only when reached."
+    },
+    changelog: [
+      { date: "2026-12-19", change: "Initial publication." }
+    ]
   }
 ];
 
