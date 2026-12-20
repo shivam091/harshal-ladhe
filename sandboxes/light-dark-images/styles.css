@@ -1,0 +1,123 @@
+/* Scoped to the stage so the page chrome keeps its own look while only the preview changes scheme. */
+.stage[data-scheme="light"] {
+  color-scheme: light;
+}
+
+.stage[data-scheme="dark"] {
+  color-scheme: dark;
+}
+
+.stage[data-scheme="system"] {
+  color-scheme: light dark;
+}
+
+/* The themed background-color shows while the images load, and is what the text is read against if they fail. */
+.hero {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  min-block-size: 18rem;
+  color: light-dark(#1e1b4b, #e0e7ff);
+  background-color: light-dark(#bae6fd, #1e1b4b);
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero h2,
+.hero p {
+  margin: 0;
+  max-inline-size: 30ch;
+}
+
+.hero code {
+  font-family: var(--pg-mono);
+  font-size: 0.9em;
+}
+
+/* Size, position and repeat stay in longhands so an unsupported light-dark() only loses background-image. */
+.logo {
+  display: block;
+  inline-size: 10rem;
+  aspect-ratio: 200 / 48;
+  background-position: left center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.scheme-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: light-dark(rgb(255 255 255 / 70%), rgb(15 13 43 / 70%));
+  font-size: 0.875rem;
+}
+
+/* A one-colour icon, so it is painted with currentColor and only the mask's shape changes. */
+.theme-icon {
+  display: inline-block;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/*
+  The fallback sits behind "@supports not" rather than being a plain earlier rule. A plain rule with a higher
+  specificity (the media query needs the stage attribute) would otherwise outrank the light-dark() rule below
+  and the readout would claim light-dark() painted something it didn't.
+*/
+@supports not (background-image: light-dark(linear-gradient(red, red), linear-gradient(blue, blue))) {
+  .hero {
+    background-image: var(--hero-day);
+  }
+
+  .logo {
+    background-image: var(--logo-light);
+  }
+
+  .theme-icon {
+    -webkit-mask-image: var(--sun);
+    mask-image: var(--sun);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .stage[data-scheme="system"] .hero {
+      background-image: var(--hero-night);
+    }
+
+    .stage[data-scheme="system"] .logo {
+      background-image: var(--logo-dark);
+    }
+
+    .stage[data-scheme="system"] .theme-icon {
+      -webkit-mask-image: var(--moon);
+      mask-image: var(--moon);
+    }
+  }
+}
+
+/* One declaration per image replaces the media-query and attribute rules the fallback above needs. */
+@supports (background-image: light-dark(linear-gradient(red, red), linear-gradient(blue, blue))) {
+  .hero {
+    background-image: light-dark(var(--hero-day), var(--hero-night));
+  }
+
+  .logo {
+    background-image: light-dark(var(--logo-light), var(--logo-dark));
+  }
+
+  .theme-icon {
+    -webkit-mask-image: light-dark(var(--sun), var(--moon));
+    mask-image: light-dark(var(--sun), var(--moon));
+  }
+}
