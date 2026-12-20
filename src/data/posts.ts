@@ -337,6 +337,7 @@ export const posts: Post[] = [
     },
     signoff: "The five diagrams gave me the most trouble up front—getting the off-center radial boundaries to line up with the actual math, and the conic sweep to read as clockwise-from-the-top at a glance—and turning the playground into three real tabs (gradient types plus repeating, a toggleable glass layer stack, and all three animated demos with a reduced-motion switch) took a lot more wiring than the original single-panel version. I hope dragging every one of those controls makes gradients click in a way reading about them never quite does. Thanks for gradient-ing along with me. 🌈",
     changelog: [
+      { date: "2026-12-20", change: "Added cross-reference to series 'SVG Essentials: From Shapes to Animation'" },
       { date: "2026-12-20", change: "Added cross-reference to tutorial 'Swap Images by Theme with `light-dark()`'" },
       { date: "2026-12-12", change: "Added cross-reference to tutorial 'Building Colour Palettes with CSS Relative Colour Syntax'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
@@ -530,6 +531,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "The four-line recipe was the easy part — the real work was proving every variant actually renders the way the prose claims. The stroke, blend-mode, and video examples all had to be rebuilt after testing them in a real browser, and the playground's wrap-fix toggle only started doing anything once the gradient moved onto an inline span the flex layout couldn't blockify. I hope flipping that toggle, and watching the readout print the exact CSS behind each change, makes the whole clipping trick click. Thanks for reading all the way to the last gradient stop. 🌈",
     changelog: [
+      { date: "2026-12-20", change: "Added cross-reference to series 'SVG Essentials: From Shapes to Animation'" },
       { date: "2026-10-25", change: "Added cross-reference to tutorial 'CSS-Only Tooltips with `attr()` and `content`'" },
       { date: "2026-10-08", change: "Added cross-reference to post 'Mastering CSS z-index: Stacking Contexts, isolation, and Layering Bugs'" },
       { date: "2026-09-27", change: "Initial publication" }
@@ -640,6 +642,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "This one grew from a first `fillRect()` all the way to `OffscreenCanvas` workers, pixel manipulation, and a full cheat sheet, and the four diagrams carry the parts words kept fumbling — the y-axis running down, `arc()` angles turning clockwise, `rotate()` swinging around the origin until `translate()` moves it, and one canvas pixel smeared across a 2 × 2 block on a high-DPI screen. The playground took the most rounds: particles that collide by swapping velocity along the contact normal and answer mouse, touch, and pen alike, then a second mode that projects, depth-sorts, and flat-shades a cube, pyramid, and octahedron with nothing but maths on a plain 2D context. Thanks for drawing along with me — go paint something worth redrawing sixty times a second. 🎨",
     changelog: [
+      { date: "2026-12-20", change: "Added cross-reference to series 'SVG Essentials: From Shapes to Animation'" },
       { date: "2026-11-09", change: "Added cross-reference to snippet 'SVG Circular Progress Ring with CSS Variables'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
       { date: "2026-10-07", change: "Initial publication" }
