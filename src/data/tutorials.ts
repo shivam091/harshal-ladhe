@@ -96,6 +96,7 @@ export const tutorials: Tutorial[] = [
       caption: "One colour declaration switching between light and dark themes automatically."
     },
     changelog: [
+      { date: "2026-12-20", change: "Added cross-reference to tutorial 'Swap Images by Theme with `light-dark()`'" },
       { date: "2026-12-12", change: "Added cross-reference to tutorial 'Building Colour Palettes with CSS Relative Colour Syntax'" },
       { date: "2026-11-15", change: "Added cross-reference to tutorial '`contrast-color()`: Automatic Readable Text on Any Background'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
@@ -647,6 +648,7 @@ export const tutorials: Tutorial[] = [
       caption: "Eight background colours, each with black or white text chosen by one contrast-color() rule."
     },
     changelog: [
+      { date: "2026-12-20", change: "Added cross-reference to tutorial 'Swap Images by Theme with `light-dark()`'" },
       { date: "2026-12-18", change: "Added cross-reference to tutorial 'CSS `alpha()`: Change a Colour's Opacity Without Touching Its Hue'" },
       { date: "2026-12-12", change: "Added cross-reference to tutorial 'Building Colour Palettes with CSS Relative Colour Syntax'" },
       { date: "2026-11-15", change: "Initial publication." }
@@ -986,7 +988,6 @@ export const tutorials: Tutorial[] = [
     description: "Use image values such as url(), gradients and image-set() inside CSS light-dark() to swap backgrounds, logos and masks between light and dark colour schemes, with colour-scheme setup, a manual toggle, accessibility notes and an @supports fallback.",
     category: ["CSS"],
     tags: ["css", "light-dark", "color-scheme", "dark-mode", "theming", "modern-css", "gradients", "background", "browser-support", "progressive-enhancement", "feature-detection", "mask-image"],
-    changelog: [
     image: {
       path: "/assets/img/goodies/tutorials/light-dark-images/cover.webp",
       width: 1536,
@@ -995,6 +996,7 @@ export const tutorials: Tutorial[] = [
       alt: "Cover for 'Swap Images by Theme with light-dark()': a sunny light scene and a moonlit dark scene either side of one background-image: light-dark() rule, with cards for mask-image icons, color-scheme setup and an @supports fallback.",
       caption: "One light-dark() declaration swaps a daytime scene for a night-time one, with masks and a fallback alongside."
     },
+    changelog: [
       { date: "2026-12-20", change: "Initial publication." }
     ]
   }
