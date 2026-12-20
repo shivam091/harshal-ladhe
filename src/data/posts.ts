@@ -337,6 +337,7 @@ export const posts: Post[] = [
     },
     signoff: "The five diagrams gave me the most trouble up front—getting the off-center radial boundaries to line up with the actual math, and the conic sweep to read as clockwise-from-the-top at a glance—and turning the playground into three real tabs (gradient types plus repeating, a toggleable glass layer stack, and all three animated demos with a reduced-motion switch) took a lot more wiring than the original single-panel version. I hope dragging every one of those controls makes gradients click in a way reading about them never quite does. Thanks for gradient-ing along with me. 🌈",
     changelog: [
+      { date: "2026-12-20", change: "Added cross-reference to tutorial 'Swap Images by Theme with `light-dark()`'" },
       { date: "2026-12-12", change: "Added cross-reference to tutorial 'Building Colour Palettes with CSS Relative Colour Syntax'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
       { date: "2026-11-01", change: "Added cross-reference to tutorial 'CSS Custom Functions with `@function`: Reusable Logic Without Sass'" },
@@ -820,6 +821,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Sorting a whole year of CSS into \"works everywhere\", \"two engines\" and \"Chromium only\" meant checking every feature against the compatibility data rather than the launch posts, and a few surprised me, Safari shipping masonry first among them. I hope it helps you decide what to reach for on your next project. 🎨",
     changelog: [
+      { date: "2026-12-20", change: "Added cross-reference to tutorial 'Swap Images by Theme with `light-dark()`'" },
       { date: "2026-12-18", change: "Added cross-reference to tutorial 'CSS `alpha()`: Change a Colour's Opacity Without Touching Its Hue'" },
       { date: "2026-12-11", change: "Added cross-reference to tutorial 'Random Values in CSS with the `random()` Function'" },
       { date: "2026-12-08", change: "Added cross-reference to post 'CSS Scroll-Driven Animations with `animation-timeline`'" },
