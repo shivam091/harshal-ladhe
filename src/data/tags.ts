@@ -1458,5 +1458,9 @@ export const tagMeta: Record<string, TagMeta> = {
   "color-mix": {
     title: "`color-mix()` in CSS",
     description: "Blending two CSS colours in a chosen colour space, including mixing with transparent."
+  },
+  "mask-image": {
+    title: "CSS `mask-image`",
+    description: "Using CSS `mask-image` to paint shapes, icons and gradients as alpha masks over any element."
   }
 };
