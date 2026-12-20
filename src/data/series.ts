@@ -156,6 +156,32 @@ export const series: Series[] = [
       { date: "2026-11-06", change: "Initial publication" }
     ]
   },
+  {
+    slug: "svg-essentials",
+    title: "SVG Essentials: From Shapes to Animation",
+    order: 4,
+    excerpt: "Draw, path and animate scalable graphics by hand.",
+    description: "A 4-part SVG series: the viewBox, coordinates and basic shapes, polygon and polyline fill rules, then path commands, curves and arcs, then animating SVG with CSS.",
+    image: {
+      path: "/assets/img/series/svg-essentials/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for the SVG Essentials series, 'From Shapes to Animation': an SVG canvas of labelled examples, from basic shapes, a polygon and a Bézier path with its handles to a gradient, text on a curve, a clipped pattern, reused symbols and a glowing shape on a motion path.",
+      caption: "A hands-on series taking SVG from basic shapes and paths to animation."
+    },
+    // Element posts (text, gradients, clipping, masking, symbols, filters) go before the animation part, so it stays the closing chapter.
+    parts: [
+      "svg-essentials-mastering-basic-shapes",
+      "polygon-vs-polyline",
+      "svg-essentials-mastering-the-path-element",
+      "svg-transitions-and-keyframes"
+    ],
+    signoff: "From a single circle on the coordinate grid, through open and closed point lists and every letter of the path alphabet, to shapes that draw, morph and follow curves on their own, that's the whole arc of this series. Thanks for working through it with me. Go draw something that stays sharp at any size. ✏️",
+    changelog: [
+      { date: "2026-12-20", change: "Initial publication" }
+    ]
+  },
 ];
 
 // Curated `order` rather than dates so navigation follows the intended reading sequence; title breaks ties.
