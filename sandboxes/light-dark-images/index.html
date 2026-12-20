@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>light-dark() Images Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>Swapping Images with light-dark()</h1>
+        <p>The hero's scene, the logo file and the icon's mask are each one declaration, <code>light-dark(&lt;image&gt;, &lt;image&gt;)</code>. Choose a scheme and all three swap together, with no media query.</p>
+      </header>
+
+      <p class="tip" id="support-tip" hidden>Your browser doesn't support <code>&lt;image&gt;</code> values in <code>light-dark()</code>, so the hero uses its <code>@media (prefers-color-scheme: dark)</code> fallback and follows your system setting only. Chrome, Edge and Firefox 150 and Safari 27 support it.</p>
+
+      <fieldset class="control-group">
+        <legend>Colour scheme</legend>
+        <div class="segmented-control" role="radiogroup" aria-label="Colour scheme">
+          <label class="segment"><input type="radio" name="scheme" value="light"><span>Light</span></label>
+          <label class="segment"><input type="radio" name="scheme" value="dark"><span>Dark</span></label>
+          <label class="segment"><input type="radio" name="scheme" value="system" checked><span>System</span></label>
+        </div>
+      </fieldset>
+
+      <section class="demo-area stage" id="stage" data-scheme="system" aria-label="Preview">
+        <div class="hero">
+          <a class="logo" href="#" aria-label="Lumen home"></a>
+          <h2>Hello, both themes</h2>
+          <p>The scene, the logo and the icon below are each one <code>light-dark()</code> declaration.</p>
+          <span class="scheme-badge"><span class="theme-icon" aria-hidden="true"></span><span id="scheme-label"></span></span>
+        </div>
+      </section>
+
+      <output class="readout" id="readout" aria-live="polite"></output>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
