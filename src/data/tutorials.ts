@@ -999,6 +999,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-20", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "css-revert-rule",
+    title: "CSS `revert-rule`: Roll Back One Rule, Not the Whole Layer",
+    excerpt: "Drop one declaration and let the cascade decide the rest",
+    description: "Learn the CSS revert-rule keyword: how it differs from initial, unset, revert and revert-layer, with if() examples, a live playground and an @supports fallback.",
+    category: ["CSS"],
+    tags: ["css", "revert-rule", "css-wide-keywords", "cascade-layers", "css-scope", "if-function", "conditional-css", "modern-css", "css-2026", "progressive-enhancement", "baseline"],
+    image: {
+      path: "/assets/img/goodies/tutorials/css-revert-rule/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'CSS revert-rule: Roll Back One Rule, Not the Whole Layer': five Aa samples at the weights unset, initial, revert, revert-layer and revert-rule give from one cascade stack, a scale of how much each revert keyword removes, and code cards for a rule stepping aside, an if() fallback and a rule inside one layer.",
+      caption: "One cascade stack, five keywords: only revert-rule drops just its own rule and keeps the earlier 500."
+    },
+    changelog: [
+      { date: "2026-12-21", change: "Initial publication." }
+    ]
   }
 ];
 
