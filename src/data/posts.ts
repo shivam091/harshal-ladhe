@@ -1128,6 +1128,27 @@ export const posts: Post[] = [
       { date: "2026-12-19", change: "Added cross-reference to snippet 'Chain Iterables Lazily in JavaScript with `Iterator.concat()`'" },
       { date: "2026-12-12", change: "Initial publication" }
     ]
+  },
+  {
+    slug: "css-anchor-positioning-guide",
+    title: "CSS Anchor Positioning: Tooltips, Menus and Popovers Without JavaScript",
+    excerpt: "Position tooltips, menus and popovers with CSS alone.",
+    description: "A practical guide to CSS anchor positioning for tooltips, menus and popovers: position-area, anchor(), position-try fallbacks and browser support.",
+    category: ["CSS"],
+    tags: ["css", "anchor-positioning", "popover", "tooltips", "top-layer", "css-2026", "modern-css", "progressive-enhancement", "browser-support", "positioning", "frontend"],
+    image: {
+      path: "/assets/img/posts/css/css-anchor-positioning-guide/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'CSS Anchor Positioning': a dark infographic with a tooltips-menus-popovers title, a tooltip.css code card, a 3x3 position-area grid with the bottom span-right cells highlighted, a before-and-after of a tooltip flipping below its anchor, and cards for popovers, anchor-scope, position-visibility and browser support.",
+      caption: "The whole guide at a glance: position-area regions, the flip-block fallback and the properties covered."
+    },
+    toc: { maxLevel: 3 },
+    signoff: "Most of the effort went into the parts you can touch: a playground where the anchor drags with the pointer or the arrow keys, a read-out that reports where the tooltip actually landed after a fallback ran, and a notice for browsers without support, plus a diagram of the nine position-area regions that I redrew until the span rule read at a glance. The support table was checked property by property against the browsers rather than assumed. I hope dragging that tooltip into a corner makes fallbacks click faster than the spec's wording ever could. 📍",
+    changelog: [
+      { date: "2026-12-21", change: "Initial publication" }
+    ]
   }
 ];
 
