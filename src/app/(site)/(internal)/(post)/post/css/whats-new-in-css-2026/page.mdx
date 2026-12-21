@@ -333,6 +333,24 @@ wrapping them in extra elements. You register ranges in JavaScript and style the
 example with priority, case-insensitive matching and an accessibility checklist, see
 [CSS Custom Highlight API: `::highlight()` for Search Results](/tutorial/css-custom-highlight-api).
 
+### `revert-rule`
+
+`revert-rule` joins `revert` and `revert-layer` as a CSS-wide keyword. It rolls a property back as if the current rule
+weren't there at all, so the cascade picks from the rules that remain. Its main use is the `else` branch of `if()`
+(still Chromium only, see below), where a rule should step aside unless a condition holds:
+
+<CodeBlock language="css">
+{`
+  .card {
+    border-radius: if(style(--mode: sharp): 0px; else: revert-rule);
+  }
+`}
+</CodeBlock>
+
+**Support:** Chrome and Edge 148, Firefox 150, Safari 27. For how it compares with `initial`, `unset`, `revert` and
+`revert-layer`, and when it needs an `@supports` guard, see
+[CSS `revert-rule`: Roll Back One Rule, Not the Whole Layer](/tutorial/css-revert-rule).
+
 <RainbowDivider />
 
 ## In Two Engines, Waiting for a Third
@@ -496,6 +514,7 @@ Baseline, see [Interop 2026 and CSS Snapshot 2026: What They Mean for CSS](/post
 | Container style queries (custom properties) | 111 | 151 | 18 |
 | `:open` | 133 | 136 | 26.5 |
 | Custom highlights | 105 | 149 | 17.2 |
+| `revert-rule` | 148 | 150 | 27 |
 | Typed `attr()` | 133 | 155 | Technology Preview |
 | `appearance: base-select` | 135 | Behind a flag | 27 |
 | `random()` | 156 | 161 | 26.2 |
