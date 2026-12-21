@@ -666,6 +666,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "This one is built around three new pieces: an exploded view of the seven painting layers, a version-number tree showing why 9999 can lose to 10, and a three-tab sandbox that runs real HTML and CSS rather than pictures of them — the trapped tooltip, the negative z-index box, and the blend-mode circles — each with a readout explaining what the browser just painted. Getting the playground's readout to agree with the browser in every combination — ties, z-index: 0 versus auto, an opacity of 0.99 that changes almost nothing on screen yet everything underneath — meant re-deriving the painting order more times than I'd like to admit. I hope the next time a 9999 refuses to budge, you go looking for its parent instead of adding another 9. Thanks for stacking up with me. 🥞",
     changelog: [
+      { date: "2026-12-21", change: "Added cross-reference to post 'CSS Anchor Positioning: Tooltips, Menus and Popovers Without JavaScript'" },
       { date: "2026-11-06", change: "Added cross-reference to post 'Animate Dialogs & Popovers with CSS `@starting-style`'" },
       { date: "2026-10-31", change: "Added cross-reference to post 'CSS Cascade Layers (`@layer`): End Specificity Wars in Large Codebases'" },
       { date: "2026-10-27", change: "Added cross-reference to tutorial 'Styling a `<select>` Dropdown with CSS `appearance: base-select`'" },
@@ -784,6 +785,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Getting the display flip to land at the *start* of the entrance and the *end* of the exit — and drawing that asymmetry so it reads at a glance — took more iterations than I expected, as did the top-layer diagram and a playground where a real dialog and popover each snap back to the old behaviour on demand. I hope the timelines make that one rule stick. Part 4 closes the series with performance and accessibility. 🗂️",
     changelog: [
+      { date: "2026-12-21", change: "Added cross-reference to post 'CSS Anchor Positioning: Tooltips, Menus and Popovers Without JavaScript'" },
       { date: "2026-11-06", change: "Initial publication" }
     ]
   },
@@ -826,6 +828,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Sorting a whole year of CSS into \"works everywhere\", \"two engines\" and \"Chromium only\" meant checking every feature against the compatibility data rather than the launch posts, and a few surprised me, Safari shipping masonry first among them. I hope it helps you decide what to reach for on your next project. 🎨",
     changelog: [
+      { date: "2026-12-21", change: "Added cross-reference to post 'CSS Anchor Positioning: Tooltips, Menus and Popovers Without JavaScript'" },
       { date: "2026-12-21", change: "Added `revert-rule` to the features in all three engines, with a cross-reference to tutorial 'CSS `revert-rule`: Roll Back One Rule, Not the Whole Layer'" },
       { date: "2026-12-20", change: "Added cross-reference to tutorial 'Swap Images by Theme with `light-dark()`'" },
       { date: "2026-12-18", change: "Added cross-reference to tutorial 'CSS `alpha()`: Change a Colour's Opacity Without Touching Its Hue'" },
