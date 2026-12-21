@@ -502,7 +502,7 @@ Because an element leaves the top layer the instant it closes, animating its exi
 
 A top-layer element escapes every ancestor's stacking context — and `overflow: hidden` clipping, too. Within the top
 layer, elements stack in the order they were opened, so a popover opened from inside a modal dialog correctly appears
-above it. `z-index` has no effect on this order.
+above it. `z-index` has no effect on this order. To place a top-layer popover next to the element that opened it, rather than centred in the viewport, use [CSS anchor positioning](/post/css/css-anchor-positioning-guide).
 
 <Success title="Prefer the platform for overlays">
   For modals, menus, and popovers, the top layer is usually the right answer. It removes the need for a huge
