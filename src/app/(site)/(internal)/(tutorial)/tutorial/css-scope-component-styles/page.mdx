@@ -242,7 +242,9 @@ The usual pattern is to put component scopes inside a components layer:
 </CodeBlock>
 
 Layers are checked before proximity, so `.rounded-none` in the later `utilities` layer beats the scoped `img` rule,
-however close its root is. Proximity only decides between scoped rules *within the same layer*.
+however close its root is. Proximity only decides between scoped rules *within the same layer*. To make one scoped
+rule step aside for a property without dropping the whole layer, see
+[CSS `revert-rule`: Roll Back One Rule, Not the Whole Layer](/tutorial/css-revert-rule).
 
 <RainbowDivider />
 
