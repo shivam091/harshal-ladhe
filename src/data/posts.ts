@@ -705,7 +705,7 @@ export const posts: Post[] = [
     excerpt: "Control CSS priority with layer order, not specificity.",
     description: "Learn how CSS cascade layers (@layer) set priority by layer order instead of specificity — unlayered styles, the !important reversal, revert-layer, layering third-party CSS, the full cascade sort order, migrating a large codebase and putting utility classes last.",
     category: ["CSS"],
-    tags: ["css", "cascade-layers", "specificity", "css-architecture", "modern-css", "advanced", "debugging", "browser-support", "progressive-enhancement", "scss", "frontend"],
+    tags: ["css", "cascade-layers", "css-wide-keywords", "specificity", "css-architecture", "modern-css", "advanced", "debugging", "browser-support", "progressive-enhancement", "scss", "frontend"],
     image: {
       path: "/assets/img/posts/css/css-cascade-layers/cover.webp",
       width: 1536,
@@ -717,6 +717,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "This one is built around three diagrams — a one-class utility beating an ID selector through layer order alone, the same two rules swapping places the moment both turn !important, and an eight-rung ladder that puts @layer exactly where the cascade consults it — and a playground that rewrites a real <style> tag on every change, so four rules of rising specificity genuinely fight it out in your own browser. Getting its readout to name the criterion that actually decided each result — layer order, specificity, the !important reversal, or unlayered styles winning outright — took more edge-case testing than I'd like to admit. I hope the next time a utility class refuses to apply, you reach for a layer instead of another !important. Thanks for picking a side in the specificity war with me. 🗂️",
     changelog: [
+      { date: "2026-12-21", change: "Added tag 'css-wide-keywords'" },
       { date: "2026-12-21", change: "Added cross-reference to tutorial 'CSS `revert-rule`: Roll Back One Rule, Not the Whole Layer'" },
       { date: "2026-11-29", change: "Added cross-reference to tutorial 'CSS `@scope`: Component-Level Style Isolation'" },
       { date: "2026-11-10", change: "Added cross-reference to post 'What's New in CSS in 2026: What You Can Use Now'" },
