@@ -67,6 +67,7 @@ import TopLayerDiagram from "@/components/mdx/TopLayerDiagram";
 import RenderingPipelineDiagram from "@/components/mdx/RenderingPipelineDiagram";
 import StartingStyleTriggerDiagram from "@/components/mdx/StartingStyleTriggerDiagram";
 import ToolChoiceDiagram from "@/components/mdx/ToolChoiceDiagram";
+import PositionAreaGridDiagram from "@/components/mdx/PositionAreaGridDiagram";
 import ObserverPatternDiagram from "@/components/mdx/ObserverPatternDiagram";
 import ResizeBoxModelDiagram from "@/components/mdx/ResizeBoxModelDiagram";
 import IntersectionGeometryDiagram from "@/components/mdx/IntersectionGeometryDiagram";
@@ -184,6 +185,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     RenderingPipelineDiagram,
     StartingStyleTriggerDiagram,
     ToolChoiceDiagram,
+    PositionAreaGridDiagram,
     ObserverPatternDiagram,
     ResizeBoxModelDiagram,
     IntersectionGeometryDiagram,
