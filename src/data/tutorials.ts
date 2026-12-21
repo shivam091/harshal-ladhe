@@ -389,6 +389,7 @@ export const tutorials: Tutorial[] = [
       caption: "A tooltip whose text is read straight from an HTML attribute."
     },
     changelog: [
+      { date: "2026-12-21", change: "Added cross-reference to post 'CSS Anchor Positioning: Tooltips, Menus and Popovers Without JavaScript'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
       { date: "2026-10-31", change: "Added cross-reference to tutorial 'Colouring a CSS `text-overflow` Ellipsis Separately from Its Text'" },
       { date: "2026-10-25", change: "Initial publication." }
@@ -459,6 +460,7 @@ export const tutorials: Tutorial[] = [
       caption: "A fully styled select dropdown with colour swatches, still keyboard accessible."
     },
     changelog: [
+      { date: "2026-12-21", change: "Added cross-reference to post 'CSS Anchor Positioning: Tooltips, Menus and Popovers Without JavaScript'" },
       { date: "2026-11-19", change: "Added cross-reference to tutorial 'The `:open` Pseudo-Class for `<details>`, `<dialog>` and `<select>`'" },
       { date: "2026-11-12", change: "Updated browser support for `appearance: base-select`" },
       { date: "2026-11-12", change: "Added cross-reference to post 'What's New in CSS in 2027: What to Expect'" },
