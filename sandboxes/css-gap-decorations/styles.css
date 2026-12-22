@@ -1,0 +1,56 @@
+.playground-header code,
+.tip code,
+.checkbox-field code {
+  font-family: var(--pg-mono);
+  font-size: 0.9em;
+}
+
+/* Disabled fieldsets dim so it's clear the visibility options don't apply to the flex layout. */
+fieldset:disabled {
+  opacity: 0.5;
+}
+
+/* The gap is wider than the 2px line so the inset slider has room to show the line stopping short of a crossing. */
+.board {
+  gap: 1rem;
+  padding: 0.75rem;
+  background: var(--pg-surface);
+  border: 0.0625rem solid var(--pg-border);
+}
+
+/* Four columns and three rows give twelve cells for nine tiles, which leaves three empty cells for rule-visibility-items to act on. */
+.board--grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 3.5rem);
+}
+
+/* Placed explicitly so the empty cells land mid-board, where lines next to them are easy to compare. */
+.board--grid .tile:nth-child(7) { grid-area: 2 / 4; }
+.board--grid .tile:nth-child(8) { grid-area: 3 / 1; }
+.board--grid .tile:nth-child(9) { grid-area: 3 / 3; }
+
+/* Uneven widths make the flex lines break at different points, which is what shows that each line has its own gaps. */
+.board--flex {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.board--flex .tile {
+  flex: 1 1 5rem;
+  block-size: 3.5rem;
+}
+
+.board--flex .tile:nth-child(3n + 1) {
+  flex-basis: 9rem;
+}
+
+/* Flat tiles with no border, so every visible line on the board comes from the gap decorations. */
+.tile {
+  display: grid;
+  place-items: center;
+  font-family: var(--pg-mono);
+  font-size: 0.85rem;
+  color: var(--pg-text);
+  background: var(--pg-surface-muted);
+}
