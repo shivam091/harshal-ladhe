@@ -1,0 +1,37 @@
+.playground-header code,
+.tip code,
+.checkbox-field code {
+  font-family: var(--pg-mono);
+  font-size: 0.9em;
+}
+
+/* The shared playground styles number inputs and selects only, so the colour input needs matching chrome to avoid looking unfinished beside them. */
+input[type="color"] {
+  inline-size: 100%;
+  block-size: 2.625rem;
+  padding: 0.25rem;
+  background: var(--pg-surface);
+  border: 0.0625rem solid var(--pg-border);
+  cursor: pointer;
+}
+
+/* A light stage, because the buttons' colours come from the reader and need a neutral backdrop to be judged against. */
+.stage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  font-family: var(--pg-font);
+  font-size: 1rem;
+  background: #f8fafc;
+}
+
+/*
+  Buttons don't inherit the page font by default, and the mixin leaves typography to the caller. :where() keeps this
+  at element specificity, so the contents block's font-weight on .btn-save still wins.
+*/
+:where(.stage) button {
+  font: inherit;
+  cursor: pointer;
+}

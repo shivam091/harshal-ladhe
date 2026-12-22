@@ -1,0 +1,371 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("css-mixins-mixin-apply");
+
+## Introduction
+
+Sass mixins are the reason many projects still have a build step for CSS. You write a block of declarations once,
+give it a few arguments, and `@include` it wherever a button, a card or a focus ring needs the same pattern.
+
+CSS already has a native answer for reusable **values**: `@function` returns one value for one property. The same
+specification now defines its sibling for reusable **blocks**. `@mixin` declares a named block of styles, and
+`@apply` drops that block into a rule:
+
+<CodeBlock language="css">
+{`
+  @mixin --pill(--bg <color>: rebeccapurple) {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--bg);
+    color: white;
+  }
+
+  .tag {
+    @apply --pill(teal);
+  }
+`}
+</CodeBlock>
+
+<Warning title="Not usable in production yet">
+  No browser ships CSS mixins in a stable release. Chromium has an implementation behind a flag, and the
+  specification itself says the feature is experimental and expected to change often. Read this as an early look at
+  where CSS is heading, and keep using Sass, or plain CSS, for anything you ship.
+</Warning>
+
+<RainbowDivider />
+
+## Mixins vs. Custom Functions
+
+Both live in CSS Custom Functions and Mixins Module Level 1, and their syntax is deliberately alike. The difference is
+what comes out:
+
+| | `@function` | `@mixin` |
+| --- | --- | --- |
+| Called with | Its name in a property value: `padding: --space(4)` | `@apply --name(...)` inside a style rule |
+| Produces | One value, set by its `result` descriptor | Declarations and nested rules |
+| Parentheses | Always required | Optional when there are no parameters |
+| Return type | Optional `returns <type>` | None |
+
+If you only need a computed length or colour, a [custom function](/tutorial/css-custom-functions-at-function) is the
+right tool, and it's in Chrome and Edge today. Reach for a mixin when the reusable part is a **set** of properties,
+selectors or conditions.
+
+<RainbowDivider />
+
+## Anatomy of `@mixin`
+
+### Name and Parameters
+
+A mixin's name must start with two dashes, like a custom property. Parameters follow the same grammar as
+`@function`: each can have an optional type and an optional default, and a single trailing comma is allowed:
+
+<CodeBlock language="css">
+{`
+  @mixin --gradient-text(
+    --from <color>: mediumvioletred,
+    --to <color>: teal,
+    --angle: to bottom right,
+  ) {
+    color: var(--from, var(--to));
+  }
+
+  @mixin --reset-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+`}
+</CodeBlock>
+
+With no parameters, the parentheses can go: `@mixin --reset-list` is the same as `@mixin --reset-list()`. If a
+default doesn't match its parameter's type, or a name appears twice, the whole `@mixin` rule is invalid.
+
+### The Body
+
+The body is parsed like the inside of a style rule. It accepts properties, nested style rules such as `&:hover`,
+conditional rules such as `@media`, `@supports` and `@container`, and further `@apply` calls:
+
+<CodeBlock language="css">
+{`
+  @mixin --button(--bg <color>: #6366f1, --radius <length>: 0.5rem) {
+    padding: 0.6rem 1.2rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: white;
+
+    &:hover {
+      background: color-mix(in oklch, var(--bg), black 20%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background 0.2s;
+    }
+  }
+`}
+</CodeBlock>
+
+Two things aren't allowed. `@layer` inside a mixin body is dropped when the mixin is applied, which leaves room for a
+future level to define it. And a `@mixin` rule can't be nested inside a style rule: define mixins at the top level
+of a stylesheet.
+
+<Info title="Older syntax you may come across">
+  Earlier drafts and explainers wrapped the output in an `@result { }` block inside the mixin. The current draft
+  treats the whole body as the output, so you no longer need it. Chrome's flagged implementation still expects
+  `@result`, though, as the Browser Support section explains.
+</Info>
+
+### Local Variables with `@private`
+
+Arguments are read with `var()`, as in `@function`. For intermediate values, declare **private properties** in an
+`@private` block. They're usable inside the mixin's rule and its nested rules, but they never appear in the element's
+styles:
+
+<CodeBlock language="css">
+{`
+  @mixin --gradient-text(--from <color>: mediumvioletred, --to <color>: teal) {
+    @private {
+      --gradient: linear-gradient(to bottom right, var(--from), var(--to));
+    }
+
+    @supports (background-clip: text) {
+      background: var(--gradient);
+      color: transparent;
+      background-clip: text;
+    }
+  }
+`}
+</CodeBlock>
+
+### Passing a Block with `@contents`
+
+A mixin can also accept a whole block of declarations from the caller. Write `@contents` where it should go, and pass
+the block after the `@apply` call. This is the CSS version of Sass's `@content`:
+
+<CodeBlock language="css">
+{`
+  @mixin --narrow {
+    @media (width <= 800px) {
+      @contents;
+    }
+  }
+
+  body {
+    @apply --narrow {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+`}
+</CodeBlock>
+
+`@contents { ... }` with a block of its own uses that block as a fallback when the caller passes nothing. Passing an
+empty block, `@apply --narrow {}`, is different: it substitutes nothing at all.
+
+<RainbowDivider />
+
+## Applying a Mixin
+
+`@apply` is only valid inside a style rule or a rule nested in one. Its forms are:
+
+<CodeBlock language="css">
+{`
+  .card {
+    @apply --reset-list;              /* no arguments */
+    @apply --button(crimson);         /* one argument; --radius uses its default */
+    @apply --narrow { gap: 1rem; }    /* a contents block */
+  }
+`}
+</CodeBlock>
+
+`@apply --foo;` and `@apply --foo();` do the same thing. Too few arguments is fine, since the rest take their
+defaults. Too many, or a name that doesn't exist, makes the `@apply` do nothing. As with `@function`, wrap an argument
+that contains its own commas in curly braces.
+
+### How Arguments Reach the Element
+
+Parameters become private properties on the element the mixin is applied to. They take priority over a custom
+property of the same name on that element, so a mixin's `--bg` never clashes with a `--bg` your theme already uses.
+
+The catch is that only that element and its descendants can see them. A nested rule that selects something else, such
+as `& + *` for the next sibling, styles an element that never received the argument, so its `var()` falls back:
+
+<CodeBlock language="css">
+{`
+  @mixin --only-descs(--arg) {
+    color: var(--arg);
+    & + * { color: var(--arg, red); } /* the sibling gets red */
+  }
+`}
+</CodeBlock>
+
+### When Two Mixins Share a Name
+
+Mixin names follow the cascade. If two `@mixin` rules have the same name, the one in the stronger
+[cascade layer](/post/css/css-cascade-layers) wins, and within the same layer the later one wins. A design system can
+ship defaults in a low layer and let a project override a mixin by redefining it in a higher one.
+
+<RainbowDivider />
+
+## Migrating from Sass Mixins
+
+The concepts map closely:
+
+<CodeBlock language="scss">
+{`
+  // Sass
+  @mixin button($bg: #6366f1, $radius: 0.5rem) {
+    background: $bg;
+    border-radius: $radius;
+    &:hover { background: color-mix(in oklch, $bg, black 10%); }
+  }
+
+  .save { @include button(seagreen); }
+`}
+</CodeBlock>
+
+<CodeBlock language="css">
+{`
+  /* Native CSS */
+  @mixin --button(--bg <color>: #6366f1, --radius <length>: 0.5rem) {
+    background: var(--bg);
+    border-radius: var(--radius);
+    &:hover { background: color-mix(in oklch, var(--bg), black 10%); }
+  }
+
+  .save { @apply --button(seagreen); }
+`}
+</CodeBlock>
+
+The difference is when they run. Sass expands the mixin at build time and ships only the result. A native mixin ships
+with the stylesheet, so its arguments can be `var()` references that change with a theme, a media query or a
+[style query](/tutorial/css-container-style-queries). Sass still has loops, maps and string handling, which native
+mixins don't try to cover.
+
+<RainbowDivider />
+
+## Try It Live
+
+The two buttons below are both styled by one `--button` mixin, which opens first in the editor as `mixins.css`.
+Change the colour and radius, and choose whether to pass a contents block. The "Delete" button passes only a colour,
+so it keeps the default radius. In a browser with native mixins, the playground runs `mixins.css`; elsewhere it runs
+`expanded.css`, which spells out what each `@apply` produces, and the readout says which one is running.
+
+<Sandbox slug="css-mixins-mixin-apply" defaultLayout="vertical" />
+
+<RainbowDivider />
+
+## Browser Support and Fallbacks
+
+No stable browser supports `@mixin` or `@apply`. Chromium has an implementation behind the **Experimental Web
+Platform features** flag in `chrome://flags`, and Chromium engineers, including some at Microsoft, sent an Intent to
+Prototype in July 2026. There's no Intent to Ship yet, and Firefox and Safari haven't shipped anything. Some roundups
+list a Chrome version for mixins; treat that as a prediction, not a release.
+
+The flagged implementation also lags the draft. Tested in Chrome 153, it only understands the older form, with
+parentheses and an `@result` block, so the examples on this page don't run there yet:
+
+<CodeBlock language="css">
+{`
+  @mixin --pill(--bg) {
+    @result {
+      background: var(--bg);
+    }
+  }
+`}
+</CodeBlock>
+
+The specification is an Editor's Draft, and it warns that mixins are much less stable than `@function`. Its own
+examples still disagree in places, which is a good sign that the syntax above can change.
+
+For now, these are the sensible options:
+
+- **Keep Sass, or another build tool, for mixins.** It outputs plain CSS that every browser understands, and moving
+  to native mixins later is mostly a rename from `@include` to `@apply`.
+- **Write the declarations out** where a pattern is only used two or three times.
+- **Experiment behind the flag**, with a fallback. A browser that doesn't know `@apply` ignores it, so plain
+  declarations written before it still apply. In a supporting browser, the mixin's declarations come later and win:
+
+<CodeBlock language="css">
+{`
+  .tag {
+    padding: 0.25rem 0.75rem;   /* fallback */
+    border-radius: 999px;
+    @apply --pill(teal);        /* overrides the fallback where supported */
+  }
+`}
+</CodeBlock>
+
+There's no reliable `@supports` test for an at-rule yet. To detect support in JavaScript, apply a small mixin to a
+test element and check the computed style, which is what the playground does.
+
+<RainbowDivider />
+
+## Common Pitfalls
+
+### 1. Shipping It Unguarded
+
+A browser without mixins drops `@mixin` and `@apply` and keeps going, so a rule that relies on them quietly loses
+those styles. Always write the fallback first.
+
+### 2. Putting `@layer` in the Body
+
+Anything inside `@layer` in a mixin body is dropped. Wrap the `@apply` call in a layer instead.
+
+### 3. Defining a Mixin Inside a Rule
+
+`@mixin` is only valid at the top level. Nested inside `.card { }`, it's invalid and nothing is defined.
+
+### 4. Passing Too Many Arguments
+
+An extra argument doesn't get ignored: the whole `@apply` does nothing. Check the parameter list when a mixin seems
+not to apply.
+
+### 5. Using Arguments in Sibling Selectors
+
+Arguments only reach the element and its descendants. Don't read a parameter in a rule like `& + *` or `& ~ .note`.
+
+<RainbowDivider />
+
+## Where Should You Use This?
+
+- Side projects and demos, to learn the model before it ships
+- Prototypes of design-system patterns, such as buttons, focus rings and media-query wrappers
+- Planning a migration: keep Sass mixins close to the native shape so the switch is small later
+
+**Reach for something else** for production styles today (Sass or plain CSS), for a single reusable value
+([`@function`](/tutorial/css-custom-functions-at-function)), or for a value that depends on a condition
+([`if()`](/tutorial/css-if-conditional-values)).
+
+<RainbowDivider />
+
+## Frequently Asked Questions
+
+<Details summary="Can I use CSS mixins in production?">
+  No. No stable browser supports them, and the syntax is still changing. Use Sass or plain CSS, and treat native
+  mixins as something to try behind Chrome's Experimental Web Platform features flag.
+</Details>
+
+<Details summary="What is the difference between @mixin and @function?">
+  `@function` returns one value through its `result` descriptor and is called inside a property value. `@mixin` emits
+  declarations and nested rules, and is called with `@apply` inside a style rule.
+</Details>
+
+<Details summary="Is @apply the same as Tailwind's @apply?">
+  No. Tailwind's `@apply` copies utility classes into a rule at build time. CSS `@apply` applies a `@mixin` defined in
+  CSS, and the browser does the work. An earlier, unrelated CSS `@apply` proposal was abandoned in 2017.
+</Details>
+
+<Details summary="Do mixin arguments show up as custom properties on the element?">
+  No. Parameters and `@private` variables are private properties. They're readable with `var()` inside the mixin's
+  rules, but they don't appear in `getComputedStyle()` and don't clash with the element's own custom properties.
+</Details>
+
+<RainbowDivider />
+
+## Key Takeaway
+
+`@mixin` and `@apply` bring Sass-style reusable blocks into CSS: typed parameters with defaults, nested selectors and
+conditions, private variables and a `@contents` slot, all resolved live in the browser. They're behind a flag in
+Chromium only and the draft is still moving, so keep shipping Sass or plain CSS, and keep `@function` for reusable
+values that you can already use in Chrome and Edge.
