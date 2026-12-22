@@ -165,6 +165,13 @@ export const sandboxes: SandboxMeta[] = [
     entry: "/mixins.css"
   },
   {
+    slug: "css-gap-decorations",
+    title: "Gap Decorations Playground",
+    description: "Switch a board between grid and flex and change rule-break, rule-visibility-items and the junction inset in gaps.css, with the computed values read back alongside.",
+    template: "vanilla",
+    entry: "/gaps.css"
+  },
+  {
     slug: "css-custom-highlight-api",
     title: "Custom Highlight API Playground",
     description: "Search an article and watch every match painted by ::highlight(search-results), with the current match on top via a higher-priority ::highlight(search-current). Step through matches, toggle case sensitivity, edit the text to see the StaticRanges rebuilt, and confirm that no <mark> element is ever added.",
