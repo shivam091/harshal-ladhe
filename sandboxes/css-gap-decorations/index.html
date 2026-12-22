@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gap Decorations Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>Lines in the Gaps with rule</h1>
+        <p>The board below draws its dividers with gap decorations from <code>gaps.css</code>: no borders, pseudo-elements or extra elements. Switch between grid and flex, change how the lines break at crossings, which gaps get a line and where each line stops. The controls set the custom properties that <code>gaps.css</code> reads, and the readout shows what the browser computed.</p>
+      </header>
+
+      <p class="tip" id="support-tip" hidden>Your browser doesn't support gap decorations, so the board shows plain gaps with no lines. They're supported in Chrome and Edge 149 and later; Firefox and Safari don't support them yet.</p>
+
+      <fieldset class="control-group">
+        <legend>Layout</legend>
+        <div class="segmented-control" role="radiogroup" aria-label="Layout">
+          <label class="segment"><input type="radio" name="layout" value="grid" checked><span>grid</span></label>
+          <label class="segment"><input type="radio" name="layout" value="flex"><span>flex (wrapping)</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>rule-break</legend>
+        <div class="segmented-control" role="radiogroup" aria-label="rule-break">
+          <label class="segment"><input type="radio" name="break" value="normal" checked><span>normal</span></label>
+          <label class="segment"><input type="radio" name="break" value="none"><span>none</span></label>
+          <label class="segment"><input type="radio" name="break" value="intersection"><span>intersection</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group" id="visibility-group">
+        <legend>rule-visibility-items (grid only)</legend>
+        <div class="segmented-control" role="radiogroup" aria-label="rule-visibility-items">
+          <label class="segment"><input type="radio" name="visibility" value="all" checked><span>all</span></label>
+          <label class="segment"><input type="radio" name="visibility" value="around"><span>around</span></label>
+          <label class="segment"><input type="radio" name="visibility" value="between"><span>between</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>Line ends and colours</legend>
+        <div class="fields-grid">
+          <div class="field field--full">
+            <label for="inset-slider">rule-inset-junction</label>
+            <div class="range-row">
+              <span class="range-edge">0px</span>
+              <div class="range-track">
+                <input type="range" id="inset-slider" min="0" max="12" value="0">
+                <output class="range-bubble" id="inset-value" for="inset-slider">0px</output>
+              </div>
+              <span class="range-edge">12px</span>
+            </div>
+          </div>
+        </div>
+        <label class="checkbox-field"><input type="checkbox" id="overlap-join"> Use <code>overlap-join</code> at junctions instead</label>
+        <label class="checkbox-field"><input type="checkbox" id="alternate"> Alternate two colours with a value list</label>
+      </fieldset>
+
+      <section class="demo-area" aria-label="Board with gap decorations">
+        <div class="board board--grid" id="board">
+          <div class="tile">1</div>
+          <div class="tile">2</div>
+          <div class="tile">3</div>
+          <div class="tile">4</div>
+          <div class="tile">5</div>
+          <div class="tile">6</div>
+          <div class="tile">7</div>
+          <div class="tile">8</div>
+          <div class="tile">9</div>
+        </div>
+      </section>
+
+      <output class="readout" id="readout" aria-live="polite"></output>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>

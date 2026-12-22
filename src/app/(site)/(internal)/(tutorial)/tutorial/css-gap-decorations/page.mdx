@@ -1,0 +1,335 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("css-gap-decorations");
+
+## Introduction
+
+Divider lines between the cells of a [grid](/post/css/getting-started-with-css-grid) have always been awkward.
+Borders on the items double up where two items meet, a background colour showing through the `gap` can't skip empty
+cells, and pseudo-elements need careful positioning that breaks as soon as the layout reflows. Multi-column layout has
+had `column-rule` for years, but grid and flexbox had nothing.
+
+**Gap decorations** fix that. The same `column-rule` now works on grid and flex containers, a new `row-rule` draws
+lines in the row gaps, and `rule` sets both at once:
+
+<CodeBlock language="css">
+{`
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    rule: 1px solid #d4d0c8;
+  }
+`}
+</CodeBlock>
+
+Every column gap and row gap in that grid now has a 1px line in it, with no extra markup. The properties are
+defined in CSS Gap Decorations Module Level 1, and they're supported in Chrome and Edge 149 and later.
+
+<RainbowDivider />
+
+## From Multi-Column to Grid and Flex
+
+A **gap decoration** is a line painted in a gap between adjacent boxes. The spec reuses the multi-column vocabulary
+and extends it to every layout with gaps:
+
+| Property | Sets |
+| --- | --- |
+| `column-rule` | Width, style and colour of the lines in **column gaps** |
+| `row-rule` | The same for **row gaps** |
+| `rule` | Both axes at once |
+| `rule-break` | Where lines stop at crossings |
+| `rule-visibility-items` | Which gaps get a line, based on the items beside them |
+| `rule-inset` | How far each end of a line is pulled in or pushed out |
+| `rule-overlap` | Whether row lines or column lines paint on top |
+
+Each shorthand also has longhands, such as `row-rule-color` or `column-rule-break`, and the `*-width`, `*-style` and
+`*-color` properties default to `medium`, `none` and `currentcolor`, as borders do. As with borders, nothing is drawn
+until a style other than `none` is set.
+
+### Lines Don't Take Up Space
+
+Gap decorations sit inside the existing gaps and never change the layout. A 4px line in a 2px gap doesn't push the
+items apart; they overlap it. Lines are painted just above the container's border and below its items, so set a `gap`
+at least as wide as the line.
+
+<RainbowDivider />
+
+## Where Lines Break
+
+In a grid, column gaps and row gaps cross. `rule-break` decides whether a line runs straight through a crossing or
+stops there:
+
+| Value | Behaviour |
+| --- | --- |
+| `none` | One unbroken line along the whole gap |
+| `intersection` | A separate segment between every pair of crossings |
+| `normal` | Depends on the layout (the default) |
+
+For grid, `normal` breaks lines where a gap ends at a **T-junction**, for example beside an item spanning two
+columns, but carries them straight through full **cross junctions**. That's usually what you want: a regular grid
+keeps long, continuous lines, and a line only splits into separate segments where the layout itself changes.
+
+<CodeBlock language="css">
+{`
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    rule: 1px solid #ccc;
+    rule-break: intersection; /* every cell edge is its own segment */
+  }
+`}
+</CodeBlock>
+
+`intersection` matters most when you combine it with insets, covered below, because every segment gets its own pair of
+ends to adjust.
+
+<RainbowDivider />
+
+## Choosing Which Gaps Get a Line
+
+A grid with empty cells raises a question borders never had to answer: should a gap next to nothing still have a line?
+`rule-visibility-items` decides:
+
+- **`all`** paints every gap segment, even with no items on either side. It's what `normal` means for grid.
+- **`around`** paints a segment if at least one side has an item.
+- **`between`** paints a segment only when items sit on both sides.
+
+<CodeBlock language="css">
+{`
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    rule: 2px solid var(--line);
+    rule-visibility-items: between;
+  }
+`}
+</CodeBlock>
+
+With `between`, a half-filled last row gets lines only between the items that exist, not trailing off into empty
+space. The property applies to grid, multi-column and grid lanes containers, but **not flexbox**: flex gaps only exist
+between items, so the question never comes up.
+
+<RainbowDivider />
+
+## Shortening and Joining Lines
+
+By default a line runs the full length of its segment. The `rule-inset` properties move each end, and they treat two
+kinds of end differently:
+
+- A **cap** is an end with nothing to meet: the edge of the container, or a crossing no other line reaches.
+- A **junction** is an end where the line meets another painted line at a crossing.
+
+Positive values pull an end inwards, shortening the line, and negative values push it outwards. The usual pattern is
+to leave caps flush with the container and stop lines just short of each other at crossings, which gives a tidy
+"plus-sign" grid:
+
+<CodeBlock language="css">
+{`
+  .dashboard {
+    rule: 1px solid #d4d0c8;
+    rule-inset-cap: 0px;
+    rule-inset-junction: 10px;
+    transition: rule-inset-junction 0.4s;
+  }
+
+  .dashboard:hover {
+    rule-inset-junction: 0px;
+  }
+`}
+</CodeBlock>
+
+Insets are animatable, so the lines above grow to meet each other on hover. Percentages resolve against the width of
+the crossing gap, so `50%` stops a line halfway into the crossing.
+
+### Joining Lines with `overlap-join`
+
+For lines that meet cleanly instead, use `overlap-join`. At a junction it extends the line into the crossing by half
+the crossing gap plus half the crossing line's width, so horizontal and vertical lines overlap with no notch. At a cap
+it's treated as `0`.
+
+<CodeBlock language="css">
+{`
+  .table-like {
+    rule: 1px solid currentColor;
+    rule-inset-junction: overlap-join;
+  }
+`}
+</CodeBlock>
+
+Where lines overlap, row lines paint above column lines. `rule-overlap: column-over-row` reverses that, which matters
+when the two axes use different colours or styles.
+
+<RainbowDivider />
+
+## Patterns with Value Lists and `repeat()`
+
+The width, style and colour properties take a comma-separated list, and the list cycles if there are more gaps than
+values:
+
+<CodeBlock language="css">
+{`
+  .flex-split {
+    display: flex;
+    gap: 2rem;
+    column-rule-width: 2px;
+    column-rule-style: dashed, solid;
+    column-rule-color: #d4d0c8;
+  }
+`}
+</CodeBlock>
+
+The column gaps alternate dashed and solid. `repeat()` works as it does in grid templates. An integer repeater expands
+in place, so `row-rule-width: repeat(2, 1px), 4px` gives two thin lines then a thick one, over and over. An `auto`
+repeater fills whatever gaps the rest of the list doesn't cover, which is how you style the first and last gaps
+differently without knowing how many columns there are:
+
+<CodeBlock language="css">
+{`
+  .board {
+    column-rule-color: gray, repeat(auto, red, blue), gray;
+  }
+`}
+</CodeBlock>
+
+Only one `auto` repeater is allowed per list. Values are assigned in placement order, so `row-reverse` or
+`wrap-reverse` reverse the pattern too.
+
+<RainbowDivider />
+
+## Gap Decorations in Flexbox
+
+Flexbox has gaps between items in each flex line and gaps between the lines themselves, and both can be decorated.
+Three differences from grid matter:
+
+- **Each flex line has its own column gaps**, so column lines in one line don't continue into the next, even when the
+  gaps happen to line up.
+- **`rule-break: normal` behaves like `none`**, because flex gaps never cross each other.
+- **A list pattern doesn't restart on each line.** It continues across the whole container, gap after gap.
+
+That makes gap decorations a good fit for a wrapping row of tags or toolbar buttons with dividers between them, which
+used to take `:not(:last-child)` borders that broke whenever an item wrapped.
+
+<RainbowDivider />
+
+## Try It Live
+
+The board below is drawn entirely with the gap decorations in `gaps.css`, which opens first in the editor. Switch it
+between grid and flex, choose a `rule-break` and `rule-visibility-items` value, and drag the junction inset or tick
+`overlap-join` to see the line ends change. Three grid cells are left empty so the visibility options have something
+to act on. The readout shows the values the browser computed.
+
+<Sandbox slug="css-gap-decorations" defaultLayout="vertical" />
+
+<RainbowDivider />
+
+## Browser Support and Fallbacks
+
+Gap decorations shipped in Chrome and Edge 149 in June 2026, without a flag, after a developer trial that started in
+Chrome 139. Firefox and Safari don't support them yet, so they aren't Baseline. The Chrome team has said a polyfill is
+in development.
+
+They're a natural progressive enhancement: a browser without support ignores the properties and shows the plain gaps.
+When the fallback needs lines too, test with `row-rule`:
+
+<CodeBlock language="css">
+{`
+  .grid > * {
+    border-inline-end: 1px solid #ddd; /* fallback dividers */
+  }
+
+  @supports (row-rule: 1px solid red) {
+    .grid {
+      rule: 1px solid #ddd;
+    }
+
+    .grid > * {
+      border-inline-end: none;
+    }
+  }
+`}
+</CodeBlock>
+
+Don't test with `column-rule`: it has been supported for multi-column layout for years, so
+`@supports (column-rule: 1px solid red)` passes in browsers that can't draw it in a grid.
+
+<RainbowDivider />
+
+## Common Pitfalls
+
+### 1. Forgetting the Style
+
+Like `border`, a rule with no style draws nothing. `rule: 2px red` sets the width and colour but leaves the style as
+`none`. Include `solid`, `dashed` or another line style.
+
+### 2. A Gap Narrower Than the Line
+
+Lines don't add space, and items paint over them. With `gap: 0`, a line is drawn underneath the items and hidden by
+any item with a background. Make the gap at least as wide as the line.
+
+### 3. Expecting `rule-visibility-items` to Work in Flexbox
+
+It applies to grid, multi-column and grid lanes containers only. In a flex container it does nothing.
+
+### 4. Treating Lines as Content
+
+Gap decorations are painted, not elements. They aren't announced by screen readers, can't be clicked and won't
+appear in the accessibility tree. If a divider carries meaning, such as separating groups, express that in the
+markup too, with headings or lists.
+
+<RainbowDivider />
+
+## Where Should You Use This?
+
+- Dashboards, card grids and calendars that need lines between cells
+- Wrapping rows of tags, buttons or stats with dividers between items
+- Table-like layouts built with grid, where borders on the cells double up
+- Grids with empty cells, where `rule-visibility-items` keeps the lines tidy
+
+**Reach for something else** when the line belongs to one item rather than the layout (a border on that item), or
+when you need lines in Firefox and Safari today without a fallback.
+
+<RainbowDivider />
+
+## Frequently Asked Questions
+
+<Details summary="Do gap decorations work with display: grid-lanes?">
+  The spec covers grid lanes containers, the
+  [native masonry layout](/post/css/whats-new-in-css-2026#safari-first), alongside grid, flexbox and multi-column. In
+  practice you can't combine them in a stable browser yet: Safari has grid lanes but not gap decorations, and Chrome
+  has gap decorations but not grid lanes.
+</Details>
+
+<Details summary="Can I animate gap decorations?">
+  Yes. The widths, colours and insets animate, so a transition on `rule-color` or `rule-inset-junction` works. The
+  style and break properties switch at the midpoint, as other discrete properties do.
+</Details>
+
+<Details summary="How is this different from the old column-rule?">
+  It's the same property with a wider reach. `column-rule` used to apply only to multi-column layout. It now applies to
+  grid and flex containers too, accepts value lists and `repeat()`, and gained `row-rule` as a partner for the other
+  axis.
+</Details>
+
+<Details summary="Do row and column rules follow the writing mode?">
+  Yes. In a vertical writing mode, column gaps run horizontally, so `column-rule` draws horizontal lines. Flex
+  direction doesn't swap them: in a `flex-direction: column` container, the gaps between stacked items are row gaps,
+  so style them with `row-rule`.
+</Details>
+
+<Details summary="Do the lines scroll with the content?">
+  Yes. In a scroll container the decorations move with the items, even though the container's own border and
+  background stay put.
+</Details>
+
+<RainbowDivider />
+
+## Key Takeaway
+
+Gap decorations turn `column-rule`, `row-rule` and `rule` into divider lines for grid and flexbox, painted in the gaps
+without extra elements or doubled borders. `rule-break` decides where lines stop, `rule-visibility-items` skips gaps
+next to empty cells, and the `rule-inset` properties and `overlap-join` control how lines meet. They're in Chrome and
+Edge 149, not yet in Firefox or Safari, so treat them as an enhancement and detect them with
+`@supports (row-rule: 1px solid red)`.
