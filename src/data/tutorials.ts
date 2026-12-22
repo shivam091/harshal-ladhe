@@ -1023,6 +1023,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-21", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "css-mixins-mixin-apply",
+    title: "Native CSS Mixins with `@mixin` and `@apply`: An Early Look",
+    excerpt: "Reuse declaration blocks in CSS with @mixin and @apply.",
+    description: "Learn native CSS mixins: @mixin and @apply syntax, typed parameters, @contents blocks and @private variables, how they compare with Sass, and their flag-only status.",
+    category: ["CSS"],
+    tags: ["css", "at-mixin", "mixins", "at-function", "css-functions", "custom-properties", "scss", "design-tokens", "modern-css", "css-2027", "progressive-enhancement"],
+    image: {
+      path: "/assets/img/goodies/tutorials/css-mixins-mixin-apply/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Native CSS Mixins with @mixin and @apply: An Early Look': a --button mixin with typed --bg and --radius parameters and a @contents slot styling a teal Save button and a crimson Delete button, a comparison of @function, @mixin and Sass with the Sass-to-CSS mapping, cards for typed parameters, a @contents media-query slot and @private variables, and a note that mixins are behind a flag in Chromium and not in any stable browser yet.",
+      caption: "One --button mixin styles two buttons: Save passes a colour, a radius and a contents block, and Delete passes only a colour and keeps the default radius."
+    },
+    changelog: [
+      { date: "2026-12-22", change: "Initial publication." }
+    ]
   }
 ];
 
