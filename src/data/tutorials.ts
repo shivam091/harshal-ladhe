@@ -1043,6 +1043,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-22", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "css-gap-decorations",
+    title: "CSS Gap Decorations: Divider Lines for Grid and Flexbox with `rule`",
+    excerpt: "Draw dividers in grid and flex gaps without markup.",
+    description: "Use CSS gap decorations to draw lines between grid and flex items: column-rule, row-rule and rule, rule-break, rule-visibility-items, insets, repeat() and fallbacks.",
+    category: ["CSS"],
+    tags: ["css", "gap-decorations", "css-grid", "flexbox", "layout", "borders", "modern-css", "progressive-enhancement", "css-2026"],
+    image: {
+      path: "/assets/img/goodies/tutorials/css-gap-decorations/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'CSS Gap Decorations: Divider Lines for Grid and Flexbox with rule': a twelve-cell grid with lines drawn in its gaps by rule, rule-break: intersection and rule-inset-junction, the column-rule, row-rule and rule shorthands, cards showing rule-break: none, rule-visibility-items: between skipping empty cells and a flex row whose lines alternate pink and gold, and support in Chrome and Edge 149 but not yet Firefox or Safari.",
+      caption: "Lines drawn in the gaps of a grid and a wrapping flex row, with no borders or extra elements."
+    },
+    changelog: [
+      { date: "2026-12-22", change: "Initial publication." }
+    ]
   }
 ];
 
