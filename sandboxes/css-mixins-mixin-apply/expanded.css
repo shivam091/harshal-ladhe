@@ -1,0 +1,45 @@
+/*
+  What the @apply calls in mixins.css expand to, written out by hand. It's scoped to .no-mixins, which index.js
+  sets only when the browser can't run native mixins, so the buttons look the same either way.
+*/
+.no-mixins .btn-save {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: var(--save-radius);
+  background: var(--save-bg);
+  color: white;
+
+  &:hover {
+    background: color-mix(in oklch, var(--save-bg), black 20%);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--save-bg);
+    outline-offset: 3px;
+  }
+}
+
+/* The contents block, which the mixin version passes through @contents. */
+.no-mixins .with-contents .btn-save {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* No radius was passed, so the mixin's 0.5rem default is written in. */
+.no-mixins .btn-delete {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: crimson;
+  color: white;
+
+  &:hover {
+    background: color-mix(in oklch, crimson, black 20%);
+  }
+
+  &:focus-visible {
+    outline: 3px solid crimson;
+    outline-offset: 3px;
+  }
+}

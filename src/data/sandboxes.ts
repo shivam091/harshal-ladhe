@@ -158,6 +158,13 @@ export const sandboxes: SandboxMeta[] = [
     entry: "/index.html"
   },
   {
+    slug: "css-mixins-mixin-apply",
+    title: "CSS Mixins Playground",
+    description: "Style two buttons with one @mixin, change its arguments and pass a contents block, with the expanded CSS running wherever native mixins aren't supported.",
+    template: "vanilla",
+    entry: "/mixins.css"
+  },
+  {
     slug: "css-custom-highlight-api",
     title: "Custom Highlight API Playground",
     description: "Search an article and watch every match painted by ::highlight(search-results), with the current match on top via a higher-priority ::highlight(search-current). Step through matches, toggle case sensitivity, edit the text to see the StaticRanges rebuilt, and confirm that no <mark> element is ever added.",
