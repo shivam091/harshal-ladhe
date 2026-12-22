@@ -1470,5 +1470,9 @@ export const tagMeta: Record<string, TagMeta> = {
   "css-wide-keywords": {
     title: "CSS-Wide Keywords",
     description: "The CSS-wide keywords (`initial`, `inherit`, `unset`, `revert`, `revert-layer` and `revert-rule`) and where each rolls a property back to."
+  },
+  "at-mixin": {
+    title: "CSS Mixins with `@mixin` and `@apply`",
+    description: "The draft CSS `@mixin` and `@apply` rules for reusable blocks of declarations, with parameters, nested rules and `@contents`."
   }
 };
