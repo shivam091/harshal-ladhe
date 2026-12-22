@@ -85,6 +85,7 @@ export const posts: Post[] = [
     signoff: "This one took a good deal of care to get the fundamentals right, and I hope it gives you a solid footing with containers, tracks, and your first 2D layout. Appreciate you taking the time to work through it with me — happy gridding. 🧱",
     pinned: true,
     changelog: [
+      { date: "2026-12-22", change: "Added cross-reference to tutorial 'CSS Gap Decorations: Divider Lines for Grid and Flexbox with `rule`'" },
       { date: "2026-08-15", change: "Added interactive playground for column/row templates and gap" },
       { date: "2026-07-05", change: "Initial publication" }
     ]
@@ -131,6 +132,7 @@ export const posts: Post[] = [
     pinned: true,
     featured: true,
     changelog: [
+      { date: "2026-12-22", change: "Added `rule` to the quick reference, with a cross-reference to tutorial 'CSS Gap Decorations: Divider Lines for Grid and Flexbox with `rule`'" },
       { date: "2026-10-31", change: "Added cross-reference to tutorial 'Colouring a CSS `text-overflow` Ellipsis Separately from Its Text'" },
       { date: "2026-10-18", change: "Added cross-reference to post 'CSS Container Queries Deep Dive: Named Containers, `cqi` Units, and Style Queries'" },
       { date: "2026-10-08", change: "Added cross-reference to post 'Mastering CSS z-index: Stacking Contexts, isolation, and Layering Bugs'" },
@@ -830,6 +832,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Sorting a whole year of CSS into \"works everywhere\", \"two engines\" and \"Chromium only\" meant checking every feature against the compatibility data rather than the launch posts, and a few surprised me, Safari shipping masonry first among them. I hope it helps you decide what to reach for on your next project. 🎨",
     changelog: [
+      { date: "2026-12-22", change: "Added gap decorations to the Chromium-only features, with a cross-reference to tutorial 'CSS Gap Decorations: Divider Lines for Grid and Flexbox with `rule`'" },
       { date: "2026-12-22", change: "Added CSS mixins to the Chromium Only section as a flag-only feature, with a cross-reference to tutorial 'Native CSS Mixins with `@mixin` and `@apply`: An Early Look'" },
       { date: "2026-12-21", change: "Added cross-reference to post 'CSS Anchor Positioning: Tooltips, Menus and Popovers Without JavaScript'" },
       { date: "2026-12-21", change: "Added `revert-rule` to the features in all three engines, with a cross-reference to tutorial 'CSS `revert-rule`: Roll Back One Rule, Not the Whole Layer'" },
@@ -932,6 +935,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Predictions are easy to get wrong, so this post took far more checking than writing: browser release notes, the Interop 2026 announcement, preview builds and MDN's compatibility data, so that every prediction rests on something already shipping or in testing rather than a vendor promise. I'll revisit the list as 2027 unfolds, and I hope the tracking links help you keep score too. 🔭",
     changelog: [
+      { date: "2026-12-22", change: "Added gap decorations to the features further away, with a cross-reference to tutorial 'CSS Gap Decorations: Divider Lines for Grid and Flexbox with `rule`'" },
       { date: "2026-12-22", change: "Added CSS mixins to Further Away, with a cross-reference to tutorial 'Native CSS Mixins with `@mixin` and `@apply`: An Early Look'" },
       { date: "2026-12-11", change: "Added cross-reference to tutorial 'Random Values in CSS with the `random()` Function'" },
       { date: "2026-12-08", change: "Added cross-reference to post 'CSS Scroll-Driven Animations with `animation-timeline`'" },
