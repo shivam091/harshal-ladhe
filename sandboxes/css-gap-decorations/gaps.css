@@ -1,0 +1,22 @@
+/*
+  Every line on the board comes from these declarations: no borders, pseudo-elements or extra elements. The
+  controls only change the custom properties, so what you read here is exactly what the browser draws.
+*/
+.board {
+  rule-width: 2px;
+  rule-style: solid;
+
+  /* One colour, or a comma-separated list that cycles through the gaps. */
+  rule-color: var(--rule-colours, #818cf8);
+
+  /* none, normal or intersection: where lines stop at crossings. */
+  rule-break: var(--rule-break, normal);
+
+  /* A length that pulls line ends back from each crossing, or overlap-join to join them. */
+  rule-inset-junction: var(--rule-inset-junction, 0px);
+}
+
+/* Applies to grid, multi-column and grid lanes containers only, so it's left off the flex board. */
+.board--grid {
+  rule-visibility-items: var(--rule-visibility, all);
+}

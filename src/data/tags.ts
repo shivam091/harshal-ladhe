@@ -1474,5 +1474,9 @@ export const tagMeta: Record<string, TagMeta> = {
   "at-mixin": {
     title: "CSS Mixins with `@mixin` and `@apply`",
     description: "The draft CSS `@mixin` and `@apply` rules for reusable blocks of declarations, with parameters, nested rules and `@contents`."
+  },
+  "gap-decorations": {
+    title: "CSS Gap Decorations",
+    description: "Divider lines in grid, flex and multi-column gaps with `column-rule`, `row-rule` and `rule`: breaks, visibility, insets and value lists."
   }
 };
