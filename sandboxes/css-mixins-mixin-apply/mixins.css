@@ -1,0 +1,42 @@
+/*
+  The mixin version, written to the current draft of CSS Custom Functions and Mixins. It only runs in a
+  browser with native mixins; everywhere else index.js switches on expanded.css instead, which spells out
+  what each @apply below produces.
+*/
+@mixin --button(--bg <color>: #6366f1, --radius <length>: 0.5rem) {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: white;
+
+  &:hover {
+    background: color-mix(in oklch, var(--bg), black 20%);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--bg);
+    outline-offset: 3px;
+  }
+
+  @contents;
+}
+
+/* The arguments are var() references, so the colour and radius controls can change them without rewriting this file. */
+.btn-save {
+  @apply --button(var(--save-bg), var(--save-radius));
+}
+
+/* The same call with a contents block, which the mixin drops in where it says @contents. */
+.with-contents .btn-save {
+  @apply --button(var(--save-bg), var(--save-radius)) {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+/* Passes only a colour, so the radius comes from the mixin's 0.5rem default. */
+.btn-delete {
+  @apply --button(crimson);
+}

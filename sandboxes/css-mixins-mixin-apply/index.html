@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Mixins Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>One Mixin, Two Buttons</h1>
+        <p>Both buttons are styled by a single <code>--button</code> mixin in <code>mixins.css</code>, applied with <code>@apply</code>. Change the arguments passed to "Save" and choose whether to pass it a contents block. "Delete" passes only a colour, so its radius comes from the mixin's default.</p>
+      </header>
+
+      <p class="tip" id="support-tip" hidden>Your browser doesn't support native CSS mixins, so the playground is running <code>expanded.css</code>, which spells out what the mixins in <code>mixins.css</code> produce. No stable browser supports them yet, and Chromium's flagged implementation still expects an older <code>@result</code> syntax.</p>
+
+      <fieldset class="control-group">
+        <legend>Arguments for Save</legend>
+        <div class="fields-grid">
+          <div class="field">
+            <label for="bg">--bg</label>
+            <input type="color" id="bg" value="#0f766e">
+          </div>
+          <div class="field">
+            <label for="radius">--radius</label>
+            <div class="range-row">
+              <span class="range-edge">0px</span>
+              <div class="range-track">
+                <input type="range" id="radius" min="0" max="24" value="12">
+                <output class="range-bubble" id="radius-value" for="radius">12px</output>
+              </div>
+              <span class="range-edge">24px</span>
+            </div>
+          </div>
+        </div>
+        <label class="checkbox-field">
+          <input type="checkbox" id="contents">
+          Pass a contents block to <code>@contents</code>
+        </label>
+      </fieldset>
+
+      <section class="demo-area stage" id="stage" aria-label="Buttons styled by the mixin">
+        <button type="button" class="btn-save">Save</button>
+        <button type="button" class="btn-delete">Delete</button>
+      </section>
+
+      <output class="readout" id="readout" aria-live="polite"></output>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
