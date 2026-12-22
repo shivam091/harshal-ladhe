@@ -505,6 +505,7 @@ export const tutorials: Tutorial[] = [
       caption: "Cards sharing one spacing scale defined with a CSS @function."
     },
     changelog: [
+      { date: "2026-12-22", change: "Updated the status of CSS mixins, with a cross-reference to tutorial 'Native CSS Mixins with `@mixin` and `@apply`: An Early Look'" },
       { date: "2026-11-12", change: "Updated browser support for `@function`" },
       { date: "2026-11-12", change: "Added cross-reference to post 'What's New in CSS in 2027: What to Expect'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
