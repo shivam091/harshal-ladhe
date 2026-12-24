@@ -389,6 +389,7 @@ export const tutorials: Tutorial[] = [
       caption: "A tooltip whose text is read straight from an HTML attribute."
     },
     changelog: [
+      { date: "2026-12-24", change: "Added cross-reference to tutorial 'Interest Invokers in HTML: Hover Cards and Tooltips with `interestfor`'" },
       { date: "2026-12-21", change: "Added cross-reference to post 'CSS Anchor Positioning: Tooltips, Menus and Popovers Without JavaScript'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
       { date: "2026-10-31", change: "Added cross-reference to tutorial 'Colouring a CSS `text-overflow` Ellipsis Separately from Its Text'" },
