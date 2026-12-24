@@ -1082,6 +1082,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-24", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "html-interest-invokers",
+    title: "Interest Invokers in HTML: Hover Cards and Tooltips with `interestfor`",
+    excerpt: "Show hover cards and tooltips on interest without JavaScript.",
+    description: "Build tooltips and hover cards with the HTML interestfor attribute: popover=\"hint\", interest-delay, :interest-source, interest events, accessibility and fallbacks.",
+    category: ["HTML"],
+    tags: ["html", "interest-invokers", "popover", "tooltips", "anchor-positioning", "accessibility", "modern-css", "progressive-enhancement"],
+    image: {
+      path: "/assets/img/goodies/tutorials/html-interest-invokers/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Interest Invokers in HTML: Hover Cards and Tooltips with interestfor': a button with interestfor pointing at a popover=\"hint\" placed by position-area, a hovered toolbar button showing its tooltip and an @ada link showing a hover card, the four ways to show or dismiss interest (hover, focus, long press and Esc), cards for interest-delay, the :interest-source and :interest-target pseudo-classes and the interest and loseinterest events, and support in Chrome and Edge 149 only while the feature is still a WHATWG proposal.",
+      caption: "A toolbar tooltip and a hover card, both shown by the browser from interestfor alone, with no script and no anchor-name."
+    },
+    changelog: [
+      { date: "2026-12-24", change: "Initial publication." }
+    ]
   }
 ];
 
