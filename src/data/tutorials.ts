@@ -696,6 +696,7 @@ export const tutorials: Tutorial[] = [
       caption: "Disclosures, drop-downs and dialogs styled in their open state with one pseudo-class."
     },
     changelog: [
+      { date: "2026-12-24", change: "Added cross-reference to tutorial 'Invoker Commands in HTML: Control Dialogs and Popovers with `commandfor`'" },
       { date: "2026-11-22", change: "Added cross-reference to snippet '`:playing` and `:paused`: Style Media by Playback State'" },
       { date: "2026-11-08", change: "Initial publication." }
     ]
