@@ -165,6 +165,13 @@ export const sandboxes: SandboxMeta[] = [
     entry: "/mixins.css"
   },
   {
+    slug: "html-interest-invokers",
+    title: "Interest Invokers Playground",
+    description: "Hover or Tab to toolbar buttons and a link that point at popover=\"hint\" targets with interestfor, change interest-delay, cancel the interest event and watch the events arrive.",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "css-gap-decorations",
     title: "Gap Decorations Playground",
     description: "Switch a board between grid and flex and change rule-break, rule-visibility-items and the junction inset in gaps.css, with the computed values read back alongside.",

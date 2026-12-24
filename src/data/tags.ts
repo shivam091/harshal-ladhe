@@ -1486,5 +1486,9 @@ export const tagMeta: Record<string, TagMeta> = {
   "invoker-commands": {
     title: "Invoker Commands (`commandfor` and `command`)",
     description: "Controlling dialogs, popovers and custom components from a `<button>` with the `commandfor` and `command` attributes and the `command` event."
+  },
+  "interest-invokers": {
+    title: "Interest Invokers in HTML",
+    description: "The HTML `interestfor` attribute, which shows a popover or fires `interest` events when a user hovers, focuses or long-presses a button or link."
   }
 };
