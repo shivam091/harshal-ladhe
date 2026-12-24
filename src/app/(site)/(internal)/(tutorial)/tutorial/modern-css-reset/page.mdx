@@ -110,7 +110,9 @@ wrap instead of overflowing, and the long heading balance its lines.
 By default, `width` and `height` size the **content box**, and padding and border are added on top. An element
 with `width: 200px`, `padding: 20px` and a `2px` border actually takes up 244px. With `box-sizing: border-box`,
 padding and border fit *inside* the declared width, so `width: 200px` means 200px. The `::before` and `::after`
-selectors matter because pseudo-elements don't match `*` on their own.
+selectors matter because pseudo-elements don't match `*` on their own. When the aim is to fill a container, the
+[`stretch` keyword](/tutorial/css-stretch-keyword) goes a step further: `width: stretch` subtracts the margins too,
+with either `box-sizing`.
 
 Removing every default margin is deliberately blunt. Browsers give margins to headings, paragraphs, lists,
 `<figure>`, `<blockquote>`, `<dl>` and more, and the amounts vary. Starting from zero means every gap on the page
