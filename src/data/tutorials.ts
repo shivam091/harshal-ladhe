@@ -390,6 +390,7 @@ export const tutorials: Tutorial[] = [
       caption: "A tooltip whose text is read straight from an HTML attribute."
     },
     changelog: [
+      { date: "2026-12-24", change: "Added cross-reference to tutorial 'CSS Anchored Container Queries: Flip Tooltip Arrows with `@container anchored()`'" },
       { date: "2026-12-24", change: "Added cross-reference to tutorial 'Interest Invokers in HTML: Hover Cards and Tooltips with `interestfor`'" },
       { date: "2026-12-21", change: "Added cross-reference to post 'CSS Anchor Positioning: Tooltips, Menus and Popovers Without JavaScript'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
@@ -830,6 +831,7 @@ export const tutorials: Tutorial[] = [
       caption: "Three pricing cards, each styled by the --variant custom property its parent sets."
     },
     changelog: [
+      { date: "2026-12-24", change: "Added cross-reference to tutorial 'CSS Anchored Container Queries: Flip Tooltip Arrows with `@container anchored()`'" },
       { date: "2026-11-08", change: "Initial publication." }
     ]
   },
