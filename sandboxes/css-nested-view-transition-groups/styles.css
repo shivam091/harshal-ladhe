@@ -1,0 +1,65 @@
+.playground-header code,
+.tip code,
+.checkbox-field code {
+  font-family: var(--pg-mono);
+  font-size: 0.9em;
+}
+
+/* Wide padding around the window leaves room to see a card escaping it during a flat transition. */
+.demo-area {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding-block: 2rem 1.25rem;
+  padding-inline: 1rem;
+  overflow: clip;
+}
+
+/* Exactly three cards wide, so the other three are always clipped somewhere off to the side. */
+.viewport {
+  --card: 4rem;
+  --gap: 0.5rem;
+  inline-size: calc(3 * var(--card) + 2 * var(--gap) + 1rem);
+  padding: 0.5rem;
+  overflow: clip;
+  border-radius: 1rem;
+  background: var(--pg-surface);
+  border: 0.125rem solid var(--pg-border);
+}
+
+/* Moving the whole strip, rather than each card, keeps the cards' order in the markup fixed. */
+.strip {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  translate: calc(var(--index, 0) * (var(--card) + var(--gap)) * -1) 0;
+}
+
+/* Bold colours make a card outside the window impossible to miss against the muted demo area. */
+.card {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--card);
+  block-size: 5rem;
+  border-radius: 0.625rem;
+  font-family: var(--pg-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #052e16;
+  background: hsl(calc(var(--hue) * 1deg) 70% 65%);
+}
+
+.card:nth-child(1) { --hue: 150; }
+.card:nth-child(2) { --hue: 30; }
+.card:nth-child(3) { --hue: 190; }
+.card:nth-child(4) { --hue: 330; }
+.card:nth-child(5) { --hue: 60; }
+.card:nth-child(6) { --hue: 260; }
+
+.button-row {
+  display: flex;
+  gap: 0.5rem;
+}

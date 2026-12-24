@@ -1,0 +1,32 @@
+/* The window is the parent group: with contain, every named card inside it nests under its group. */
+.viewport {
+  view-transition-name: viewport;
+  view-transition-group: var(--viewport-group, contain);
+}
+
+/* match-element names each card after itself, and the class lets one rule style all of their groups. */
+.card {
+  view-transition-name: match-element;
+  view-transition-class: card;
+  view-transition-group: var(--card-group, normal);
+}
+
+/* Nesting alone doesn't clip: the children wrapper needs its own overflow, shaped like the window's border box. */
+::view-transition-group-children(viewport) {
+  overflow: var(--children-overflow, clip);
+}
+
+/* Slowed right down so a card crossing the window's edge is easy to watch. */
+::view-transition-group(.card) {
+  animation-duration: var(--duration, 1200ms);
+}
+
+/* Anyone who asks for less motion gets the end state straight away. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group-children(*) {
+    animation: none;
+  }
+}

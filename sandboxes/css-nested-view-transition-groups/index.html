@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nested View Transition Groups Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>Keeping Cards Inside Their Window</h1>
+        <p>The rounded window clips a strip of six cards, and Previous and Next slide the strip with a view transition. With flat groups, the cards' snapshots escape the window while they move. With nested groups from <code>transitions.css</code>, they stay clipped to it. The controls only set the custom properties that <code>transitions.css</code> reads.</p>
+      </header>
+
+      <p class="tip" id="support-tip" hidden>Your browser doesn't support nested view transition groups, so the cards always escape the window while they move (or jump without a transition if view transitions aren't supported at all). Nested groups are supported in Chrome and Edge 140 and later.</p>
+
+      <fieldset class="control-group">
+        <legend>Grouping</legend>
+        <div class="segmented-control" role="radiogroup" aria-label="Grouping">
+          <label class="segment"><input type="radio" name="mode" value="flat"><span>flat (normal)</span></label>
+          <label class="segment"><input type="radio" name="mode" value="contain" checked><span>contain on window</span></label>
+          <label class="segment"><input type="radio" name="mode" value="nearest"><span>nearest on cards</span></label>
+        </div>
+        <label class="checkbox-field"><input type="checkbox" id="clip" checked> Clip <code>::view-transition-group-children(viewport)</code></label>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>Speed</legend>
+        <div class="fields-grid">
+          <div class="field field--full">
+            <label for="duration-slider">Card animation duration</label>
+            <div class="range-row">
+              <span class="range-edge">300ms</span>
+              <div class="range-track">
+                <input type="range" id="duration-slider" min="300" max="3000" step="100" value="1200">
+                <output class="range-bubble" id="duration-value" for="duration-slider">1200ms</output>
+              </div>
+              <span class="range-edge">3000ms</span>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <section class="demo-area" aria-label="Carousel window">
+        <div class="viewport" id="viewport">
+          <ol class="strip" id="strip">
+            <li class="card">1</li>
+            <li class="card">2</li>
+            <li class="card">3</li>
+            <li class="card">4</li>
+            <li class="card">5</li>
+            <li class="card">6</li>
+          </ol>
+        </div>
+        <div class="button-row">
+          <button type="button" class="secondary-btn" id="previous">Previous</button>
+          <button type="button" class="toggle-btn" id="next">Next</button>
+        </div>
+      </section>
+
+      <output class="readout" id="readout" aria-live="polite"></output>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>

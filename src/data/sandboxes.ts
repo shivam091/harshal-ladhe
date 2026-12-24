@@ -74,6 +74,13 @@ export const sandboxes: SandboxMeta[] = [
     entry: "/index.html"
   },
   {
+    slug: "css-nested-view-transition-groups",
+    title: "Nested View Transition Groups Playground",
+    description: "Slide a strip of cards inside a rounded, clipped window with a view transition, and switch between flat groups, contain and nearest in transitions.css to see the cards escape or stay clipped.",
+    template: "vanilla",
+    entry: "/transitions.css"
+  },
+  {
     slug: "css-container-style-queries",
     title: "Container Style Queries Playground",
     description: "A pricing card whose featured, sale and sold-out variants and compact density come entirely from @container style() rules: set --variant and --density on its parent, or move them onto the card itself to see that an element never queries its own custom properties.",

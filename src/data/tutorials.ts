@@ -1144,6 +1144,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-24", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "css-nested-view-transition-groups",
+    title: "Nested View Transition Groups: Keep Clipping During Transitions with `view-transition-group`",
+    excerpt: "Keep clipped elements inside their container during view transitions.",
+    description: "Use nested view transition groups to keep clipping, opacity and 3D effects during view transitions: view-transition-group values, ::view-transition-group-children, opting out, support and fallbacks.",
+    category: ["CSS"],
+    tags: ["css", "view-transitions", "view-transition-group", "animation", "pseudo-elements", "modern-css", "progressive-enhancement", "feature-detection", "css-2026"],
+    image: {
+      path: "/assets/img/goodies/tutorials/css-nested-view-transition-groups/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Nested View Transition Groups: Keep Clipping During Transitions with view-transition-group': a rounded carousel window whose cards stay clipped inside it during a view transition, with view-transition-group: contain and an overflow: clip rule on ::view-transition-group-children, the normal, contain, nearest and named values, cards comparing a flat tree where a card escapes with a nested tree, the pseudo-element tree and an @supports fallback, and support in Chrome and Edge 140 but not yet Firefox or Safari.",
+      caption: "Cards sliding inside a rounded carousel window, kept clipped during the view transition by a nested group."
+    },
+    changelog: [
+      { date: "2026-12-24", change: "Initial publication." }
+    ]
   }
 ];
 
