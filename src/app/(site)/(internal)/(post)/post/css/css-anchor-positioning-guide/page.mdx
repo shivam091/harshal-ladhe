@@ -232,6 +232,11 @@ A button using [invoker commands](/tutorial/html-invoker-commands), with `comman
 `command="toggle-popover"`, works as the trigger in the same way. For animating the same popover in and out, see
 [Animate Dialogs & Popovers with CSS `@starting-style`](/post/animations/css-starting-style-dialogs-and-discrete-animations).
 
+In Chrome and Edge, a popover opened by its invoker doesn't need `anchor-name` or `position-anchor` at all: the
+invoker becomes its implicit anchor, so `position-area` on its own is enough. That makes hover-triggered tooltips a
+few lines of HTML and CSS, as
+[Interest Invokers in HTML: Hover Cards and Tooltips with `interestfor`](/tutorial/html-interest-invokers) shows.
+
 ### Many Anchors, One Rule
 
 A list with a popover per row has a naming problem: every row can't use `--info`, because anchor names are global by
