@@ -34,5 +34,9 @@ export const categoryMeta: Record<string, CategoryMeta> = {
   react: {
     title: "React Hooks and Component Patterns",
     description: "Posts, tutorials, and snippets on practical React — custom hooks, component patterns, and reusable logic for building interactive interfaces with modern React and TypeScript."
+  },
+  html: {
+    title: "HTML and Native Browser Features",
+    description: "Posts, tutorials, and snippets on HTML — semantic elements, dialogs and popovers, and the declarative attributes that let the browser handle interactions that once needed JavaScript."
   }
 };
