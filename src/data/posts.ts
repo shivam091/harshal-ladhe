@@ -812,6 +812,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "This half turns @starting-style from \"a neat trick\" into something you can ship — I hope the rendering-pipeline diagram, the tool-choice matrix, the framework side-by-sides, and the production checklist save you from reaching for a bigger tool than the job needs, or from shipping an entrance that's slow or uncomfortable for someone. Thanks for working through the whole series with me. 🚀",
     changelog: [
+      { date: "2026-12-24", change: "Added cross-reference to tutorial 'Nested View Transition Groups: Keep Clipping During Transitions with `view-transition-group`'" },
       { date: "2026-11-06", change: "Initial publication" }
     ]
   },
@@ -833,6 +834,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Sorting a whole year of CSS into \"works everywhere\", \"two engines\" and \"Chromium only\" meant checking every feature against the compatibility data rather than the launch posts, and a few surprised me, Safari shipping masonry first among them. I hope it helps you decide what to reach for on your next project. 🎨",
     changelog: [
+      { date: "2026-12-24", change: "Added nested view transition groups to the Chromium-only features, with a cross-reference to tutorial 'Nested View Transition Groups: Keep Clipping During Transitions with `view-transition-group`'" },
       { date: "2026-12-24", change: "Added anchored container queries to the Chromium-only features, with a cross-reference to tutorial 'CSS Anchored Container Queries: Flip Tooltip Arrows with `@container anchored()`'" },
       { date: "2026-12-24", change: "Added the `stretch` keyword to the two-engine features, with a cross-reference to tutorial 'The CSS `stretch` Keyword: Fill Available Space Without `width: 100%`'" },
       { date: "2026-12-22", change: "Added gap decorations to the Chromium-only features, with a cross-reference to tutorial 'CSS Gap Decorations: Divider Lines for Grid and Flexbox with `rule`'" },
@@ -940,6 +942,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Predictions are easy to get wrong, so this post took far more checking than writing: browser release notes, the Interop 2026 announcement, preview builds and MDN's compatibility data, so that every prediction rests on something already shipping or in testing rather than a vendor promise. I'll revisit the list as 2027 unfolds, and I hope the tracking links help you keep score too. 🔭",
     changelog: [
+      { date: "2026-12-24", change: "Added nested view transition groups to Further Away, with a cross-reference to tutorial 'Nested View Transition Groups: Keep Clipping During Transitions with `view-transition-group`'" },
       { date: "2026-12-24", change: "Added anchored container queries to Further Away, with a cross-reference to tutorial 'CSS Anchored Container Queries: Flip Tooltip Arrows with `@container anchored()`'" },
       { date: "2026-12-24", change: "Added interest invokers to Further Away, with a cross-reference to tutorial 'Interest Invokers in HTML: Hover Cards and Tooltips with `interestfor`'" },
       { date: "2026-12-22", change: "Added gap decorations to the features further away, with a cross-reference to tutorial 'CSS Gap Decorations: Divider Lines for Grid and Flexbox with `rule`'" },
