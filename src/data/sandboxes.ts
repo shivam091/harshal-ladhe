@@ -172,6 +172,13 @@ export const sandboxes: SandboxMeta[] = [
     entry: "/gaps.css"
   },
   {
+    slug: "html-invoker-commands",
+    title: "Invoker Commands Playground",
+    description: "Open and close a dialog and a popover with commandfor and command alone, guard request-close against unsaved changes and drive a compass with custom --rotate commands, with every command event logged.",
+    template: "vanilla",
+    entry: "/index.html"
+  },
+  {
     slug: "css-custom-highlight-api",
     title: "Custom Highlight API Playground",
     description: "Search an article and watch every match painted by ::highlight(search-results), with the current match on top via a higher-priority ::highlight(search-current). Step through matches, toggle case sensitivity, edit the text to see the StaticRanges rebuilt, and confirm that no <mark> element is ever added.",
