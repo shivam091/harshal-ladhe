@@ -789,6 +789,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Getting the display flip to land at the *start* of the entrance and the *end* of the exit — and drawing that asymmetry so it reads at a glance — took more iterations than I expected, as did the top-layer diagram and a playground where a real dialog and popover each snap back to the old behaviour on demand. I hope the timelines make that one rule stick. Part 4 closes the series with performance and accessibility. 🗂️",
     changelog: [
+      { date: "2026-12-24", change: "Added cross-reference to tutorial 'Invoker Commands in HTML: Control Dialogs and Popovers with `commandfor`'" },
       { date: "2026-12-21", change: "Added cross-reference to post 'CSS Anchor Positioning: Tooltips, Menus and Popovers Without JavaScript'" },
       { date: "2026-11-06", change: "Initial publication" }
     ]
@@ -907,6 +908,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Every time a new Interop list or CSS Snapshot comes out, I see it shared as a list of things we can finally use, and I wanted one place that untangles the three sources that actually answer different questions. I hope the next time one of them lands in your feed, you know exactly which question it answers, and which tool to open for the rest. 🧭",
     changelog: [
+      { date: "2026-12-24", change: "Added cross-reference to tutorial 'Invoker Commands in HTML: Control Dialogs and Popovers with `commandfor`'" },
       { date: "2026-12-08", change: "Updated cross-reference to post 'CSS Scroll-Driven Animations with `animation-timeline`'" },
       { date: "2026-12-07", change: "Added cross-reference to tutorial 'Container Style Queries with `@container style()`'" },
       { date: "2026-11-22", change: "Added cross-reference to snippet '`:playing` and `:paused`: Style Media by Playback State'" },
@@ -1158,6 +1160,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Most of the effort went into the parts you can touch: a playground where the anchor drags with the pointer or the arrow keys, a read-out that reports where the tooltip actually landed after a fallback ran, and a notice for browsers without support, plus a diagram of the nine position-area regions that I redrew until the span rule read at a glance. The support table was checked property by property against the browsers rather than assumed. I hope dragging that tooltip into a corner makes fallbacks click faster than the spec's wording ever could. 📍",
     changelog: [
+      { date: "2026-12-24", change: "Added cross-reference to tutorial 'Invoker Commands in HTML: Control Dialogs and Popovers with `commandfor`'" },
       { date: "2026-12-21", change: "Initial publication" }
     ]
   }
