@@ -1,0 +1,298 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("html-interest-invokers");
+
+## Introduction
+
+Tooltips and hover cards look simple and are hard to build well. A good one waits a moment before appearing, stays
+open while you move the pointer onto it, shows on keyboard focus as well as hover, closes with Esc, and tells
+assistive technology how it relates to its trigger. Most sites need a library to get all of that right.
+
+**Interest invokers** move that behaviour into HTML. Point a button or link at an element with the new `interestfor`
+attribute, and the browser shows that element when the user shows interest in the trigger:
+
+<CodeBlock language="html">
+{`
+  <button interestfor="save-hint" aria-label="Save">💾</button>
+  <div id="save-hint" popover="hint">Save the draft (Ctrl+S)</div>
+`}
+</CodeBlock>
+
+Hovering the button for half a second, or tabbing to it, shows the popover, and moving away hides it, with no script.
+Interest invokers are in Chrome and Edge 149 and later, and they're still a proposal rather than part of the
+HTML standard, so treat them as an enhancement for now.
+
+<RainbowDivider />
+
+## How `interestfor` Works
+
+`interestfor` is the hover-and-focus partner of `commandfor`, which handles clicks and is covered in
+[Invoker Commands in HTML: Control Dialogs and Popovers with `commandfor`](/tutorial/html-invoker-commands). Both take
+the `id` of a target element in the same document or shadow root. `interestfor` works on three elements:
+
+| Element | Notes |
+| --- | --- |
+| `<button>` | Any button, even one that also runs a command |
+| `<a href>` | A click still navigates |
+| `<area href>` | Image map regions, as for links |
+
+The **invoker** is the element with the attribute, and the **target** is the element it points at. When the user
+shows interest in the invoker, the browser fires an `interest` event on the target. If the target is a popover that
+isn't already open, the browser also shows it. When the user loses interest, the browser fires `loseinterest` and
+hides the popover again, but only if interest was what opened it.
+
+The target doesn't have to be a popover. A plain element still receives the events, but only popovers are shown and
+hidden for you.
+
+<RainbowDivider />
+
+## Showing and Losing Interest
+
+"Interest" is deliberately broader than hover. The proposal defines it per input method, so one attribute covers
+everyone:
+
+- **Mouse and trackpad:** the pointer rests on the invoker for the start delay.
+- **Keyboard:** the invoker receives focus, as it would when you Tab to it.
+- **Touch:** a long press on the invoker. On links, the browser may offer it as an option in the long-press menu
+  rather than showing the target straight away.
+
+Interest is lost when the pointer or focus has been away from both the invoker and the target for the end delay.
+That second part matters: moving the pointer from a link onto its hover card keeps the card open, so the user can
+click a link inside it. It's what WCAG's "Content on Hover or Focus" criterion asks for, and what hand-written hover
+cards most often get wrong.
+
+Pressing **Esc** cancels interest straight away, with no end delay, which covers the other half of that criterion: the
+user can dismiss the content without moving the pointer or focus.
+
+<RainbowDivider />
+
+## Tooltips and Hover Cards with `popover="hint"`
+
+Any popover can be an interest target, but `popover="hint"` is made for it. A hint popover light-dismisses like
+`popover="auto"`, but showing one doesn't close the auto popovers that are already open, and showing another hint
+replaces the first. A tooltip over a button inside an open menu therefore leaves the menu alone.
+
+A popover shown by an invoker also gets that invoker as its **implicit anchor**, so
+[CSS anchor positioning](/post/css/css-anchor-positioning-guide) places it with no `anchor-name` at all:
+
+<CodeBlock language="css">
+{`
+  [popover="hint"] {
+    position-area: bottom;
+    position-try-fallbacks: flip-block;
+    margin: 0.5rem 0 0;
+  }
+`}
+</CodeBlock>
+
+One rule now positions every hint below its own invoker, and flips it above when there's no room. A hover card is the
+same pattern with richer content:
+
+<CodeBlock language="html">
+{`
+  <p>Suggested by <a href="/people/ada" interestfor="ada-card">@ada</a>.</p>
+
+  <div id="ada-card" popover="hint" class="card">
+    <p class="card-name">Ada Lovelace</p>
+    <p>Maintains the editor's keyboard shortcuts.</p>
+    <a href="/people/ada">View profile</a>
+  </div>
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Tuning the Timing with `interest-delay`
+
+Two CSS properties control how long the browser waits:
+
+- **`interest-delay-start`** is how long interest must last before the target is shown.
+- **`interest-delay-end`** is how long the browser waits after interest is lost before hiding it.
+
+The `interest-delay` shorthand takes one value for both, or a start and an end. They're set on the **invoker**, not on
+the target, and they aren't inherited:
+
+<CodeBlock language="css">
+{`
+  [interestfor] {
+    interest-delay: 300ms 150ms;
+  }
+
+  .toolbar [interestfor] {
+    interest-delay-start: 0s; /* hints follow instantly once one is open */
+  }
+`}
+</CodeBlock>
+
+The initial value of both is `normal`, which leaves the timing to the browser. In Chrome 150, `normal` works out at
+half a second to show and a quarter of a second to hide. Keep the start delay long enough that a pointer crossing a row
+of links doesn't set off a string of cards.
+
+<RainbowDivider />
+
+## Styling with `:interest-source` and `:interest-target`
+
+Two pseudo-classes match while interest is shown. **`:interest-source`** matches the invoker and
+**`:interest-target`** matches its target:
+
+<CodeBlock language="css">
+{`
+  :interest-source {
+    outline: 2px solid var(--accent);
+  }
+
+  .card:interest-target {
+    border-color: var(--accent);
+  }
+`}
+</CodeBlock>
+
+They're useful for showing which control a hint belongs to, and for styling targets that aren't popovers, such as
+highlighting a footnote while its reference link has interest. Earlier drafts called them `:has-interest` and
+`:target-of-interest`. Chrome doesn't recognise those names, so a selector list that includes them is dropped
+entirely.
+
+<RainbowDivider />
+
+## Listening with `interest` and `loseinterest`
+
+Both events fire on the **target**, not the invoker, and they're `InterestEvent` objects whose `source` property is
+the invoker. They don't bubble, so listen on the target itself:
+
+<CodeBlock language="js">
+{`
+  const card = document.getElementById("ada-card");
+
+  card.addEventListener("interest", (event) => {
+    const { href } = event.source; // the link that was hovered
+    loadProfile(card, href);
+  });
+
+  card.addEventListener("loseinterest", () => {
+    analytics.track("hover-card-closed");
+  });
+`}
+</CodeBlock>
+
+Calling `preventDefault()` on `interest` stops the target from being shown, which is handy when the content isn't
+ready yet or the user has turned previews off. `loseinterest` can usually be cancelled to keep the target open, but
+not when the user pressed Esc, so there's always a way out.
+
+<RainbowDivider />
+
+## Accessibility
+
+Because the browser knows how the invoker and target relate, it can tell assistive technology too. The proposal
+splits targets into two kinds:
+
+- A **plain hint**, with only text in it, becomes the invoker's accessible description, or its name if it has none.
+  In Chrome 150, the hint's text is added to the button's description while it's showing.
+- A **rich hint**, containing links, buttons or other interactive content, should get at least a `tooltip` role, and
+  the invoker should be linked to it with `aria-details` and `aria-expanded`. Chrome 150 doesn't expose those in the
+  accessibility tree yet, so test rich cards with a screen reader before relying on them.
+
+A few rules follow from the behaviour:
+
+- **Don't open a modal dialog on interest.** Hovering past a link shouldn't trap focus.
+- **Don't move focus in an `interest` handler.** Keyboard users would lose their place.
+- **Keep the invoker's own label.** An icon button still needs an `aria-label`.
+- **Give touch users another route.** A long press isn't discoverable, so make a hover card's content reachable by
+  following the link too.
+
+<RainbowDivider />
+
+## Try It Live
+
+The toolbar buttons each point at a plain-text `popover="hint"`, and the `@ada` link points at a richer hover card.
+Hover or Tab to them, then move the pointer from the link onto the card to see that it stays open. The sliders set the
+start and end delays through `interest-delay` in `styles.css`, the checkbox cancels the `interest` event, and the log
+lists each event with its source.
+
+<Sandbox slug="html-interest-invokers" defaultLayout="vertical" />
+
+<RainbowDivider />
+
+## Browser Support and Fallbacks
+
+Interest invokers shipped in Chrome and Edge 149; during development the attribute was called `interesttarget`.
+Firefox and Safari don't support them, and the HTML change is still an open pull request on the WHATWG specification.
+Mozilla hasn't objected, but WebKit has said it's opposed, so this is Chromium-only for the foreseeable future and not
+Baseline.
+
+Detect support from JavaScript:
+
+<CodeBlock language="js">
+{`
+  const supportsInterest = Object.hasOwn(HTMLButtonElement.prototype, "interestForElement");
+`}
+</CodeBlock>
+
+A browser without support ignores `interestfor` and the CSS properties, so the page has to work without them. Point
+links at a real page with the same content, give buttons that open a hint a click route as well, using `commandfor` or
+`popovertarget`, and never put essential information only in a hover card. The
+[`interestfor` polyfill](https://github.com/mfreed7/interestfor) by one of the proposal's authors adds the behaviour
+for mouse and keyboard users, but not touch.
+
+<RainbowDivider />
+
+## Common Pitfalls
+
+### 1. Setting `interest-delay` on the Target
+
+The delay is read from the invoker. Setting it on the popover does nothing, and because it isn't inherited, setting
+it on a parent of the invokers doesn't work either. Select the invokers directly.
+
+### 2. Forgetting the Popover Attribute
+
+The browser only shows and hides targets that are popovers. Without `popover`, the events still fire but nothing
+appears, which looks like the feature isn't working.
+
+### 3. Using the Old Names
+
+Tutorials from 2025 use `interesttarget`, `:has-interest` and `:target-of-interest`. None of them work in current
+Chrome.
+
+<RainbowDivider />
+
+## Where Should You Use This?
+
+- Tooltips on icon-only buttons in toolbars and editors
+- Hover cards for user names, linked articles and glossary terms
+- Previews of a link's destination, such as a footnote or a product summary
+
+**Reach for something else** when the content is essential (show it on the page), when it needs a decision from the
+user (use a dialog opened with `commandfor`), or when you need hover cards in Firefox and Safari today.
+
+<RainbowDivider />
+
+## Frequently Asked Questions
+
+<Details summary="Can a button have both interestfor and commandfor?">
+  Yes. The button can show a short preview on hover and open the full popover on click. A popover opened by the click
+  stays open when interest is lost, because the browser only hides popovers that interest opened. The proposal warns
+  against combining this with a rich hover card, though, since the same content then opens in two different ways.
+</Details>
+
+<Details summary="Is this the same as the title attribute?">
+  No. A `title` tooltip can't be styled, doesn't appear on keyboard focus in most browsers and can't hold links.
+  `interestfor` shows real HTML with timing you control.
+</Details>
+
+<Details summary="Do I still need anchor-name?">
+  Not for a popover shown by its invoker: the invoker becomes the implicit anchor, so `position-area` works on its
+  own. Add `anchor-name` and `position-anchor` only if you want the popover anchored to something else.
+</Details>
+
+<Details summary="Can I use it on a div or a span?">
+  No. Only buttons, links and image map areas can be invokers, because they're focusable and have a defined role.
+</Details>
+
+<RainbowDivider />
+
+## Key Takeaway
+
+`interestfor` gives buttons and links the hover-card behaviour that used to take a library: a start and end delay,
+keyboard and touch support, Esc to dismiss, and a target that stays open while you're on it. Pair it with
+`popover="hint"` and `position-area` for tooltips in a handful of lines, tune the timing with `interest-delay`, and
+react with the `interest` and `loseinterest` events. It's in Chrome and Edge 149 only, so keep a link or click route
+to the same content for everyone else.
