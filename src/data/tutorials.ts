@@ -1123,6 +1123,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-24", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "css-anchored-container-queries",
+    title: "CSS Anchored Container Queries: Flip Tooltip Arrows with `@container anchored()`",
+    excerpt: "Restyle anchored tooltips by the fallback position they use.",
+    description: "Use anchored container queries to style an anchor-positioned element by its applied fallback: container-type: anchored, @container anchored(fallback), flips, named and position-area options, and support.",
+    category: ["CSS"],
+    tags: ["css", "anchored-container-queries", "anchor-positioning", "container-queries", "tooltips", "popover", "modern-css", "progressive-enhancement", "css-2026"],
+    image: {
+      path: "/assets/img/goodies/tutorials/css-anchored-container-queries/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'CSS Anchored Container Queries: Flip Tooltip Arrows with @container anchored()': a tooltip with position-try-fallbacks: flip-block and container-type: anchored, an @container anchored(fallback: flip-block) rule moving its arrow, two pins whose tooltips sit above and below them with arrows pointing back, the none, flip-block, named @position-try and position-area values that fallback matches, cards showing one arrow following four positions, combined flips matching only in the same order, and detection with @supports (container-type: anchored), and support in Chrome and Edge 143 but not yet Firefox or Safari.",
+      caption: "Tooltips whose arrows move to the side facing their pin, chosen by an anchored container query."
+    },
+    changelog: [
+      { date: "2026-12-24", change: "Initial publication." }
+    ]
   }
 ];
 

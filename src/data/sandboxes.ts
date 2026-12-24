@@ -158,6 +158,13 @@ export const sandboxes: SandboxMeta[] = [
     entry: "/index.html"
   },
   {
+    slug: "css-anchored-container-queries",
+    title: "Anchored Container Queries Playground",
+    description: "Move a pin around a stage and watch its tooltip's arrow and colour follow each position-try fallback through @container anchored() rules in anchored.css, with the matched query read back.",
+    template: "vanilla",
+    entry: "/anchored.css"
+  },
+  {
     slug: "css-mixins-mixin-apply",
     title: "CSS Mixins Playground",
     description: "Style two buttons with one @mixin, change its arguments and pass a contents block, with the expanded CSS running wherever native mixins aren't supported.",

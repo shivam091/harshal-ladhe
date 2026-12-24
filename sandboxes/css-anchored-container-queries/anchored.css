@@ -1,0 +1,69 @@
+/* The tooltip is the query container, so the rules below can restyle its arrow and body for each fallback. */
+.tooltip {
+  position: absolute;
+  position-anchor: --pin;
+  position-area: top span-right;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  margin-block: 0.75rem;
+  container-type: anchored;
+}
+
+/* No fallback applied: above the pin, extending right, with the arrow from styles.css pointing down at the pin. */
+@container anchored(fallback: none) {
+  .tooltip-body {
+    --fallback: "none";
+    --side: "above, extending right";
+  }
+}
+
+/* Flipped below the pin: the arrow moves to the top edge and the colour changes to show the switch. */
+@container anchored(fallback: flip-block) {
+  .tooltip::before {
+    inset-block: -0.3125rem auto;
+  }
+
+  .tooltip::before,
+  .tooltip-body {
+    background: #0e7490;
+  }
+
+  .tooltip-body {
+    --fallback: "flip-block";
+    --side: "below, extending right";
+  }
+}
+
+/* Flipped to extend left near the right edge: the arrow moves to the other end so it still meets the pin. */
+@container anchored(fallback: flip-inline) {
+  .tooltip::before {
+    inset-inline: auto 0.5rem;
+  }
+
+  .tooltip::before,
+  .tooltip-body {
+    background: #a21caf;
+  }
+
+  .tooltip-body {
+    --fallback: "flip-inline";
+    --side: "above, extending left";
+  }
+}
+
+/* Both flips at once, in the corner: the query has to list them in the same order as position-try-fallbacks. */
+@container anchored(fallback: flip-block flip-inline) {
+  .tooltip::before {
+    inset-block: -0.3125rem auto;
+    inset-inline: auto 0.5rem;
+  }
+
+  .tooltip::before,
+  .tooltip-body {
+    background: #6d28d9;
+  }
+
+  .tooltip-body {
+    --fallback: "flip-block flip-inline";
+    --side: "below, extending left";
+  }
+}
