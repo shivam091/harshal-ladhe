@@ -1062,6 +1062,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-22", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "html-invoker-commands",
+    title: "Invoker Commands in HTML: Control Dialogs and Popovers with `commandfor`",
+    excerpt: "Open dialogs and popovers from buttons without JavaScript.",
+    description: "Use HTML invoker commands to control dialogs and popovers from a button: commandfor and command, show-modal, close and request-close, popover commands, custom -- commands, the command event and fallbacks.",
+    category: ["HTML"],
+    tags: ["html", "invoker-commands", "dialog", "popover", "top-layer", "accessibility", "progressive-enhancement", "feature-detection", "baseline"],
+    image: {
+      path: "/assets/img/goodies/tutorials/html-invoker-commands/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Invoker Commands in HTML: Control Dialogs and Popovers with commandfor': a button wired to a modal dialog with commandfor and command=\"show-modal\", the show-modal, close and request-close dialog commands, cards showing toggle-popover on a popover, a custom --rotate command handled by a command event listener and request-close blocked by a cancel event, and support in Chrome and Edge 135, Firefox 144 and Safari 26.2.",
+      caption: "A button opening a modal dialog and a popover through commandfor and command, with no JavaScript."
+    },
+    changelog: [
+      { date: "2026-12-24", change: "Initial publication." }
+    ]
   }
 ];
 
