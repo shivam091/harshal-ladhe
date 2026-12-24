@@ -228,7 +228,8 @@ clipped by an ancestor's `overflow`. Each button becomes the anchor for its own 
 Popovers need no `position` declaration because the browser gives them `position: fixed`. Their default styles
 (`inset: 0` and `margin: auto`) centre them in the viewport. Current browsers neutralise that centring once a
 `position-area` is set, but if you position with `anchor()` insets instead, reset `inset: auto` and `margin: 0` first.
-For animating the same popover in and out, see
+A button using [invoker commands](/tutorial/html-invoker-commands), with `commandfor="info"` and
+`command="toggle-popover"`, works as the trigger in the same way. For animating the same popover in and out, see
 [Animate Dialogs & Popovers with CSS `@starting-style`](/post/animations/css-starting-style-dialogs-and-discrete-animations).
 
 ### Many Anchors, One Rule
