@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoker Commands Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>Buttons That Control Other Elements</h1>
+        <p>Every button on this page works through two HTML attributes: <code>commandfor</code> names the element to control and <code>command</code> says what to do with it. Opening and closing the dialog and the popover needs no JavaScript at all. The script only records each <code>command</code> event in the log, guards the dialog against losing unsaved changes and handles the custom <code>--rotate</code> commands.</p>
+      </header>
+
+      <p class="tip" id="support-tip" hidden>Your browser doesn't support invoker commands, so these buttons do nothing. They're supported in Chrome and Edge 135, Firefox 144 and Safari 26.2 and later.</p>
+
+      <fieldset class="control-group">
+        <legend>Dialog: show-modal, request-close, close</legend>
+        <div class="button-row">
+          <button type="button" class="toggle-btn" commandfor="profile" command="show-modal">Edit profile</button>
+        </div>
+      </fieldset>
+
+      <dialog id="profile" class="profile-dialog" aria-labelledby="profile-title">
+        <h2 id="profile-title">Edit profile</h2>
+        <label class="dialog-field">
+          Display name
+          <input type="text" id="display-name" value="Ada">
+        </label>
+        <p class="dialog-note" id="unsaved-note" hidden>You have unsaved changes. Save them or discard them.</p>
+        <div class="button-row button-row--end">
+          <button type="button" class="secondary-btn" commandfor="profile" command="close" value="discarded">Discard</button>
+          <button type="button" class="secondary-btn" commandfor="profile" command="request-close" value="cancelled">Cancel</button>
+          <button type="button" class="toggle-btn" commandfor="profile" command="close" value="saved">Save</button>
+        </div>
+      </dialog>
+
+      <fieldset class="control-group">
+        <legend>Popover: show-popover, hide-popover, toggle-popover</legend>
+        <div class="button-row">
+          <button type="button" class="secondary-btn" commandfor="tips" command="show-popover">Show tips</button>
+          <button type="button" class="secondary-btn" commandfor="tips" command="hide-popover">Hide tips</button>
+          <button type="button" class="toggle-btn" commandfor="tips" command="toggle-popover">Toggle tips</button>
+        </div>
+      </fieldset>
+
+      <div id="tips" class="tips-popover" popover>
+        <p>Press <kbd>Esc</kbd> or click outside to dismiss this popover. Pressing <strong>Show tips</strong> again leaves it open, while <strong>Toggle tips</strong> flips it.</p>
+        <button type="button" class="secondary-btn" commandfor="tips" command="hide-popover">Got it</button>
+      </div>
+
+      <fieldset class="control-group">
+        <legend>Custom commands: --rotate-left, --rotate-right, --reset</legend>
+        <div class="button-row">
+          <button type="button" class="secondary-btn" commandfor="compass" command="--rotate-left">Rotate left</button>
+          <button type="button" class="secondary-btn" commandfor="compass" command="--reset">Reset</button>
+          <button type="button" class="secondary-btn" commandfor="compass" command="--rotate-right">Rotate right</button>
+        </div>
+      </fieldset>
+
+      <section class="demo-area" aria-label="Compass controlled by custom commands">
+        <div id="compass" class="compass" role="img" aria-label="Compass needle pointing north">
+          <span class="compass-needle"></span>
+        </div>
+      </section>
+
+      <output class="readout" id="log" aria-live="polite">Press a button to see its command event here.</output>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>

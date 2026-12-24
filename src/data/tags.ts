@@ -1478,5 +1478,13 @@ export const tagMeta: Record<string, TagMeta> = {
   "gap-decorations": {
     title: "CSS Gap Decorations",
     description: "Divider lines in grid, flex and multi-column gaps with `column-rule`, `row-rule` and `rule`: breaks, visibility, insets and value lists."
+  },
+  "html": {
+    title: "HTML",
+    description: "The markup language of the web: semantic elements, native interactive elements and the attributes that wire them together without scripts."
+  },
+  "invoker-commands": {
+    title: "Invoker Commands (`commandfor` and `command`)",
+    description: "Controlling dialogs, popovers and custom components from a `<button>` with the `commandfor` and `command` attributes and the `command` event."
   }
 };

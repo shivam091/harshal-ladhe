@@ -1,0 +1,313 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("html-invoker-commands");
+
+## Introduction
+
+Opening a `<dialog>` has always taken a line of JavaScript. Even the simplest modal needs a script that finds the
+button, finds the dialog and calls `showModal()` on click:
+
+<CodeBlock language="html">
+{`
+  <button id="open-settings">Settings</button>
+  <dialog id="settings">…</dialog>
+
+  <script>
+    document.getElementById("open-settings").addEventListener("click", () => {
+      document.getElementById("settings").showModal();
+    });
+  </script>
+`}
+</CodeBlock>
+
+That's three lookups and a listener for one of the most common interactions on the web, and if the script fails to
+load or throws earlier on the page, the button does nothing.
+
+**Invoker commands** move that wiring into HTML. Two attributes on a `<button>` say which element it controls and what
+to do with it:
+
+<CodeBlock language="html">
+{`
+  <button commandfor="settings" command="show-modal">Settings</button>
+  <dialog id="settings">…</dialog>
+`}
+</CodeBlock>
+
+No script is needed. The browser opens the dialog as a modal, moves focus into it and makes the rest of the page inert,
+exactly as `showModal()` would. Invoker commands are supported in Chrome and Edge 135, Firefox 144 and Safari 26.2,
+which made them Baseline Newly available in December 2025.
+
+<RainbowDivider />
+
+## How Invoker Commands Work
+
+Two attributes do all the work, and they only have an effect on `<button>` elements:
+
+| Attribute | Value | Purpose |
+| --- | --- | --- |
+| `commandfor` | The `id` of the element to control | Names the **target** |
+| `command` | A built-in keyword, or a custom name starting with `--` | Says what the target should **do** |
+
+When the button is activated, by a click, a tap or the keyboard, the browser fires a `command` event on the target and
+then, unless the event was cancelled, performs the action. The built-in keywords are split between dialogs and
+popovers:
+
+| `command` | Target | Same as calling |
+| --- | --- | --- |
+| `show-modal` | `<dialog>` | `dialog.showModal()` |
+| `close` | `<dialog>` | `dialog.close(button.value)` |
+| `request-close` | `<dialog>` | `dialog.requestClose(button.value)` |
+| `show-popover` | Any element with `popover` | `el.showPopover()` |
+| `hide-popover` | Any element with `popover` | `el.hidePopover()` |
+| `toggle-popover` | Any element with `popover` | `el.togglePopover()` |
+
+The keywords aren't case-sensitive, so `command="Show-Modal"` works too, but an unrecognised keyword such as
+`command="open"` does nothing at all: no event, no error. Check the spelling when a button seems dead.
+
+<RainbowDivider />
+
+## Opening and Closing Dialogs
+
+A complete modal needs a button to open it and one or more buttons inside it to close it. With invoker commands, each
+of those is one line of markup:
+
+<CodeBlock language="html">
+{`
+  <button commandfor="profile" command="show-modal">Edit profile</button>
+
+  <dialog id="profile">
+    <h2>Edit profile</h2>
+    <!-- form fields -->
+    <button commandfor="profile" command="close" value="discarded">Discard</button>
+    <button commandfor="profile" command="request-close" value="cancelled">Cancel</button>
+    <button commandfor="profile" command="close" value="saved">Save</button>
+  </dialog>
+`}
+</CodeBlock>
+
+The button's `value` becomes the dialog's `returnValue`, so a single `close` listener can tell which button closed it:
+
+<CodeBlock language="javascript">
+{`
+  profile.addEventListener("close", () => {
+    if (profile.returnValue === "saved") saveProfile();
+  });
+`}
+</CodeBlock>
+
+### `close` vs. `request-close`
+
+The two closing commands look alike but behave differently. `close` shuts the dialog straight away. `request-close`
+behaves like pressing <kbd>Esc</kbd>: it fires a cancellable `cancel` event first, and the dialog only closes if no
+listener calls `preventDefault()`. That makes `request-close` the right choice for a Cancel button on a form that might
+have unsaved changes:
+
+<CodeBlock language="javascript">
+{`
+  profile.addEventListener("cancel", (event) => {
+    if (hasUnsavedChanges()) {
+      event.preventDefault(); // keep the dialog open
+    }
+  });
+`}
+</CodeBlock>
+
+Now Esc and the Cancel button share one guard, and Discard, which uses `close`, still gets out unconditionally. The
+related `closedby` attribute on the dialog decides which user actions count as a close request in the first place:
+`closedby="any"` adds clicks on the backdrop, `closedby="closerequest"` allows Esc but not backdrop clicks, and
+`closedby="none"` leaves only your own buttons. A modal dialog defaults to `closerequest`.
+
+<Info title="Styling the open dialog">
+  Invoker commands only change how a dialog is opened, not how it looks. The
+  [`:open` pseudo-class](/tutorial/css-open-pseudo-class) and `::backdrop` style it as usual, and
+  [`@starting-style`](/post/animations/css-starting-style-dialogs-and-discrete-animations) animates it in and out.
+</Info>
+
+<RainbowDivider />
+
+## Controlling Popovers
+
+The Popover API already had a declarative trigger in `popovertarget`, which
+toggles by default and can be switched to show-only or hide-only with `popovertargetaction`. The popover commands do
+the same job with the same syntax as the dialog commands:
+
+<CodeBlock language="html">
+{`
+  <button commandfor="tips" command="toggle-popover">Tips</button>
+
+  <div id="tips" popover>
+    <p>Press Esc or click outside to dismiss.</p>
+    <button commandfor="tips" command="hide-popover">Got it</button>
+  </div>
+`}
+</CodeBlock>
+
+`show-popover` on an open popover and `hide-popover` on a closed one are both ignored, which makes them safe for
+buttons that should only ever open or only ever close. A popover opened with an invoker command keeps all the usual
+behaviour: light dismiss, the top layer and focus returning to the button when it closes. The button also becomes the
+popover's implicit anchor, so [anchor positioning](/post/css/css-anchor-positioning-guide) can place it with
+`position-area` alone.
+
+`popovertarget` isn't going away, but `commandfor` is the more general mechanism. If a button has both and `commandfor`
+points at a real element, `popovertarget` is ignored, so pick one per button.
+
+<RainbowDivider />
+
+## Custom Commands
+
+Any `command` value that starts with two dashes is a **custom command**. The browser has no built-in behaviour for it;
+it simply fires the `command` event on the target and leaves the rest to you:
+
+<CodeBlock language="html">
+{`
+  <button commandfor="compass" command="--rotate-left">Rotate left</button>
+  <button commandfor="compass" command="--rotate-right">Rotate right</button>
+
+  <div id="compass">…</div>
+`}
+</CodeBlock>
+
+<CodeBlock language="javascript">
+{`
+  compass.addEventListener("command", (event) => {
+    if (event.command === "--rotate-left") rotate(-90);
+    if (event.command === "--rotate-right") rotate(90);
+  });
+`}
+</CodeBlock>
+
+The dashes mirror custom properties: they keep your names separate from any keyword HTML adds later. A value without
+them, such as `command="rotate"`, is treated as an unknown keyword and fires nothing.
+
+The benefit over a plain click handler is where the logic lives. The listener sits on the element being controlled,
+not on every button, so any number of buttons anywhere on the page can drive the same component without extra wiring.
+That works especially well for custom elements, which can handle their own commands in one place.
+
+<RainbowDivider />
+
+## The `command` Event
+
+The `CommandEvent` has two properties of its own. `event.command` is the command string, and `event.source` is the
+button that sent it. A few details matter when you listen for it:
+
+- It fires on the **target**, not the button, and it **doesn't bubble**. A listener on `document` only sees it if you
+  pass `true` to listen in the capture phase.
+- It fires **before** the built-in action, and it's cancellable. Calling `preventDefault()` stops a `show-modal` or
+  `toggle-popover` from happening at all.
+- It isn't composed, so it doesn't escape a shadow root.
+
+The same wiring is available from JavaScript through two properties on `HTMLButtonElement`: `command` reflects the
+attribute, and `commandForElement` takes an element reference directly. That second one is useful in shadow DOM,
+where an `id` in `commandfor` can only point at elements in the same tree:
+
+<CodeBlock language="javascript">
+{`
+  const button = shadowRoot.querySelector("button");
+  button.command = "show-modal";
+  button.commandForElement = document.getElementById("settings");
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Try It Live
+
+Every button in the playground below is wired with `commandfor` and `command` in `index.html`, which opens first in the
+editor. Open the dialog, change the display name and press Cancel to see `request-close` blocked by the unsaved-changes
+guard, then Save or Discard. The popover buttons show the difference between show, hide and toggle, and the compass
+listens for three custom commands. The log at the bottom records every `command` event through one capturing listener
+on `document`.
+
+<Sandbox slug="html-invoker-commands" defaultLayout="vertical" />
+
+<RainbowDivider />
+
+## Browser Support and Fallbacks
+
+Invoker commands are supported in Chrome and Edge 135, Firefox 144 and Safari 26.2, and became Baseline Newly available
+in December 2025. Older browsers ignore the attributes, so the buttons simply do nothing there. Detect support by
+checking for the IDL property:
+
+<CodeBlock language="javascript">
+{`
+  if (!("commandForElement" in HTMLButtonElement.prototype)) {
+    // load a polyfill, or attach click handlers that call showModal() and friends
+  }
+`}
+</CodeBlock>
+
+For sites that still need to reach older browsers, a community polyfill such as
+[invokers-polyfill](https://github.com/keithamus/invokers-polyfill) reads the same attributes and fires the same event,
+so the markup doesn't change when you eventually remove it.
+
+<RainbowDivider />
+
+## Common Pitfalls
+
+### 1. Buttons Inside a Form
+
+Inside a `<form>`, a `<button>` with `commandfor` but no `type` does nothing at all: it neither submits the form nor
+runs its command, because the browser can't tell which you meant. Add `type="button"` to every invoker inside a form,
+including buttons inside a dialog that wraps its fields in one.
+
+### 2. Using a Link or a `div`
+
+Only `<button>` elements are invokers. `commandfor` on an `<a>`, a `<div>` or even an `<input type="button">` is
+ignored. That's deliberate: a button is focusable, keyboard-operable and announced as a button without extra ARIA.
+
+### 3. Listening on the Button
+
+The `command` event fires on the target. A listener on the button never hears it, and because it doesn't bubble, a
+listener on a parent of the target won't either, unless it listens in the capture phase.
+
+### 4. A Disabled Button
+
+A disabled button sends no command, which is usually what you want. Don't disable an invoker to "pause" a component
+and then wonder why the event stopped arriving.
+
+<RainbowDivider />
+
+## Where Should You Use This?
+
+- Opening and closing modal dialogs, confirmation prompts and settings panels
+- Menus, tips and other popovers that need explicit show and hide buttons
+- Components and custom elements controlled from several buttons at once
+- Pages where interactions should still work while the main script is loading
+
+**Reach for something else** when the trigger isn't a button, such as a link that should open a dialog, or when the
+interaction depends on hovering or focusing rather than pressing. For hover and focus, see
+[interest invokers](/tutorial/html-interest-invokers) and the `interestfor` attribute.
+
+<RainbowDivider />
+
+## Frequently Asked Questions
+
+<Details summary="Does commandfor replace popovertarget?">
+  Not officially, but it covers everything `popovertarget` does and adds dialogs and custom commands. On a button with
+  both, `commandfor` wins. New code can use `commandfor` throughout for consistency.
+</Details>
+
+<Details summary="Can one button send more than one command?">
+  No. A button has one `commandfor` and one `command`. To do two things, send a custom command and handle both actions
+  in its listener.
+</Details>
+
+<Details summary="Do custom commands need extra ARIA?">
+  Often, yes. The browser knows what `show-modal` or `toggle-popover` does, but it has no idea what `--rotate-left`
+  means, so any state the command changes is yours to expose, such as `aria-pressed` on a toggle or an updated
+  `aria-label` on the target, as the compass in the playground does.
+</Details>
+
+<Details summary="Can the target be in another document or iframe?">
+  No. `commandfor` resolves an `id` in the same tree, and `commandForElement` must be an element in the same document.
+</Details>
+
+<RainbowDivider />
+
+## Key Takeaway
+
+Invoker commands let a `<button>` control another element with `commandfor` and `command`, opening and closing dialogs
+and popovers without a line of JavaScript. `request-close` routes through the `cancel` event, the button's `value`
+becomes the dialog's `returnValue`, and `--` names turn the same attributes into custom commands handled by one
+listener on the target. They're Baseline Newly available across Chrome, Edge, Firefox and Safari, so they're ready to
+use with a simple feature check for older browsers.
