@@ -1,0 +1,41 @@
+.playground-header code,
+.tip code {
+  font-family: var(--pg-mono);
+  font-size: 0.9em;
+}
+
+/* Overflow stays visible so the 100% bar can be seen spilling past the container's edge. */
+.demo-area {
+  display: grid;
+  gap: 1.25rem;
+  overflow: visible;
+}
+
+/* The dashed outline marks the containing block, which is the edge each bar is measured against. */
+.frame {
+  outline: 0.125rem dashed var(--pg-text-muted);
+  outline-offset: 0;
+}
+
+.frame--flex {
+  display: flex;
+}
+
+/* Start alignment makes auto-width items shrink to fit, which is where stretch differs from auto. */
+.frame--grid {
+  display: grid;
+  justify-items: start;
+}
+
+.frame--inline-block .bar {
+  display: inline-block;
+}
+
+/* Tinted rather than outlined in grey, so the bar's own border is easy to tell apart from the frame. */
+.bar {
+  font-family: var(--pg-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: var(--pg-primary);
+  background: var(--pg-primary-soft);
+}
