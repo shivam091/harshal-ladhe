@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interest Invokers Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>Hover Cards and Tooltips with interestfor</h1>
+        <p>Hover over a toolbar button or the <code>@ada</code> link, or Tab to them. Each one points at a <code>popover="hint"</code> with <code>interestfor</code>, so the browser shows it after a delay and hides it when you move away, with no JavaScript. The sliders change <code>interest-delay</code>, and the log lists the <code>interest</code> and <code>loseinterest</code> events as they fire.</p>
+      </header>
+
+      <p class="tip" id="support-tip" hidden>Your browser doesn't support interest invokers, so hovering does nothing here. They're in Chrome and Edge 149 and later; Firefox and Safari don't support them. The link still works as a normal link to the profile below.</p>
+
+      <fieldset class="control-group">
+        <legend>interest-delay</legend>
+        <div class="fields-grid">
+          <div class="field">
+            <label for="start-slider">Start delay</label>
+            <div class="range-row">
+              <span class="range-edge">0ms</span>
+              <div class="range-track">
+                <input type="range" id="start-slider" min="0" max="1500" step="50" value="500">
+                <output class="range-bubble" id="start-value" for="start-slider">500ms</output>
+              </div>
+              <span class="range-edge">1.5s</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="end-slider">End delay</label>
+            <div class="range-row">
+              <span class="range-edge">0ms</span>
+              <div class="range-track">
+                <input type="range" id="end-slider" min="0" max="1500" step="50" value="250">
+                <output class="range-bubble" id="end-value" for="end-slider">250ms</output>
+              </div>
+              <span class="range-edge">1.5s</span>
+            </div>
+          </div>
+        </div>
+        <label class="checkbox-field"><input type="checkbox" id="cancel-interest"> Cancel the <code>interest</code> event with <code>preventDefault()</code></label>
+      </fieldset>
+
+      <section class="demo-area" aria-label="Toolbar and hover card">
+        <div class="toolbar" role="toolbar" aria-label="Formatting">
+          <button type="button" class="tool" interestfor="tip-bold" aria-label="Bold"><b>B</b></button>
+          <div id="tip-bold" popover="hint" class="hint">Bold <kbd>Ctrl</kbd> <kbd>B</kbd></div>
+
+          <button type="button" class="tool" interestfor="tip-italic" aria-label="Italic"><i>I</i></button>
+          <div id="tip-italic" popover="hint" class="hint">Italic <kbd>Ctrl</kbd> <kbd>I</kbd></div>
+
+          <button type="button" class="tool" interestfor="tip-strike" aria-label="Strikethrough"><s>S</s></button>
+          <div id="tip-strike" popover="hint" class="hint">Strikethrough <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>X</kbd></div>
+        </div>
+
+        <p class="article">
+          This pattern was suggested by <a href="#ada-profile" interestfor="card-ada">@ada</a>, who maintains the
+          editor's keyboard shortcuts.
+        </p>
+
+        <div id="card-ada" popover="hint" class="card">
+          <p class="card-name">Ada Lovelace</p>
+          <p class="card-bio">Maintains the editor's keyboard shortcuts and its accessibility checks.</p>
+          <a href="#ada-profile">View profile</a>
+        </div>
+
+        <p class="profile" id="ada-profile"><strong>Ada Lovelace</strong>: maintainer, keyboard shortcuts.</p>
+      </section>
+
+      <output class="readout" id="readout" aria-live="polite"></output>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
