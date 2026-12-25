@@ -1487,6 +1487,14 @@ export const tagMeta: Record<string, TagMeta> = {
     title: "Invoker Commands (`commandfor` and `command`)",
     description: "Controlling dialogs, popovers and custom components from a `<button>` with the `commandfor` and `command` attributes and the `command` event."
   },
+  "stretch-keyword": {
+    title: "The CSS `stretch` Keyword",
+    description: "Sizing an element's border box to fill its containing block minus its margins with `width: stretch` and `height: stretch`, and the `-webkit-fill-available` fallbacks."
+  },
+  "intrinsic-sizing": {
+    title: "Intrinsic and Extrinsic Sizing",
+    description: "The CSS sizing keywords, such as `min-content`, `max-content`, `fit-content` and `stretch`, and how boxes size to their content or their container."
+  },
   "interest-invokers": {
     title: "Interest Invokers in HTML",
     description: "The HTML `interestfor` attribute, which shows a popover or fires `interest` events when a user hovers, focuses or long-presses a button or link."
