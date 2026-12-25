@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "cf:build": "if [ \"$(git rev-parse --is-shallow-repository)\" = true ]; then git fetch --unshallow --quiet; fi && opennextjs-cloudflare build",
-    "cf:deploy": "opennextjs-cloudflare deploy",
+    "cf:deploy": "opennextjs-cloudflare deploy && node scripts/notify-deploy.mjs",
     "cf:preview": "opennextjs-cloudflare preview"
   },
   "dependencies": {

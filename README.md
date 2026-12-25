@@ -36,7 +36,7 @@ Open [http://localhost:3000](http://localhost:3000) to view it locally.
 | `npm run lint`  | Run ESLint                                 |
 | `npm run cf:build`   | Build the Cloudflare Worker bundle (OpenNext) into `.open-next/` |
 | `npm run cf:preview` | Serve that bundle locally in the Workers runtime                 |
-| `npm run cf:deploy`  | Deploy that bundle to Cloudflare                                 |
+| `npm run cf:deploy`  | Deploy that bundle to Cloudflare, then have the admin sync the sitemap and feed |
 
 ## Project Structure
 
@@ -68,7 +68,9 @@ src/
 
 ## Deployment
 
-Deployed on [Cloudflare Workers](https://workers.cloudflare.com) through [OpenNext](https://opennext.js.org/cloudflare). Pushing to `main` triggers a production build with Workers Builds, whose build command is `git fetch --unshallow && npx opennextjs-cloudflare build` and deploy command is `npx opennextjs-cloudflare deploy`.
+Deployed on [Cloudflare Workers](https://workers.cloudflare.com) through [OpenNext](https://opennext.js.org/cloudflare). Pushing to `main` triggers a production build with Workers Builds, whose build command is `git fetch --unshallow && npx opennextjs-cloudflare build` and deploy command is `npm run cf:deploy`.
+
+After deploying, that script calls the admin's webhook (`scripts/notify-deploy.mjs`), so new and changed pages show up there without waiting for its daily sync. It needs `DEPLOY_WEBHOOK_URL` and `DEPLOY_WEBHOOK_TOKEN` as Workers Builds build variables; without them it's skipped, and a failed call never fails the deploy.
 
 Pages are served from their build-time prerender (`open-next.config.ts`), never rendered in the Worker, since rendering reads git history and the filesystem. Environment variables go in as Worker secrets (`npx wrangler secret put <NAME>`).
 
