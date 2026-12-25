@@ -292,6 +292,7 @@ export const tutorials: Tutorial[] = [
       caption: "A page before and after a modern reset smooths out browser defaults."
     },
     changelog: [
+      { date: "2026-12-25", change: "Added cross-reference to tutorial 'The CSS `stretch` Keyword: Fill Available Space Without `width: 100%`'" },
       { date: "2026-12-21", change: "Added cross-reference to tutorial 'CSS `revert-rule`: Roll Back One Rule, Not the Whole Layer'" },
       { date: "2026-11-02", change: "Added cross-reference to tutorial 'Animating `height: auto` in CSS with `interpolate-size`'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
@@ -550,6 +551,7 @@ export const tutorials: Tutorial[] = [
       caption: "An accordion opening smoothly to its natural height, rather than snapping."
     },
     changelog: [
+      { date: "2026-12-25", change: "Added cross-reference to tutorial 'The CSS `stretch` Keyword: Fill Available Space Without `width: 100%`'" },
       { date: "2026-11-06", change: "Added cross-reference to post 'Animate Dialogs & Popovers with CSS `@starting-style`'" },
       { date: "2026-11-02", change: "Initial publication." }
     ]
