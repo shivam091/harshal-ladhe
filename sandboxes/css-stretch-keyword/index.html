@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stretch Keyword Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>100% vs stretch</h1>
+        <p>Both bars below are styled in <code>sizing.css</code>. The top one uses <code>width: 100%</code> and the bottom one uses <code>width: stretch</code>; their margins, padding, border and <code>box-sizing</code> are shared. Change those, or move both bars into a different layout, and watch which one stays inside its dashed container.</p>
+      </header>
+
+      <p class="tip" id="support-tip" hidden>Your browser doesn't support <code>width: stretch</code>, so the bottom bar uses the <code>-webkit-fill-available</code> fallback, or <code>auto</code> if that isn't supported either. The standard keyword is in Chrome and Edge 138 and Safari 27.</p>
+
+      <fieldset class="control-group">
+        <legend>Layout</legend>
+        <div class="segmented-control" role="radiogroup" aria-label="Layout">
+          <label class="segment"><input type="radio" name="layout" value="block" checked><span>block</span></label>
+          <label class="segment"><input type="radio" name="layout" value="inline-block"><span>inline-block</span></label>
+          <label class="segment"><input type="radio" name="layout" value="flex"><span>flex</span></label>
+          <label class="segment"><input type="radio" name="layout" value="grid"><span>grid (start)</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>Box</legend>
+        <div class="fields-grid">
+          <div class="field field--full">
+            <label for="margin-slider">margin-inline</label>
+            <div class="range-row">
+              <span class="range-edge">0px</span>
+              <div class="range-track">
+                <input type="range" id="margin-slider" min="0" max="40" value="16">
+                <output class="range-bubble" id="margin-value" for="margin-slider">16px</output>
+              </div>
+              <span class="range-edge">40px</span>
+            </div>
+          </div>
+          <div class="field field--full">
+            <label for="padding-slider">padding</label>
+            <div class="range-row">
+              <span class="range-edge">0px</span>
+              <div class="range-track">
+                <input type="range" id="padding-slider" min="0" max="30" value="12">
+                <output class="range-bubble" id="padding-value" for="padding-slider">12px</output>
+              </div>
+              <span class="range-edge">30px</span>
+            </div>
+          </div>
+          <div class="field field--full">
+            <label for="border-slider">border-width</label>
+            <div class="range-row">
+              <span class="range-edge">0px</span>
+              <div class="range-track">
+                <input type="range" id="border-slider" min="0" max="12" value="4">
+                <output class="range-bubble" id="border-value" for="border-slider">4px</output>
+              </div>
+              <span class="range-edge">12px</span>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>box-sizing</legend>
+        <div class="segmented-control" role="radiogroup" aria-label="box-sizing">
+          <label class="segment"><input type="radio" name="box-sizing" value="content-box" checked><span>content-box</span></label>
+          <label class="segment"><input type="radio" name="box-sizing" value="border-box"><span>border-box</span></label>
+        </div>
+      </fieldset>
+
+      <section class="demo-area" aria-label="Two bars compared">
+        <div class="frame frame--block" id="frame-percent">
+          <div class="bar bar--percent" id="bar-percent">width: 100%</div>
+        </div>
+        <div class="frame frame--block" id="frame-stretch">
+          <div class="bar bar--stretch" id="bar-stretch">width: stretch</div>
+        </div>
+      </section>
+
+      <output class="readout" id="readout" aria-live="polite"></output>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>

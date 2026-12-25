@@ -193,6 +193,13 @@ export const sandboxes: SandboxMeta[] = [
     entry: "/index.html"
   },
   {
+    slug: "css-stretch-keyword",
+    title: "Stretch Keyword Playground",
+    description: "Compare width: 100% with width: stretch in sizing.css as margins, padding, border and box-sizing change, across block, inline-block, flex and grid layouts, with measured widths alongside.",
+    template: "vanilla",
+    entry: "/sizing.css"
+  },
+  {
     slug: "css-contrast-color",
     title: "contrast-color() Text on Any Background",
     description: "Pick any background colour and see the white or black text contrast-color() returns on a preview, button, badge and tag, with the WCAG 2 ratio against white and against black worked out in JavaScript, a flag when the browser's choice differs from WCAG 2, and a swatch grid of light, dark and mid-tone colours.",

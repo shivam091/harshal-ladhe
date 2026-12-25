@@ -1102,6 +1102,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-24", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "css-stretch-keyword",
+    title: "The CSS `stretch` Keyword: Fill Available Space Without `width: 100%`",
+    excerpt: "Fill the available space with stretch, margins and all.",
+    description: "Use the CSS stretch keyword to fill a container without overflow: stretch vs 100%, box-sizing, inline-blocks, form controls, flex and grid items, height: stretch, max-width: stretch, calc-size() and -webkit-fill-available fallbacks.",
+    category: ["CSS"],
+    tags: ["css", "stretch-keyword", "intrinsic-sizing", "box-sizing", "layout", "forms", "modern-css", "browser-support", "progressive-enhancement"],
+    image: {
+      path: "/assets/img/goodies/tutorials/css-stretch-keyword/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'The CSS stretch Keyword: Fill Available Space Without width: 100%': a width: 100% bar overflowing its dashed container next to a width: stretch bar that fits with its margins, padding and border, a comparison of auto, 100% and stretch, cards for form controls, height: stretch in a fixed-height panel and max-width: stretch, and support in Chrome and Edge 138 and Safari 27, with Firefox accepting -webkit-fill-available.",
+      caption: "Two bars with the same margins, padding and border: width: 100% overflows its container, width: stretch fits exactly."
+    },
+    changelog: [
+      { date: "2026-12-25", change: "Initial publication." }
+    ]
   }
 ];
 
