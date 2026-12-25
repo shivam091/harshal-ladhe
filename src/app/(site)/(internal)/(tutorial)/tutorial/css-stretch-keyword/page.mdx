@@ -1,0 +1,268 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("css-stretch-keyword");
+
+## Introduction
+
+`width: 100%` looks like it means "fill the container", but it doesn't quite. It sets the **content box** to the
+container's width, so any padding and border are added on top, and any margin pushes the element out of the container
+altogether:
+
+<CodeBlock language="css">
+{`
+  .search {
+    width: 100%;
+    margin-inline: 1rem;
+    padding: 0.5rem;
+  }
+  /* 2rem of margin and 1rem of padding past the container's edge */
+`}
+</CodeBlock>
+
+`box-sizing: border-box` fixes the padding half of that, and `calc(100% - 2rem)` fixes the margin half, at the cost of
+repeating the margin in two places. Browsers have long had a non-standard answer as well: `-webkit-fill-available`,
+and `-moz-available` in older versions of Firefox.
+
+The **`stretch`** keyword is the standard version of that answer:
+
+<CodeBlock language="css">
+{`
+  .search {
+    width: stretch;
+    margin-inline: 1rem;
+    padding: 0.5rem;
+  }
+`}
+</CodeBlock>
+
+The element's margin box now fills the container exactly, whatever its margins, padding, border or `box-sizing`.
+`stretch` is defined in CSS Box Sizing Module Level 4, and it's supported in Chrome and Edge 138 and Safari 27.
+
+<RainbowDivider />
+
+## How `stretch` Works
+
+`stretch` uses the **stretch-fit** size: the size of the containing block, minus the element's own margins in that
+axis. The result is the element's border-box size, so padding and border sit inside it. Here is how it compares with
+the familiar values, for a 400px container and an element with 20px of inline margin, 10px of padding and a 5px
+border:
+
+| `width` | Border box | Fits the container? |
+| --- | --- | --- |
+| `100%` | 430px (content 400px) | No: 70px too wide, counting margins |
+| `100%` with `border-box` | 400px | No: the margins still overflow by 40px |
+| `calc(100% - 40px)` with `border-box` | 360px | Yes, but the margin is written twice |
+| `stretch` | 360px | Yes, with either `box-sizing` |
+
+`box-sizing` doesn't change the outcome. With the default `content-box`, the computed `width` reads back as 330px (the
+360px border box minus padding and border), and with `border-box` it reads 360px, but the box on screen is identical.
+
+It works on every sizing property: `width` and `height`, the logical `inline-size` and `block-size`, and the `min-`
+and `max-` versions of all four.
+
+<RainbowDivider />
+
+## Where `stretch` Earns Its Place
+
+A normal block-level box already fills its container with `width: auto`, margins included, so `stretch` changes
+nothing there. Its value is in the places where `auto` **shrinks to fit** the content instead:
+
+| Context | `width: auto` | `width: stretch` |
+| --- | --- | --- |
+| `display: inline-block` or a float | As wide as the content | Fills the line, minus margins |
+| Absolutely positioned, `left` set but not `right` | As wide as the content | Fills to the far edge of the containing block |
+| `<button>`, `<input>`, `<table>` | Their intrinsic width | Fills the container |
+| Grid item with `justify-self: start` | As wide as the content | Fills its grid area |
+| Flex item in a row | As wide as the content | Starts at the container's width, then shrinks with siblings |
+| Images | Their natural size | Fills the container, keeping the aspect ratio |
+
+Form controls are the most common case. An `<input>` or `<button>` that should span its column used to need
+`width: 100%` plus `box-sizing: border-box`, and broke again as soon as it had a margin. With `stretch`, the margin is
+simply subtracted.
+
+In a flex container, `stretch` sets the starting size, not a fixed one. A `width: stretch` item next to a 50px sibling
+starts at the full container width and then shrinks, with the default `flex-shrink: 1`, to leave room for the sibling.
+
+<RainbowDivider />
+
+## `height: stretch`
+
+The block axis follows the same rule, with two details to know. First, the containing block needs a definite height.
+Without one, `height: stretch` behaves as `auto`, just as `height: 100%` does.
+
+<CodeBlock language="css">
+{`
+  .panel {
+    height: 20rem;
+    display: flow-root;
+  }
+
+  .panel > .content {
+    height: stretch;
+    margin-block: 1rem;
+  }
+  /* content is 18rem tall, and the margins stay inside the panel */
+`}
+</CodeBlock>
+
+Second, margins that would collapse with the parent's margins are treated as zero. In the example above, without
+`display: flow-root` on the panel, the child's block margins collapse through, and it fills the full 20rem. A
+`flow-root` container, or padding or a border on the parent, keeps the margins separate so they're subtracted as
+expected.
+
+`height: stretch` also fills the containing block regardless of siblings. A stretched child placed after a 50px
+header still takes the whole height, minus its own margins, and overflows by 50px. To share space between siblings,
+use a flex or grid container. In a column flex container, `height: stretch` behaves like the width case above: it
+starts at the full height and shrinks to fit.
+
+<RainbowDivider />
+
+## Minimums and Maximums
+
+In `min-` and `max-` properties, `stretch` makes a good limit. `max-width: stretch` stops an element with a large
+fixed width from overflowing its container, while still respecting its margins:
+
+<CodeBlock language="css">
+{`
+  .banner {
+    width: 60rem;
+    max-width: stretch;
+    margin-inline: 1rem;
+  }
+`}
+</CodeBlock>
+
+On a narrow screen, the banner shrinks to the container width minus 2rem, with no `calc()`. `min-width: stretch` does
+the opposite, so an element never gets narrower than the space it's given.
+
+### Doing Maths with `stretch`
+
+`stretch` is a keyword, not a length, so it isn't valid inside `calc()`, `min()` or `max()`.
+`width: calc(stretch - 1rem)` is simply dropped. When you need arithmetic on it, `calc-size()` takes a sizing keyword
+as its basis:
+
+<CodeBlock language="css">
+{`
+  .card {
+    width: calc-size(stretch, size - 1rem);
+  }
+`}
+</CodeBlock>
+
+`calc-size()` is Chromium-only for now, so keep it behind a fallback. It's covered, along with
+`interpolate-size: allow-keywords`, in
+[Animating `height: auto` in CSS with `interpolate-size`](/tutorial/interpolate-size-auto-animations).
+That property also matters for transitions: a change from `width: 100px` to `width: stretch` jumps instantly unless
+`interpolate-size: allow-keywords` is set, in which case it animates like any other length.
+
+<RainbowDivider />
+
+## Try It Live
+
+The two bars below are styled in `sizing.css`, which opens first in the editor. The top bar uses `width: 100%` and the
+bottom one uses `width: stretch`; everything else about them is the same. Change the margin, padding and border, and
+switch `box-sizing`, to see the `100%` bar overflow its dashed container while the `stretch` bar always fits. The
+layout control moves both bars into an inline-block, flex or grid context. In flex, the `100%` bar fits too, because
+flex items shrink by default. The readout shows each bar's border-box width next to the container's.
+
+<Sandbox slug="css-stretch-keyword" defaultLayout="vertical" />
+
+<RainbowDivider />
+
+## Browser Support and Fallbacks
+
+`stretch` shipped in Chrome and Edge 138 in June 2025 and in Safari 27 in September 2026. Firefox doesn't support the
+standard keyword yet, though it has accepted `-webkit-fill-available` since Firefox 146, and Mozilla's standards
+position is positive. That leaves it short of Baseline, but every engine has some form of it.
+
+Because unknown values are dropped, a fallback is a matter of declaration order. Put the prefixed values first and
+`stretch` last, so each browser keeps the last value it understands:
+
+<CodeBlock language="css">
+{`
+  .field {
+    width: 100%; /* oldest fallback */
+    width: -moz-available; /* older Firefox */
+    width: -webkit-fill-available; /* older Chrome and Safari, Firefox 146+ */
+    width: stretch;
+    margin-inline: 1rem;
+  }
+`}
+</CodeBlock>
+
+If the oldest fallback matters, pair the `100%` line with `box-sizing: border-box` and accept that the margins
+overflow, or skip the margin there. To branch in CSS instead, use `@supports (width: stretch)`.
+
+<RainbowDivider />
+
+## Common Pitfalls
+
+### 1. Expecting Siblings to Share the Space
+
+`stretch` measures the containing block, not the space left over. Two `height: stretch` children in the same block
+container are each as tall as the container. Use flexbox or grid when siblings need to divide the space.
+
+### 2. Collapsing Margins
+
+In block layout, margins that collapse with the parent count as zero, so a stretched child can fill the parent
+completely and appear to ignore its margins. Make the parent a `flow-root`, or give it padding or a border.
+
+### 3. Using It Inside `calc()`
+
+`calc(stretch - 1rem)`, `min(stretch, 40rem)` and similar expressions are invalid, so the whole declaration is
+ignored. Use `calc-size()`, or a separate `max-width`.
+
+### 4. Putting the Fallback Last
+
+`width: stretch; width: -webkit-fill-available;` lets the prefixed value win in browsers that understand both. Always
+write `stretch` after its fallbacks.
+
+<RainbowDivider />
+
+## Where Should You Use This?
+
+- Inputs, selects and buttons that should span a form column, margins included
+- Inline-block or floated elements that should fill the line
+- Absolutely positioned panels anchored to one edge that should reach the other
+- `max-width: stretch` on fixed-width banners, media and embeds
+- Full-height children inside a container with a fixed height
+
+**Reach for something else** when siblings need to share the space (flexbox or grid), or when the element should be
+a fixed fraction of the container (a percentage is still the right tool for "half the width").
+
+<RainbowDivider />
+
+## Frequently Asked Questions
+
+<Details summary="Isn't stretch the same as width: auto?">
+  For an ordinary block-level box in normal flow, yes: both fill the container minus margins. They differ wherever
+  `auto` shrinks to fit the content, such as inline-blocks, floats, absolutely positioned boxes, form controls, tables,
+  grid items with start alignment and flex items. `height: auto` never fills the container, so in the block axis
+  `stretch` is always different.
+</Details>
+
+<Details summary="Does box-sizing still matter?">
+  Not for the size of the box. `stretch` sets the border box directly, so the element is the same size with
+  `content-box` or `border-box`. `box-sizing` only changes what `getComputedStyle()` reports for `width`.
+</Details>
+
+<Details summary="Is stretch the same as -webkit-fill-available?">
+  It's the standardised version of the same idea, under a name that isn't tied to one engine. Chrome, Edge and Safari
+  still accept `-webkit-fill-available` alongside `stretch`, and Firefox accepts the prefixed value from version 146,
+  so it remains a useful fallback rather than something to delete.
+</Details>
+
+<Details summary="Does it work with align-self: stretch?">
+  They're separate things. `align-self: stretch` stretches an item with an `auto` size along the cross axis of a flex
+  or grid container. `height: stretch` is an explicit size, so it applies even when `align-self` is `start`.
+</Details>
+
+<RainbowDivider />
+
+## Key Takeaway
+
+`width: stretch` and `height: stretch` size an element's border box to fill its containing block, minus its own
+margins, so it fits exactly whatever its padding, border or `box-sizing`. That makes it most useful where `auto`
+shrinks to fit: form controls, inline-blocks, floats, absolutely positioned boxes and grid or flex items. It's in
+Chrome, Edge and Safari, with Firefox accepting `-webkit-fill-available`, so write the prefixed values first and
+`stretch` last.
