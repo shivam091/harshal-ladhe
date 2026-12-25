@@ -833,6 +833,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Sorting a whole year of CSS into \"works everywhere\", \"two engines\" and \"Chromium only\" meant checking every feature against the compatibility data rather than the launch posts, and a few surprised me, Safari shipping masonry first among them. I hope it helps you decide what to reach for on your next project. 🎨",
     changelog: [
+      { date: "2026-12-25", change: "Added the `stretch` keyword to the two-engine features, with a cross-reference to tutorial 'The CSS `stretch` Keyword: Fill Available Space Without `width: 100%`'" },
       { date: "2026-12-22", change: "Added gap decorations to the Chromium-only features, with a cross-reference to tutorial 'CSS Gap Decorations: Divider Lines for Grid and Flexbox with `rule`'" },
       { date: "2026-12-22", change: "Added CSS mixins to the Chromium Only section as a flag-only feature, with a cross-reference to tutorial 'Native CSS Mixins with `@mixin` and `@apply`: An Early Look'" },
       { date: "2026-12-21", change: "Added cross-reference to post 'CSS Anchor Positioning: Tooltips, Menus and Popovers Without JavaScript'" },

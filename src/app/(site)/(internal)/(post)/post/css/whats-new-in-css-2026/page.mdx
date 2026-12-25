@@ -393,6 +393,11 @@ transition is the right tool and when `@starting-style` is, see
 Firefox. Browsers that don't support it simply wrap normally, so it's safe to use today; it's one of the rules in
 [A Modern CSS Reset, Explained Rule by Rule](/tutorial/modern-css-reset).
 
+**The `stretch` keyword** (`width: stretch`, `height: stretch`) sizes an element to fill its containing block minus
+its own margins, whatever its padding, border or `box-sizing`. It's in Chrome and Edge 138 and, as of this year,
+Safari 27. Firefox doesn't support the standard name yet but accepts the older `-webkit-fill-available`. See
+[The CSS `stretch` Keyword: Fill Available Space Without `width: 100%`](/tutorial/css-stretch-keyword).
+
 **`text-decoration-inset`**, for shortening underlines at each end, is in Firefox 146 and Chrome and Edge 157, the
 newest stable release. Safari has it in Technology Preview.
 
@@ -525,6 +530,7 @@ Baseline, see [Interop 2026 and CSS Snapshot 2026: What They Mean for CSS](/post
 | `revert-rule` | 148 | 150 | 27 |
 | Typed `attr()` | 133 | 155 | Technology Preview |
 | `appearance: base-select` | 135 | Behind a flag | 27 |
+| `stretch` sizing keyword | 138 | `-webkit-fill-available` only | 27 |
 | `random()` | 156 | 161 | 26.2 |
 | `display: grid-lanes` | No | Nightly | 26.4 |
 
