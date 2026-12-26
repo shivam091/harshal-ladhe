@@ -1,0 +1,65 @@
+.playground-header code,
+.tip code,
+.checkbox-field code {
+  font-family: var(--pg-mono);
+  font-size: 0.9em;
+}
+
+.stage {
+  position: relative;
+  block-size: 18rem;
+  background: var(--pg-surface);
+  border: 0.0625rem solid var(--pg-border);
+  overflow: hidden;
+}
+
+.pin {
+  position: absolute;
+  inset-inline-start: calc(var(--x, 50%) - 0.875rem);
+  inset-block-start: calc(var(--y, 50%) - 0.875rem);
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: 0.125rem solid #fff;
+  border-radius: 50%;
+  background: var(--pg-primary);
+  box-shadow: var(--pg-shadow-sm);
+  anchor-name: --pin;
+}
+
+.tooltip {
+  inline-size: 11rem;
+}
+
+.tooltip::before {
+  content: "";
+  position: absolute;
+  inset-block: auto -0.3125rem;
+  inset-inline: 0.5rem auto;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  background: #334155;
+  rotate: 45deg;
+}
+
+.tooltip-body {
+  position: relative;
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.375rem;
+  background: #334155;
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.tooltip-body strong {
+  display: block;
+}
+
+.tooltip-body::after {
+  content: "Sitting " var(--side, "where it was placed");
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}

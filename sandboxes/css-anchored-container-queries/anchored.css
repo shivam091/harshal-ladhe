@@ -1,0 +1,64 @@
+.tooltip {
+  position: absolute;
+  position-anchor: --pin;
+  position-area: top span-right;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  margin-block: 0.75rem;
+  container-type: anchored;
+}
+
+@container anchored(fallback: none) {
+  .tooltip-body {
+    --fallback: "none";
+    --side: "above, extending right";
+  }
+}
+
+@container anchored(fallback: flip-block) {
+  .tooltip::before {
+    inset-block: -0.3125rem auto;
+  }
+
+  .tooltip::before,
+  .tooltip-body {
+    background: #0e7490;
+  }
+
+  .tooltip-body {
+    --fallback: "flip-block";
+    --side: "below, extending right";
+  }
+}
+
+@container anchored(fallback: flip-inline) {
+  .tooltip::before {
+    inset-inline: auto 0.5rem;
+  }
+
+  .tooltip::before,
+  .tooltip-body {
+    background: #a21caf;
+  }
+
+  .tooltip-body {
+    --fallback: "flip-inline";
+    --side: "above, extending left";
+  }
+}
+
+@container anchored(fallback: flip-block flip-inline) {
+  .tooltip::before {
+    inset-block: -0.3125rem auto;
+    inset-inline: auto 0.5rem;
+  }
+
+  .tooltip::before,
+  .tooltip-body {
+    background: #6d28d9;
+  }
+
+  .tooltip-body {
+    --fallback: "flip-block flip-inline";
+    --side: "below, extending left";
+  }
+}
