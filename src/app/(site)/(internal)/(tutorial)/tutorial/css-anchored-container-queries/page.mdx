@@ -1,0 +1,352 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("css-anchored-container-queries");
+
+## Introduction
+
+[Anchor positioning](/post/css/css-anchor-positioning-guide) keeps a tooltip on screen with very little CSS. Give it a
+preferred position and a list of fallbacks, and the browser flips it below its trigger when there's no room above:
+
+<CodeBlock language="css">
+{`
+  .tooltip {
+    position: absolute;
+    position-anchor: --trigger;
+    position-area: top;
+    position-try-fallbacks: flip-block;
+  }
+`}
+</CodeBlock>
+
+The box moves, but nothing else knows it moved. The little arrow that pointed down at the trigger still points down,
+now away from it. Until recently the only fixes were to drop the arrow, or to measure the tooltip's position in
+JavaScript and set a class.
+
+**Anchored container queries** close that gap. An anchor-positioned element can become a query container, and
+`@container anchored()` asks which of its fallbacks the browser applied:
+
+<CodeBlock language="css">
+{`
+  .tooltip {
+    container-type: anchored;
+  }
+
+  @container anchored(fallback: flip-block) {
+    .tooltip::before {
+      /* the tooltip is below its trigger, so move the arrow to the top edge */
+    }
+  }
+`}
+</CodeBlock>
+
+They're defined in CSS Anchor Positioning Module Level 2 and supported in Chrome and Edge 143 and later.
+
+<RainbowDivider />
+
+## How Anchored Queries Work
+
+There are two parts, and they mirror the size container queries you may already use:
+
+| Part | Where | Does |
+| --- | --- | --- |
+| `container-type: anchored` | The anchor-positioned element | Makes it a query container for its own anchoring |
+| `@container anchored(fallback: …)` | Any stylesheet | Styles that element's descendants and pseudo-elements when the condition matches |
+
+The anchored element has to be the container, because it's the element whose fallback is being asked about. As with
+every container query, the container never styles itself: a rule inside the query that targets `.tooltip` directly
+won't match. Its children and its own `::before` and `::after` are fair game, so the usual pattern is a wrapper element
+for the positioning and a child for the visible box.
+
+`anchored` combines with the other container types, so one element can answer both questions:
+
+<CodeBlock language="css">
+{`
+  .tooltip {
+    container-type: anchored inline-size;
+  }
+`}
+</CodeBlock>
+
+The specification also gives `anchored` containers **style containment**. That rules out a layout cycle where a
+counter inside the tooltip could change the page, move the anchor and pick a different fallback. In practice it
+means counters and quotes inside the tooltip are scoped to it.
+
+<RainbowDivider />
+
+## What `fallback` Can Match
+
+The `fallback` feature compares against the option from `position-try-fallbacks` that's currently applied:
+
+| Query | Matches when |
+| --- | --- |
+| `anchored(fallback: none)` | No fallback is applied; the element is in its base position |
+| `anchored(fallback)` | Any fallback is applied |
+| `anchored(fallback: flip-block)` | That built-in flip is applied (also `flip-inline`, `flip-start`) |
+| `anchored(fallback: flip-block flip-inline)` | That exact combination is applied, in that order |
+| `anchored(fallback: --below)` | The `@position-try --below` rule is applied |
+| `anchored(fallback: bottom)` | A `position-area` fallback covering that physical area is applied |
+
+Queries also accept `not`, `and` and `or`, as other container queries do, so `not anchored(fallback: none)` is another
+way to say "moved from where I put it".
+
+Two rules catch people out. First, the order of flips matters: `flip-block flip-inline` and `flip-inline flip-block`
+are different options, so the query has to match the order in `position-try-fallbacks`. Second, an option that
+combines a named rule with a flip, such as `--below flip-inline`, only matches a query that names both. Querying
+`--below` alone won't find it.
+
+<RainbowDivider />
+
+## Building a Tooltip Whose Arrow Follows It
+
+Here's a complete tooltip with four possible positions. Its base position is above the trigger, extending right, and
+the fallbacks flip it below, flip it to extend left, or both:
+
+<CodeBlock language="html">
+{`
+  <button class="pin" aria-describedby="tip">Pin</button>
+  <div class="tooltip" id="tip" role="tooltip">
+    <div class="tooltip-body">Saved to drafts</div>
+  </div>
+`}
+</CodeBlock>
+
+<CodeBlock language="css">
+{`
+  .pin {
+    anchor-name: --pin;
+  }
+
+  .tooltip {
+    position: absolute;
+    position-anchor: --pin;
+    position-area: top span-right;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    margin-block: 0.75rem;
+    container-type: anchored;
+  }
+
+  /* Default arrow: bottom edge, over the trigger */
+  .tooltip::before {
+    content: "";
+    position: absolute;
+    inset-block: auto -0.3125rem;
+    inset-inline: 0.5rem auto;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    background: #334155; /* same colour as .tooltip-body */
+    rotate: 45deg;
+  }
+
+  @container anchored(fallback: flip-block) {
+    .tooltip::before {
+      inset-block: -0.3125rem auto;
+    }
+  }
+
+  @container anchored(fallback: flip-inline) {
+    .tooltip::before {
+      inset-inline: auto 0.5rem;
+    }
+  }
+
+  @container anchored(fallback: flip-block flip-inline) {
+    .tooltip::before {
+      inset-block: -0.3125rem auto;
+      inset-inline: auto 0.5rem;
+    }
+  }
+`}
+</CodeBlock>
+
+Each query only overrides what changes. Using the `inset-block` and `inset-inline` shorthands resets both ends at once,
+so a value left over from the default rule can't pin the arrow to the wrong edge.
+
+`span-right` matters here. A plain `position-area: top` spans the full width above the anchor, so the tooltip simply
+slides along the top and never needs `flip-inline`. With `top span-right`, the tooltip starts at the anchor and runs
+right, so near the right edge it genuinely overflows and the browser tries the next option.
+
+<Info title="Why not just use classes?">
+  A class set by JavaScript has to be recalculated on scroll, resize and every layout change, and it can lag behind
+  what the browser has already drawn. The anchored query is evaluated during layout, from the same decision that moved the box, so the
+  arrow and the position can never disagree.
+</Info>
+
+<RainbowDivider />
+
+## Named and Position-Area Fallbacks
+
+Fallbacks defined with `@position-try` are queried by name:
+
+<CodeBlock language="css">
+{`
+  .menu {
+    position-area: bottom span-right;
+    position-try-fallbacks: --above;
+    container-type: anchored;
+  }
+
+  @position-try --above {
+    position-area: top span-right;
+  }
+
+  @container anchored(fallback: --above) {
+    .menu-list {
+      flex-direction: column-reverse; /* keep the first item nearest the trigger */
+    }
+  }
+`}
+</CodeBlock>
+
+`position-try-fallbacks` also accepts plain `position-area` values, such as `position-try-fallbacks: right`. A query
+written with an area matches by **physical area**, not by keyword, so `anchored(fallback: bottom)` matches a
+`block-end` fallback in a horizontal writing mode. An area query that names only one axis treats the other as `any`:
+`anchored(fallback: right)` matches a `bottom right` fallback, and you can write `any` explicitly, as in
+`anchored(fallback: bottom any)`.
+
+<RainbowDivider />
+
+## Reacting to Any Fallback
+
+Sometimes the exact option doesn't matter, only whether the element has moved at all. The bare `fallback` feature
+matches whenever any option is applied, which keeps the rule short however many fallbacks the list grows to:
+
+<CodeBlock language="css">
+{`
+  /* Hint that the panel isn't where it would normally be */
+  @container anchored(fallback) {
+    .panel-body {
+      outline: 2px dashed currentcolor;
+    }
+  }
+
+  /* The same idea, written from the other side */
+  @container not anchored(fallback: none) {
+    .panel-body {
+      outline-offset: 2px;
+    }
+  }
+`}
+</CodeBlock>
+
+Both forms read well in different situations. `anchored(fallback)` suits a rule about having moved, and
+`anchored(fallback: none)` suits a rule about the base position, such as an arrow that only makes sense there. Pair the
+second with `not` when you want everything except the base case.
+
+<RainbowDivider />
+
+## Beyond Arrows
+
+The arrow is the obvious use, but anything that depends on direction can follow the fallback:
+
+- **Entry animations.** Set `transform-origin` towards the anchor so a tooltip grows out of its trigger from whichever
+  side it landed on.
+- **Shadows.** Cast the shadow away from the trigger, not always downwards.
+- **Rounded corners.** Square off the corner nearest the anchor, as chat bubbles do.
+- **Menu order.** Reverse a menu that flips above its button, so the first item stays closest to the pointer.
+- **Copy.** Swap a "↑ See above" hint for "↓ See below" with generated content.
+
+<RainbowDivider />
+
+## Try It Live
+
+The playground's tooltip uses the four-position setup from above, with the rules in `anchored.css`, which opens first
+in the editor. Use the sliders to move the pin to the top edge, the right edge and the top-right corner: each fallback
+moves the arrow and changes the colour, and the tooltip prints where it's sitting from a custom property set inside
+the query. Untick `container-type: anchored` to see the same layout without the queries, with the arrow left
+behind on the bottom edge.
+
+<Sandbox slug="css-anchored-container-queries" defaultLayout="vertical" />
+
+<RainbowDivider />
+
+## Browser Support and Fallbacks
+
+Anchored container queries are in Chrome and Edge 143 and later, released in December 2025. Firefox and Safari don't
+support them yet, so they aren't Baseline, even though anchor positioning itself is.
+
+Detect them with `@supports`, which recognises the `anchored` container type:
+
+<CodeBlock language="css">
+{`
+  /* Without anchored queries, a fixed arrow would point the wrong way after a flip */
+  .tooltip::before {
+    display: none;
+  }
+
+  @supports (container-type: anchored) {
+    .tooltip::before {
+      display: block;
+    }
+  }
+`}
+</CodeBlock>
+
+Hiding the arrow is the simplest fallback, since a tooltip without an arrow still works and one with a misleading
+arrow doesn't. The same check works from JavaScript with `CSS.supports("container-type", "anchored")`.
+
+<RainbowDivider />
+
+## Common Pitfalls
+
+### 1. Styling the Container Itself
+
+A rule for `.tooltip` inside `@container anchored()` never matches, because an element isn't its own container. Put
+the colour, border and padding on a child, and use the container's pseudo-elements for arrows.
+
+### 2. Forgetting `container-type`
+
+Without `container-type: anchored`, no anchored query matches at all, not even `fallback: none`. The element still
+flips, which makes the missing declaration easy to overlook.
+
+### 3. Writing Flips in a Different Order
+
+`anchored(fallback: flip-inline flip-block)` doesn't match a `flip-block flip-inline` fallback. Copy the option
+exactly as it appears in `position-try-fallbacks`.
+
+### 4. A Fallback That Never Applies
+
+If a query never matches, check that the fallback can actually be chosen. A `position-area: top` tooltip spans the
+whole row, so it never overflows sideways and never uses `flip-inline`. The playground uses `top span-right` for that
+reason.
+
+<RainbowDivider />
+
+## Where Should You Use This?
+
+- Tooltips, hover cards and popovers with an arrow or pointer
+- Dropdown menus that open upwards near the bottom of the viewport
+- Entry animations whose origin should match the side the element appeared on
+- Any anchored element whose decoration hints at the direction of its anchor
+
+**Reach for something else** when the element has no fallbacks, when the styling depends on available space rather
+than position (a size container query), or when you need the same effect in Firefox and Safari today.
+
+<RainbowDivider />
+
+## Frequently Asked Questions
+
+<Details summary="Does this work with popovers?">
+  Yes. A popover with `position-try-fallbacks` and `container-type: anchored` is queried the same way, including one
+  placed by the implicit anchor that `popovertarget` or
+  [`interestfor`](/tutorial/html-interest-invokers) gives it.
+</Details>
+
+<Details summary="Can I query the side without using fallbacks?">
+  No. The `fallback` feature only reports which `position-try-fallbacks` option is applied. If an element is always in
+  the same position, you already know its side and can style it directly.
+</Details>
+
+<Details summary="Is anchored the same as scroll-state container queries?">
+  They're siblings. Both extend `container-type` with a non-size keyword and add a function to `@container`:
+  `scroll-state()` asks about scrolling and snapping, `anchored()` about anchor fallbacks. One container can use both.
+</Details>
+
+<RainbowDivider />
+
+## Key Takeaway
+
+Anchored container queries let an anchor-positioned element tell its contents which fallback the browser chose.
+Set `container-type: anchored` on the positioned element, then use `@container anchored(fallback: …)` to restyle its
+children and pseudo-elements for `none`, a flip, a named `@position-try` rule or a `position-area`. Match combined
+flips in the same order, keep visible styling off the container itself, and detect support with
+`@supports (container-type: anchored)`, since only Chrome and Edge 143 and later support them today.
