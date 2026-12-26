@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anchored Container Queries Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>A Tooltip That Knows Where It Landed</h1>
+        <p>The tooltip is anchored to the pin with <code>position-area: top span-right</code> and falls back to <code>flip-block</code>, <code>flip-inline</code> or both when it runs out of room. Because it has <code>container-type: anchored</code>, the rules in <code>anchored.css</code> can ask which fallback was chosen and move the arrow and change the colour to match. Move the pin to the top edge, the right edge and the top-right corner to see each one.</p>
+      </header>
+
+      <p class="tip" id="support-tip" hidden>Your browser doesn't support anchored container queries, so the arrow stays on the bottom-left edge, even when the tooltip has moved. They're supported in Chrome and Edge 143 and later; Firefox and Safari don't support them yet.</p>
+
+      <section class="demo-area" aria-label="Pin with an anchored tooltip">
+        <div class="stage" id="stage">
+          <button type="button" class="pin" id="pin" aria-describedby="tooltip" aria-label="Pin"></button>
+          <div class="tooltip" id="tooltip" role="tooltip">
+            <div class="tooltip-body"><strong>Saved to drafts</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <fieldset class="control-group">
+        <legend>Pin position</legend>
+        <div class="fields-grid">
+          <div class="field">
+            <label for="x-slider">Across</label>
+            <div class="range-row">
+              <span class="range-edge">0%</span>
+              <div class="range-track">
+                <input type="range" id="x-slider" min="5" max="95" value="50">
+                <output class="range-bubble" id="x-value" for="x-slider">50%</output>
+              </div>
+              <span class="range-edge">100%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="y-slider">Down</label>
+            <div class="range-row">
+              <span class="range-edge">0%</span>
+              <div class="range-track">
+                <input type="range" id="y-slider" min="5" max="95" value="60">
+                <output class="range-bubble" id="y-value" for="y-slider">60%</output>
+              </div>
+              <span class="range-edge">100%</span>
+            </div>
+          </div>
+        </div>
+        <label class="checkbox-field"><input type="checkbox" id="queries" checked> Use <code>container-type: anchored</code></label>
+      </fieldset>
+
+      <output class="readout" id="readout" aria-live="polite"></output>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
