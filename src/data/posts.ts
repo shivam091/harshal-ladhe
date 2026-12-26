@@ -939,6 +939,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Predictions are easy to get wrong, so this post took far more checking than writing: browser release notes, the Interop 2026 announcement, preview builds and MDN's compatibility data, so that every prediction rests on something already shipping or in testing rather than a vendor promise. I'll revisit the list as 2027 unfolds, and I hope the tracking links help you keep score too. 🔭",
     changelog: [
+      { date: "2026-12-26", change: "Added anchored container queries to Further Away, with a cross-reference to tutorial 'CSS Anchored Container Queries: Flip Tooltip Arrows with `@container anchored()`'" },
       { date: "2026-12-24", change: "Added interest invokers to Further Away, with a cross-reference to tutorial 'Interest Invokers in HTML: Hover Cards and Tooltips with `interestfor`'" },
       { date: "2026-12-22", change: "Added gap decorations to the features further away, with a cross-reference to tutorial 'CSS Gap Decorations: Divider Lines for Grid and Flexbox with `rule`'" },
       { date: "2026-12-22", change: "Added CSS mixins to Further Away, with a cross-reference to tutorial 'Native CSS Mixins with `@mixin` and `@apply`: An Early Look'" },
@@ -1163,6 +1164,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Most of the effort went into the parts you can touch: a playground where the anchor drags with the pointer or the arrow keys, a read-out that reports where the tooltip actually landed after a fallback ran, and a notice for browsers without support, plus a diagram of the nine position-area regions that I redrew until the span rule read at a glance. The support table was checked property by property against the browsers rather than assumed. I hope dragging that tooltip into a corner makes fallbacks click faster than the spec's wording ever could. 📍",
     changelog: [
+      { date: "2026-12-26", change: "Added cross-reference to tutorial 'CSS Anchored Container Queries: Flip Tooltip Arrows with `@container anchored()`'" },
       { date: "2026-12-24", change: "Added implicit anchors for popovers shown by an invoker, with a cross-reference to tutorial 'Interest Invokers in HTML: Hover Cards and Tooltips with `interestfor`'" },
       { date: "2026-12-24", change: "Added cross-reference to tutorial 'Invoker Commands in HTML: Control Dialogs and Popovers with `commandfor`'" },
       { date: "2026-12-21", change: "Initial publication" }

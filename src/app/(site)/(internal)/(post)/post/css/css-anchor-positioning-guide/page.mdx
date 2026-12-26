@@ -177,6 +177,10 @@ The browser tries each fallback in order and uses the first that fits, or keeps 
 rather it pick the option with the most room, `position-try-order: most-height` (or `most-width`, `most-block-size`,
 `most-inline-size`) reorders the candidates for you.
 
+Once an element can flip, anything that points at the anchor, such as a tooltip's arrow, needs to flip with it. In
+Chrome and Edge 143 and later, [anchored container queries](/tutorial/css-anchored-container-queries) let
+`@container anchored(fallback: flip-block)` restyle the element's contents for whichever fallback was applied.
+
 <RainbowDivider />
 
 ## Try It Yourself
