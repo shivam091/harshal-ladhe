@@ -1498,5 +1498,9 @@ export const tagMeta: Record<string, TagMeta> = {
   "interest-invokers": {
     title: "Interest Invokers in HTML",
     description: "The HTML `interestfor` attribute, which shows a popover or fires `interest` events when a user hovers, focuses or long-presses a button or link."
+  },
+  "anchored-container-queries": {
+    title: "Anchored Container Queries",
+    description: "Styling an anchor-positioned element's contents by the fallback it landed in, with `container-type: anchored` and `@container anchored()`."
   }
 };
