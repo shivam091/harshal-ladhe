@@ -1,0 +1,289 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("css-nested-view-transition-groups");
+
+## Introduction
+
+View transitions are one of the nicest additions to CSS in years. Call `document.startViewTransition()`, give a few
+elements a `view-transition-name`, and the browser morphs them from their old positions to their new ones. Then you
+try it on a carousel, a scrolling list or a card with rounded corners, and something odd happens: for the length of
+the transition, the moving items ignore the container that clips them. They slide straight out of the carousel window
+or over the card's corners, then snap back inside once the animation ends.
+
+That isn't a bug in your CSS. It's how view transitions have always been built: every named element becomes a
+sibling in one flat tree of pseudo-elements, so no snapshot can clip another. **Nested view transition groups**
+change that. One new property, `view-transition-group`, lets a container keep its named descendants inside its own
+group during the transition:
+
+<CodeBlock language="css">
+{`
+  .carousel {
+    view-transition-name: carousel;
+    view-transition-group: contain;
+    overflow: clip;
+  }
+
+  ::view-transition-group-children(carousel) {
+    overflow: clip;
+  }
+`}
+</CodeBlock>
+
+The cards now stay inside the carousel while they move. Nested groups are defined in CSS View Transitions Module
+Level 2 and are supported in Chrome and Edge 140 and later.
+
+<RainbowDivider />
+
+## How View Transitions Build Their Pseudo-Tree
+
+When a view transition starts, the browser takes a snapshot of each element with a `view-transition-name`, then
+renders those snapshots in a tree of pseudo-elements on top of the page. For a carousel with two named cards, the
+tree looks like this by default:
+
+<CodeBlock language="text">
+{`
+  ::view-transition
+  ├─ ::view-transition-group(root)
+  ├─ ::view-transition-group(carousel)
+  │  └─ ::view-transition-image-pair(carousel)
+  ├─ ::view-transition-group(card-1)
+  │  └─ ::view-transition-image-pair(card-1)
+  └─ ::view-transition-group(card-2)
+     └─ ::view-transition-image-pair(card-2)
+`}
+</CodeBlock>
+
+Each group animates its snapshot's size and position, and each image pair cross-fades the old and new snapshots.
+Every group is a direct child of `::view-transition`, whatever the DOM looked like. The cards were inside the
+carousel in the document, but in the pseudo-tree they're its siblings, painted on top of it.
+
+### What a Flat Tree Breaks
+
+Some CSS effects only work through the parent-child relationship, so they're lost while the tree is flat:
+
+| Effect | Why it breaks |
+| --- | --- |
+| `overflow`, `clip-path`, `border-radius` | Clipping applies to an element's children, and siblings can't clip each other |
+| `opacity`, `mask-image`, `filter` | They apply to a parent and everything inside it as one image, not to separate siblings |
+| 3D transforms and `perspective` | A child can only share its parent's 3D space if it's a child in the tree |
+
+So a card that's clipped out of sight before and after the transition still flies across the page in between, and a
+parent rotating in 3D leaves its content flat behind it.
+
+<RainbowDivider />
+
+## Nesting Groups with `view-transition-group`
+
+`view-transition-group` decides which group a named element's own group goes inside. It accepts four values:
+
+| Value | On | Effect |
+| --- | --- | --- |
+| `normal` | Any named element | Nests inside the nearest ancestor group whose value isn't `normal`, otherwise stays at the top level (the default) |
+| `contain` | The parent | Collects every named descendant set to `normal` |
+| `nearest` | The child | Nests inside the nearest ancestor that has a group, whatever its value |
+| A name, such as `carousel` | The child | Nests inside the ancestor whose `view-transition-name` is that name |
+
+The property only does something on an element that also has a `view-transition-name`. It isn't inherited, and if it
+changes it switches discretely rather than animating.
+
+With `contain` on the carousel, the tree gains a level:
+
+<CodeBlock language="text">
+{`
+  ::view-transition
+  ├─ ::view-transition-group(root)
+  └─ ::view-transition-group(carousel)
+     ├─ ::view-transition-group-children(carousel)
+     │  ├─ ::view-transition-group(card-1)
+     │  └─ ::view-transition-group(card-2)
+     └─ ::view-transition-image-pair(carousel)
+`}
+</CodeBlock>
+
+The new **`::view-transition-group-children()`** pseudo-element holds the nested groups. It's only generated when
+something is nested, it's sized to the parent's border box, and it takes the same border shape, so a rounded parent
+gives it the same rounded corners. It also moves and resizes along with its group, so the nested cards follow the
+carousel if the carousel itself is animating.
+
+<RainbowDivider />
+
+## Clipping with `::view-transition-group-children`
+
+Nesting alone doesn't clip anything. A nested card still overflows its parent's group unless you ask for clipping on
+the children pseudo-element:
+
+<CodeBlock language="css">
+{`
+  ::view-transition-group-children(carousel) {
+    overflow: clip;
+  }
+`}
+</CodeBlock>
+
+Because the pseudo-element copies the parent's border shape, `overflow: clip` also follows `border-radius`, so the
+cards are clipped by the rounded corners too. Testing in Chrome shows the difference clearly: with `contain` but no
+overflow rule, a card slides out of the window exactly as it would in a flat tree; add the rule and it stays inside.
+
+### Opting a Child Out
+
+Sometimes one child should escape on purpose, such as a card that grows into a full-screen detail view. Give it a
+`view-transition-group` value that doesn't name any of its ancestors, and its group stays at the top level even
+inside a `contain` parent. The Chrome team's own demo uses `none` for this:
+
+<CodeBlock language="css">
+{`
+  .card {
+    view-transition-name: match-element;
+    view-transition-class: card;
+  }
+
+  #selected-card {
+    view-transition-name: selected-card;
+    view-transition-group: none; /* not nested, not clipped */
+  }
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Choosing Between `contain`, `nearest` and a Name
+
+All three produce the same tree in simple cases. They differ in who has to know about the nesting:
+
+- **`contain` on the parent** is usually the easiest. The children don't need to change, and it catches named
+  descendants at any depth, including grandchildren inside unnamed wrappers.
+- **`nearest` on the children** suits reusable components that should always sit inside whatever named container
+  they're placed in, without that container opting in.
+- **A name** pins a child to one particular ancestor, skipping any named groups in between. It must be an ancestor:
+  naming a sibling's group doesn't nest anything, and the child stays at the top level.
+
+Because `view-transition-class` still works on nested groups, a single `::view-transition-group(.card)` rule can set
+the timing for every card wherever it ends up in the tree.
+
+### 3D Effects Need the Children Too
+
+For clipping, one overflow rule is enough. For a parent that rotates in 3D during the transition, you have to animate
+the children pseudo-element alongside the parent's old and new images, so the nested groups turn with it:
+
+<CodeBlock language="css">
+{`
+  ::view-transition-old(card) { animation-name: rotate-out; }
+  ::view-transition-new(card) { animation-name: rotate-in; }
+
+  ::view-transition-group-children(card) {
+    animation: rotate-in 0.6s ease;
+    backface-visibility: hidden;
+  }
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Try It Live
+
+The rounded window below clips a strip of six cards, and Previous and Next slide the strip with a view transition.
+The rules are in `transitions.css`, which opens first in the editor. Choose flat groups to watch the cards escape the
+window, then `contain` or `nearest` to keep them inside it, and untick the overflow option to see that nesting alone
+doesn't clip. The speed slider slows the cards down, and the readout shows the computed values. Wrapping round from
+the last position to the first is the longest move, and the easiest one to watch.
+
+<Sandbox slug="css-nested-view-transition-groups" defaultLayout="vertical" />
+
+<RainbowDivider />
+
+## Browser Support and Fallbacks
+
+Nested view transition groups shipped in Chrome and Edge 140 in September 2025. Firefox and Safari support view
+transitions themselves, but not nesting, so this isn't Baseline.
+
+Without support, `view-transition-group` is ignored and you get the flat tree: the transition still runs, but
+clipped children escape their container while it does. If that looks worse than no animation for those children, drop
+their names where nesting isn't available, so they move as part of the parent's snapshot instead:
+
+<CodeBlock language="css">
+{`
+  @supports not (view-transition-group: contain) {
+    .carousel .card {
+      view-transition-name: none;
+    }
+  }
+`}
+</CodeBlock>
+
+From JavaScript, `CSS.supports("view-transition-group", "contain")` gives the same answer.
+
+<Info title="A simpler option for clipping">
+  Chrome and Edge also support element-scoped view transitions, started with `element.startViewTransition()` on a
+  container instead of the document. The whole transition then renders inside that element and is clipped by it,
+  which covers the clipping case without any nesting.
+</Info>
+
+<RainbowDivider />
+
+## Common Pitfalls
+
+### 1. Expecting `contain` to Clip
+
+`contain` only moves the groups. Nothing is clipped until `::view-transition-group-children()` gets an `overflow`,
+`clip-path` or similar rule.
+
+### 2. Forgetting the Name
+
+`view-transition-group` does nothing on an element without a `view-transition-name`. The parent needs a name to
+generate a group for the others to nest in.
+
+### 3. Setting Custom Properties on the Container
+
+The view transition pseudo-elements hang off the root element, so they inherit custom properties from `:root`, not
+from the container. A `--duration` set on `.carousel` won't reach `::view-transition-group(.card)`.
+
+### 4. Naming Something That Isn't an Ancestor
+
+A name in `view-transition-group` is only matched against the element's ancestors. A typo, or a sibling's name, quietly
+leaves the group at the top level.
+
+<RainbowDivider />
+
+## Where Should You Use This?
+
+- Carousels, scrollers and tabs whose items move within a clipped window
+- Cards and dialogs with rounded corners whose content animates inside them
+- Parents that fade, blur or mask during a transition and should take their content with them
+- 3D flips and rotations where the content must turn with its container
+
+**Reach for something else** when a whole component transitions on its own, where an element-scoped view transition
+is simpler, or when the moving items aren't clipped by anything, where the flat tree already looks right.
+
+<RainbowDivider />
+
+## Frequently Asked Questions
+
+<Details summary="Can groups be nested more than one level deep?">
+  Yes. A nested group can itself use `contain` or be targeted by name, and each level gets its own
+  `::view-transition-group-children()` pseudo-element.
+</Details>
+
+<Details summary="Does nesting change how the groups animate?">
+  No. Each group still animates its own size and position from old to new. Nesting only changes what each group is
+  painted inside, so clipping and other effects from the parent apply to it.
+</Details>
+
+<Details summary="Do I still need overflow: clip on the real container?">
+  Yes, for the page outside the transition. The rule on `::view-transition-group-children()` only applies while the
+  transition runs; the container's own `overflow` handles the rest of the time.
+</Details>
+
+<Details summary="How do I select every children pseudo-element at once?">
+  Use the universal form, `::view-transition-group-children(*)`, as with the other view transition pseudo-elements.
+  The sandbox uses it to switch off every animation for people who prefer reduced motion.
+</Details>
+
+<RainbowDivider />
+
+## Key Takeaway
+
+View transitions normally flatten every named element into sibling groups, which is why clipped content escapes its
+container mid-transition. `view-transition-group` keeps some of the DOM's shape: `contain` on a parent, or `nearest`
+or a name on a child, nests groups inside a new `::view-transition-group-children()` pseudo-element, and
+`overflow: clip` on that pseudo-element restores the clipping. It's in Chrome and Edge 140, so treat it as an
+enhancement and detect it with `@supports (view-transition-group: contain)`.
