@@ -1502,5 +1502,9 @@ export const tagMeta: Record<string, TagMeta> = {
   "anchored-container-queries": {
     title: "Anchored Container Queries",
     description: "Styling an anchor-positioned element's contents by the fallback it landed in, with `container-type: anchored` and `@container anchored()`."
+  },
+  "view-transition-group": {
+    title: "Nested View Transition Groups (`view-transition-group`)",
+    description: "Nesting view transition groups with `view-transition-group` and `::view-transition-group-children()`, so clipping, opacity and 3D effects survive a transition."
   }
 };
