@@ -191,6 +191,9 @@ The **Needs** column is the part to remember: anything involving height only wor
 container, because an `inline-size` container doesn't measure its height at all. A `height` query against an
 `inline-size` container never matches.
 
+The `aspect-ratio` feature only tests a container's shape. To set an element's shape, use the property of the same name; see
+[Responsive Images and Video Embeds with CSS `aspect-ratio`](/tutorial/aspect-ratio-fluid-media).
+
 <Info title="em in a container condition isn't the em you expect">
   In a media query, `em` always means the browser's default font size. In a container query condition, relative
   units are resolved against the **container's own** computed values, so `(width >= 30em)` depends on the

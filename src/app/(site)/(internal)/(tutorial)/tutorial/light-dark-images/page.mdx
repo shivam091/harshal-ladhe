@@ -192,6 +192,7 @@ For a logo that changes between schemes, set both files on `background-image` an
 <CodeBlock language="css">
 {`
   .logo {
+    display: block; /* links are inline, which ignores the size and ratio */
     inline-size: 8rem;
     aspect-ratio: 4 / 1;
     background-image: light-dark(url("logo-dark-text.svg"), url("logo-light-text.svg"));
@@ -205,6 +206,9 @@ For a logo that changes between schemes, set both files on `background-image` an
 The `background` shorthand would also accept `light-dark(<image>, <image>)`, but a browser without support then drops
 the entire shorthand, position and size included. With longhands, only `background-image` is lost, so the fallback in
 the support section has just one declaration to replace.
+
+The `aspect-ratio` line gives the empty link its height; see
+[Responsive Images and Video Embeds with CSS `aspect-ratio`](/tutorial/aspect-ratio-fluid-media).
 
 A background image is invisible to assistive technology, so give the element a name if it is the logo itself. On a
 link, the `aria-label` is enough, and adding `role="img"` would strip the link's role:

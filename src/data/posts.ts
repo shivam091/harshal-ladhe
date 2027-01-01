@@ -132,6 +132,7 @@ export const posts: Post[] = [
     pinned: true,
     featured: true,
     changelog: [
+      { date: "2027-01-01", change: "Added cross-reference to tutorial 'Responsive Images and Video Embeds with CSS `aspect-ratio`'" },
       { date: "2026-12-22", change: "Added `rule` to the quick reference, with a cross-reference to tutorial 'CSS Gap Decorations: Divider Lines for Grid and Flexbox with `rule`'" },
       { date: "2026-10-31", change: "Added cross-reference to tutorial 'Colouring a CSS `text-overflow` Ellipsis Separately from Its Text'" },
       { date: "2026-10-18", change: "Added cross-reference to post 'CSS Container Queries Deep Dive: Named Containers, `cqi` Units, and Style Queries'" },
@@ -424,6 +425,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 4 },
     signoff: "Four observer APIs, a custom Pub/Sub implementation, and a sandbox that lets you mutate, scroll, and resize your way through all three DOM observers live — getting the IntersectionObserver strike-zone math right for the scrollspy pattern took more whiteboarding than I expected. Thanks for reading all the way to the FAQ section; go replace a scroll listener with something that only runs when it actually needs to. 👀",
     changelog: [
+      { date: "2027-01-01", change: "Added cross-reference to tutorial 'Responsive Images and Video Embeds with CSS `aspect-ratio`'" },
       { date: "2026-12-08", change: "Added cross-reference to post 'CSS Scroll-Driven Animations with `animation-timeline`'" },
       { date: "2026-11-12", change: "Added cross-reference to post 'What's New in ES2027: Temporal, using and More'" },
       { date: "2026-11-04", change: "Added cross-reference to tutorial 'Native JavaScript Set Methods: union, intersection and difference'" },
@@ -697,6 +699,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "This one is built around four diagrams and a three-tab sandbox: two containment panels that make the size-collapse pitfall impossible to miss, nested boxes where one arrow has to visibly skip past the nearer container, a single box showing cqmin and cqmax borrowing their values from cqi and cqb, and two identical cards that only a custom property tells apart. The named-container diagram took the most redrawing — an arrow that skips past a box can very easily look like one pointing at the wrong thing. The sandbox's middle tab is the one I'm proudest of: the same @container rule, the same 400px breakpoint, and a single radio button alone decides which box gets measured. Getting every tab's live CSS readout to match what the browser actually applies took more back-and-forth than I'd like to admit. I hope the next time a component looks wrong in a sidebar, you ask which box it's measuring before reaching for another media query. Thanks for containing yourself with me. 📦",
     changelog: [
+      { date: "2027-01-01", change: "Added cross-reference to tutorial 'Responsive Images and Video Embeds with CSS `aspect-ratio`'" },
       { date: "2026-12-07", change: "Added cross-reference to tutorial 'Container Style Queries with `@container style()`'" },
       { date: "2026-11-11", change: "Added cross-reference to post 'Interop 2026 and CSS Snapshot 2026: What They Mean for CSS'" },
       { date: "2026-11-10", change: "Added cross-reference to post 'What's New in CSS in 2026: What You Can Use Now'" },
@@ -768,6 +771,7 @@ export const posts: Post[] = [
     toc: { maxLevel: 3 },
     signoff: "Building this one meant testing every pattern in a real browser, then catching a few that looked right but quietly didn't animate — plus a stagger diagram, a keyed-list diagram, and a toast-and-card playground with an on/off switch so you can feel the difference. I hope it saves you the same trial and error. Part 3 tackles the entrance CSS can't do alone: display: none. 🍞",
     changelog: [
+      { date: "2027-01-01", change: "Added cross-reference to tutorial 'Responsive Images and Video Embeds with CSS `aspect-ratio`'" },
       { date: "2026-11-06", change: "Initial publication" }
     ]
   },

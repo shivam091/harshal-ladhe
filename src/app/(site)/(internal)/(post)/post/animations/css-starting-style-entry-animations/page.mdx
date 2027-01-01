@@ -373,6 +373,8 @@ A lazy-loaded `<img>` is a trap worth knowing about (it's the "class added to a 
 
 Here the image has two genuine states, hidden and loaded, so no starting style is needed. If you'd rather insert the `<img>` into the DOM only once it has finished loading, that insertion *is* a first style computation and the standard `@starting-style` recipe applies again.
 
+Either way, reserve the image's space first, so the page doesn't jump when it loads. [Responsive Images and Video Embeds with CSS `aspect-ratio`](/tutorial/aspect-ratio-fluid-media) shows how.
+
 <RainbowDivider />
 
 ## Search Results & Reordering Lists

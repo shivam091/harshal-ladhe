@@ -140,6 +140,7 @@ export const tutorials: Tutorial[] = [
       caption: "Values bounded by min(), max() and clamp(), with no media queries needed."
     },
     changelog: [
+      { date: "2027-01-01", change: "Added cross-reference to tutorial 'Responsive Images and Video Embeds with CSS `aspect-ratio`'" },
       { date: "2026-11-02", change: "Added Frequently Asked Questions section" },
       { date: "2026-11-01", change: "Added cross-reference to tutorial 'CSS Custom Functions with `@function`: Reusable Logic Without Sass'" },
       { date: "2026-09-10", change: "Initial publication." }
@@ -292,6 +293,7 @@ export const tutorials: Tutorial[] = [
       caption: "A page before and after a modern reset smooths out browser defaults."
     },
     changelog: [
+      { date: "2027-01-01", change: "Added cross-reference to tutorial 'Responsive Images and Video Embeds with CSS `aspect-ratio`'" },
       { date: "2026-12-25", change: "Added cross-reference to tutorial 'The CSS `stretch` Keyword: Fill Available Space Without `width: 100%`'" },
       { date: "2026-12-21", change: "Added cross-reference to tutorial 'CSS `revert-rule`: Roll Back One Rule, Not the Whole Layer'" },
       { date: "2026-11-02", change: "Added cross-reference to tutorial 'Animating `height: auto` in CSS with `interpolate-size`'" },
@@ -1009,6 +1011,7 @@ export const tutorials: Tutorial[] = [
       caption: "One light-dark() declaration swaps a daytime scene for a night-time one, with masks and a fallback alongside."
     },
     changelog: [
+      { date: "2027-01-01", change: "Added the missing `display: block` to the logo example, with a cross-reference to tutorial 'Responsive Images and Video Embeds with CSS `aspect-ratio`'" },
       { date: "2026-12-20", change: "Initial publication." }
     ]
   },
@@ -1123,6 +1126,7 @@ export const tutorials: Tutorial[] = [
       caption: "Two bars with the same margins, padding and border: width: 100% overflows its container, width: stretch fits exactly."
     },
     changelog: [
+      { date: "2027-01-01", change: "Added cross-reference to tutorial 'Responsive Images and Video Embeds with CSS `aspect-ratio`'" },
       { date: "2026-12-25", change: "Initial publication." }
     ]
   },
