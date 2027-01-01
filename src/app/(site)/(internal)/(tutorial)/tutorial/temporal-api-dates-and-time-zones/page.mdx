@@ -218,6 +218,10 @@ twice. Turning a wall-clock time into a `ZonedDateTime` has to pick, and the `di
 The default, `"compatible"`, matches what `Date` does and suits most apps. Use `"reject"` when a user is typing the
 time and should be told it doesn't exist.
 
+Cron jobs run into the same gap: one set for 01:30 may be skipped or run twice when the clocks change. The
+[Cron Expression Builder](/goodie/cron-expression-builder#time-zones-and-platforms) explains how crontab, GitHub Actions
+and Kubernetes each choose a time zone.
+
 <RainbowDivider />
 
 ## Converting Between Time Zones
