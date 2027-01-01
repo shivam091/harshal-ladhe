@@ -360,6 +360,26 @@ export const icons = {
       </>
     )
   },
+  // Hour and minute hands inside a clockwise looping arrow — time that comes round again is what a cron schedule is.
+  cron: {
+    viewBox: "0 0 24 24",
+    svgProps: {
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: 2,
+      strokeLinecap: "round" as const,
+      strokeLinejoin: "round" as const
+    },
+    children: (
+      <>
+        <g transform="rotate(180 12 12)">
+          <path d="M21 12 A9 9 0 1 1 12 3 C14.52 3 16.93 4 18.74 5.74 L21 8" />
+          <path d="M21 3 L21 8 L16 8" />
+        </g>
+        <path d="M12 7 L12 12 L15.5 12" />
+      </>
+    )
+  },
   close: {
     viewBox: "0 0 24 24",
     svgProps: {

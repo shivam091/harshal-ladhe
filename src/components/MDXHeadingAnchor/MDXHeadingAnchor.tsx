@@ -5,9 +5,10 @@ import { AnchorLink, HeadingWrapper } from "@/components/MDXHeadingAnchor/MDXHea
 import type { MDXHeadingAnchorProps } from "@/components/MDXHeadingAnchor/MDXHeadingAnchor.types";
 
 // Gives every MDX heading a stable, shareable deep link without authors adding ids by hand.
-export default function MDXHeadingAnchor({ as: Tag, children, ...props }: MDXHeadingAnchorProps): JSX.Element {
+export default function MDXHeadingAnchor({ as: Tag, children, id, ...props }: MDXHeadingAnchorProps): JSX.Element {
   const text = extractText(children);
-  const slug = slugify(text);
+  // An explicit id wins, so hand-written pages can keep a short one that differs from the heading text.
+  const slug = id ?? slugify(text);
 
   return (
     <>

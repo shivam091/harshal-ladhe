@@ -21,6 +21,7 @@ export const CircleSlashIcon = createIcon("circleSlash");
 export const ClipboardIcon = createIcon("clipboard");
 export const ClipboardCheckIcon = createIcon("clipboardCheck");
 export const ClockIcon = createIcon("clock");
+export const CronIcon = createIcon("cron");
 export const CloseIcon = createIcon("close");
 export const CodeIcon = createIcon("code");
 export const CodeBlockIcon = createIcon("codeBlock");
