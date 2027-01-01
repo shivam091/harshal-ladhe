@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aspect-ratio Playground</title>
+  </head>
+  <body>
+    <main class="playground">
+      <header class="playground-header">
+        <h1>With and without aspect-ratio</h1>
+        <p>Both cards hold the same 4:3 picture. Only the first sets <code>aspect-ratio</code>, in <code>media.css</code>. Change the shape and fit, untick "Image loaded" to see which caption jumps, or add an extra rule that makes the ratio fail.</p>
+      </header>
+
+      <fieldset class="control-group">
+        <legend>aspect-ratio</legend>
+        <div class="segmented-control" role="radiogroup" aria-label="aspect-ratio">
+          <label class="segment"><input type="radio" name="ratio" value="16 / 9" checked><span>16 / 9</span></label>
+          <label class="segment"><input type="radio" name="ratio" value="4 / 3"><span>4 / 3</span></label>
+          <label class="segment"><input type="radio" name="ratio" value="1 / 1"><span>1 / 1</span></label>
+          <label class="segment"><input type="radio" name="ratio" value="9 / 16"><span>9 / 16</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>object-fit</legend>
+        <div class="segmented-control" role="radiogroup" aria-label="object-fit">
+          <label class="segment"><input type="radio" name="fit" value="cover" checked><span>cover</span></label>
+          <label class="segment"><input type="radio" name="fit" value="contain"><span>contain</span></label>
+          <label class="segment"><input type="radio" name="fit" value="fill"><span>fill</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>Extra rule</legend>
+        <div class="segmented-control" role="radiogroup" aria-label="Extra rule on the first image">
+          <label class="segment"><input type="radio" name="rule" value="" checked><span>none</span></label>
+          <label class="segment"><input type="radio" name="rule" value="media--height"><span>height</span></label>
+          <label class="segment"><input type="radio" name="rule" value="media--max-height"><span>max-height</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="control-group">
+        <legend>Layout</legend>
+        <div class="field">
+          <label for="width-slider">Card width</label>
+          <div class="range-row">
+            <span class="range-edge">40%</span>
+            <div class="range-track">
+              <input type="range" id="width-slider" min="40" max="100" value="100">
+              <output class="range-bubble" id="width-value" for="width-slider">100%</output>
+            </div>
+            <span class="range-edge">100%</span>
+          </div>
+        </div>
+        <label class="checkbox-field"><input type="checkbox" id="loaded" checked> Image loaded</label>
+      </fieldset>
+
+      <section class="demo-area" id="demo" aria-label="Two cards compared">
+        <figure class="card">
+          <img class="media media--ratio" id="ratio" alt="Sun over green hills" />
+          <figcaption>With aspect-ratio</figcaption>
+        </figure>
+        <figure class="card">
+          <img class="media" id="plain" alt="Sun over green hills" />
+          <figcaption>Without</figcaption>
+        </figure>
+      </section>
+
+      <output class="readout" id="readout" aria-live="polite"></output>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>

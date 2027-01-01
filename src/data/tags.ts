@@ -1506,5 +1506,21 @@ export const tagMeta: Record<string, TagMeta> = {
   "view-transition-group": {
     title: "Nested View Transition Groups (`view-transition-group`)",
     description: "Nesting view transition groups with `view-transition-group` and `::view-transition-group-children()`, so clipping, opacity and 3D effects survive a transition."
+  },
+  "aspect-ratio": {
+    title: "CSS `aspect-ratio` Property",
+    description: "Keeping images, videos, embeds and boxes in proportion at any width with the CSS `aspect-ratio` property, and fixing ratios that get ignored."
+  },
+  "object-fit": {
+    title: "CSS `object-fit` and `object-position`",
+    description: "Cropping, containing and positioning images and videos inside a fixed shape with `object-fit` and `object-position`, without distortion."
+  },
+  "images": {
+    title: "Images on the Web",
+    description: "Displaying images well on the web: responsive sizing, cropping, lazy loading and reserving space so the page doesn't jump."
+  },
+  "iframes": {
+    title: "Responsive Iframes and Embeds",
+    description: "Embedding videos, maps and other pages with `<iframe>`: fluid sizing, lazy loading and keeping embeds in proportion."
   }
 };

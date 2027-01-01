@@ -18,6 +18,13 @@ export interface SandboxMeta {
 */
 export const sandboxes: SandboxMeta[] = [
   {
+    slug: "aspect-ratio-fluid-media",
+    title: "aspect-ratio Playground",
+    description: "Compare one picture with and without aspect-ratio: switch between 16 / 9, 4 / 3, 1 / 1 and 9 / 16, try object-fit cover, contain and fill, unload the image to see which caption jumps, and add a height or max-height to see the ratio ignored.",
+    template: "vanilla",
+    entry: "/media.css"
+  },
+  {
     slug: "float16array-half-precision",
     title: "Float64 vs Float32 vs Float16 Playground",
     description: "Write your own numbers into Float64Array, Float32Array and Float16Array and compare the stored values, the float16 rounding error and the bytes each array uses, then see any value's 16 bits split into sign, exponent and mantissa with the gap to the next float16.",

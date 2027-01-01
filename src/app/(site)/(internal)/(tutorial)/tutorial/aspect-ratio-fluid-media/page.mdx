@@ -1,0 +1,404 @@
+import { buildTutorialMetadata } from "@/utils/tutorial-metadata";
+
+export const metadata = buildTutorialMetadata("aspect-ratio-fluid-media");
+
+## Introduction
+
+Three media problems turn up on almost every site. An image with no reserved space pushes the page down when it
+loads. An image forced into a fixed height gets stretched. And a video embed refuses to scale, because an `<iframe>`
+has no natural shape for the browser to follow.
+
+The CSS **`aspect-ratio`** property handles all three. You describe the shape, and the browser works out the missing
+dimension. This tutorial starts with the basics, builds a reusable media class, then moves on to grids, animation and
+the cases where a ratio seems to do nothing.
+
+<RainbowDivider />
+
+## The Basics
+
+An aspect ratio is width divided by height. Give an element one dimension and a ratio, and the browser calculates the
+other:
+
+<CodeBlock language="css">
+{`
+  .banner {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* 16 units wide for every 9 units tall */
+  }
+`}
+</CodeBlock>
+
+At 640px wide, the banner is 360px tall. At 320px wide, it's 180px. No media queries are involved, because the height
+always follows the width. It works the other way round too: with `height: 90px` and `width: auto`, the same ratio
+gives a width of 160px.
+
+The property accepts a few forms:
+
+| Value | Meaning |
+| --- | --- |
+| `16 / 9` | Width, then height |
+| `1.5` | A single number, the same as `1.5 / 1` |
+| `auto` | The default: use the natural shape, if there is one |
+| `auto 16 / 9` | Use the natural shape once it's known, and 16:9 until then |
+
+<RainbowDivider />
+
+## A Reusable Media Class
+
+This class covers images, videos and embeds, and it's ready to paste into a project:
+
+<CodeBlock language="css">
+{`
+  .media {
+    display: block;
+    width: 100%;
+    height: auto; /* lets the ratio set the height, even with a height attribute */
+    aspect-ratio: var(--media-ratio, 16 / 9);
+    object-fit: cover; /* crops images and videos instead of stretching them */
+    border: 0; /* removes the default iframe border */
+  }
+`}
+</CodeBlock>
+
+<CodeBlock language="html">
+{`
+  <!-- Uses the default 16 / 9 -->
+  <img class="media" src="harbour.jpg" width="1600" height="1200" alt="Boats in a harbour" loading="lazy">
+
+  <!-- Any other shape, set per element -->
+  <img class="media" style="--media-ratio: 1 / 1" src="portrait.jpg" width="800" height="1200" alt="Asha at her desk">
+
+  <video class="media" src="tour.mp4" width="1280" height="720" controls></video>
+
+  <iframe class="media" src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Studio tour"
+    loading="lazy" allowfullscreen></iframe>
+`}
+</CodeBlock>
+
+Each line has a job:
+
+1. **`display: block`** removes the small gap under inline images, and keeps the reserved shape if the file fails to
+   load.
+2. **`height: auto`** is the line people forget. A `height="1200"` attribute acts like `height: 1200px` in CSS. With
+   both dimensions set, there's nothing left to calculate, so the ratio is ignored.
+3. **`var(--media-ratio, 16 / 9)`** gives every element a sensible default and one simple way to change it.
+4. **`object-fit: cover`** decides what happens when the picture and the box have different shapes.
+
+Some later examples add a second class, such as `.avatar` or `.hero`. Those only adjust `.media`, so use both classes
+together, and keep the extra rules after `.media` in your stylesheet.
+
+<RainbowDivider />
+
+## Cropping with `object-fit`
+
+`aspect-ratio` shapes the **box**. `object-fit` decides how the **picture** sits inside it:
+
+| Value | Result | Good for |
+| --- | --- | --- |
+| `cover` | Fills the box and crops the excess | Photos, thumbnails, avatars |
+| `contain` | Shows everything, with empty space around it | Logos, product shots, diagrams |
+| `fill` | Stretches to fit, and is the default | Rarely what you want |
+
+`cover` crops from the centre, which can cut off a face near the top of a photo. Move the focal point with
+`object-position`:
+
+<CodeBlock language="css">
+{`
+  .avatar {
+    --media-ratio: 1 / 1;
+    object-position: 50% 20%; /* favour the top, where faces usually are */
+    border-radius: 50%;
+  }
+`}
+</CodeBlock>
+
+<CodeBlock language="html">
+{`
+  <img class="media avatar" src="asha.jpg" width="800" height="1200" alt="Asha">
+`}
+</CodeBlock>
+
+Neither property affects what's inside an iframe. The embedded page controls its own content.
+
+<RainbowDivider />
+
+## Try It Live
+
+Both cards hold the same 4:3 picture, and only the first has a ratio. Its styles are in `media.css`, which opens
+first in the editor. Try these in order:
+
+1. Pick a ratio, then switch `object-fit` to `fill` and watch the sun stretch.
+2. Untick "Image loaded". The first card keeps its space, while the second collapses and its caption jumps.
+3. Under "Extra rule", add a `height` or `max-height`. The readout shows that the real shape no longer matches the
+   ratio you chose.
+
+<Sandbox slug="aspect-ratio-fluid-media" defaultLayout="vertical" />
+
+<RainbowDivider />
+
+## Preventing Layout Shift
+
+A ratio needs only a width, so the browser can reserve the space before the file arrives. Nothing below it moves,
+which helps your Cumulative Layout Shift (CLS) score, one of the Core Web Vitals.
+
+**Images and videos** get part of this for free. When both `width` and `height` attributes are present, browsers turn
+them into a default ratio, so keep them in your HTML. If you want the natural shape, all the CSS you need is:
+
+<CodeBlock language="css">
+{`
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+`}
+</CodeBlock>
+
+Many resets include part of this already; see
+[A Modern CSS Reset, Explained Rule by Rule](/tutorial/modern-css-reset).
+
+**Iframes** don't get that default. Always set their ratio in CSS.
+
+**Images of unknown size**, such as user uploads, can use `aspect-ratio: auto 4 / 3`. The 4:3 box holds the space,
+then the image takes its natural shape. If the two differ, the layout still shifts a little, so pick a likely shape.
+
+Lazy loading and reserved space work well together, but leave `loading="lazy"` off your main image. It delays the
+very thing visitors are waiting for.
+To fade lazy images in once they load, see
+[CSS `@starting-style` Entry Animations](/post/animations/css-starting-style-entry-animations#lazy-loaded-content).
+
+<RainbowDivider />
+
+## Beyond Media: Boxes and Grids
+
+The property works on any box. Here is a gallery of square tiles that stay square at every screen size:
+
+<CodeBlock language="css">
+{`
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+  }
+
+  .tile {
+    aspect-ratio: 1;
+  }
+`}
+</CodeBlock>
+
+The column track sets the width, and the ratio sets the height. For more on that track pattern, see
+[Responsive CSS Grid Layouts](/post/css/responsive-css-grid-layouts#auto-fit-vs-auto-fill).
+
+### Loading Placeholders
+
+A skeleton screen only works if the placeholder matches what replaces it. Share one ratio between the two and the
+swap is invisible:
+
+<CodeBlock language="css">
+{`
+  .skeleton,
+  .card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .skeleton {
+    background: #d8dee9;
+  }
+`}
+</CodeBlock>
+
+### When Content Doesn't Fit
+
+On a box with content, the ratio is a **minimum**, not a limit. If the text needs more room, the box grows taller, so
+nothing is cut off. In a grid with plain `1fr` columns this can surprise you: a square tile that grows taller also
+grows wider, and squeezes the columns beside it. The `minmax()` tracks above avoid that, so only the height changes.
+
+To hold the shape whatever the content, make the box scroll:
+
+<CodeBlock language="css">
+{`
+  .tile--strict {
+    aspect-ratio: 1;
+    overflow: auto; /* also switches off the growing behaviour */
+  }
+`}
+</CodeBlock>
+
+`min-height: 0` switches off the growing too, but lets the content spill out. Think twice before doing either to text. Readers who zoom in or use larger fonts need the extra space, so growing is
+usually the better behaviour.
+
+<RainbowDivider />
+
+## Advanced Techniques
+
+### Change Shape by Screen Size
+
+Because the ratio lives in a custom property, a media query only has to change that one value:
+
+<CodeBlock language="css">
+{`
+  .hero {
+    --media-ratio: 4 / 5; /* tall on phones */
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      --media-ratio: 21 / 9; /* cinematic on wide screens */
+    }
+  }
+`}
+</CodeBlock>
+
+Use `class="media hero"`, and don't set `--media-ratio` in a `style` attribute as well. Inline styles win, so the media
+query would have no effect.
+
+`object-fit` crops one file to both shapes. If each shape needs its own crop, use `<picture>` and give every `<source>`
+its own `width` and `height`. The browser takes the default ratio from whichever source it picks:
+
+<CodeBlock language="html">
+{`
+  <picture>
+    <source media="(min-width: 48rem)" srcset="hero-wide.jpg" width="2100" height="900">
+    <img src="hero-tall.jpg" width="800" height="1000" alt="Boats in a harbour at dawn">
+  </picture>
+`}
+</CodeBlock>
+
+With `height: auto` and no `aspect-ratio` of your own, each version then reserves the right space.
+
+### Cap the Height Without Breaking the Shape
+
+A full-width 16:9 video can be taller than a laptop screen. Adding `max-height` shortens the box but leaves its width
+at `100%`, so the shape is lost. Limit the width instead, using the height you want multiplied by the ratio:
+
+<CodeBlock language="css">
+{`
+  .media--capped {
+    width: min(100%, 80vh * 16 / 9); /* never taller than 80vh, always 16:9 */
+    margin-inline: auto;
+  }
+`}
+</CodeBlock>
+
+`min()` does the arithmetic without `calc()`, as explained in
+[`min()`, `max()`, and `clamp()`](/tutorial/min-max-clamp-functions).
+
+### Animate the Ratio
+
+Browsers can animate smoothly from one ratio to another:
+
+<CodeBlock language="css">
+{`
+  .preview {
+    aspect-ratio: 1 / 1;
+  }
+
+  .preview:hover,
+  .preview:focus-within {
+    aspect-ratio: 16 / 9;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .preview {
+      transition: aspect-ratio 0.3s ease;
+    }
+  }
+`}
+</CodeBlock>
+
+Both ends need a real ratio, as a change to or from `auto` jumps. Every frame also recalculates the layout, so keep
+this to small, isolated elements.
+
+### Replace the Padding Hack
+
+Older code fakes a ratio with percentage padding, which is always measured against the width. 56.25% is 9 divided by
+16. You can now delete the wrapper and the arithmetic:
+
+<CodeBlock language="css">
+{`
+  /* Before: needs a wrapper element */
+  .embed {
+    position: relative;
+    padding-top: 56.25%;
+  }
+
+  .embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* After: one rule on the iframe itself */
+  iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+`}
+</CodeBlock>
+
+<RainbowDivider />
+
+## Why Is My `aspect-ratio` Ignored?
+
+The ratio is a preference, so other sizing rules can override it. Work down this list:
+
+| Cause | What you see | Fix |
+| --- | --- | --- |
+| Width and height are both set | No effect at all | Use `height: auto` |
+| `max-height` with `width: 100%` | Too short for its width | Limit the width instead |
+| `min-height` is larger than the ratio's height | Too tall, or wider than its container | Lower or remove `min-height` |
+| A flex row stretches the item | As tall as its neighbours | Add `align-self: flex-start` |
+| Content is taller than the shape | The box grows | Allow it, or add `overflow: auto` |
+| Padding or borders with `content-box` | Slightly the wrong shape | Use `box-sizing: border-box` |
+
+To find the culprit, inspect the element and look at its computed `height`. If a rule or attribute sets it, that's
+your answer.
+
+<RainbowDivider />
+
+## Browser Support
+
+`aspect-ratio` works in Chrome and Edge 88, Firefox 89 and Safari 15. Every major browser has had it since September
+2021, so new code doesn't need a fallback. If you still support something older, keep the padding hack inside
+`@supports not (aspect-ratio: 1)`.
+
+<RainbowDivider />
+
+## Frequently Asked Questions
+
+<Details summary="Do I need aspect-ratio if my image has width and height attributes?">
+  Not if you want its natural shape: the attributes plus `height: auto` are enough. Add `aspect-ratio` when you want a
+  different shape, such as square thumbnails from mixed photos.
+</Details>
+
+<Details summary="Is the property the same as the aspect-ratio media query?">
+  No. The property sets an element's shape, while `@media (aspect-ratio: 16 / 9)` tests the viewport's. Container
+  queries can test an element's ratio too; see the
+  [CSS Container Queries Deep Dive](/post/css/container-queries-deep-dive).
+</Details>
+
+<Details summary="Which ratio should I use?">
+  Use 16:9 for most video, 1:1 for avatars and product grids, 4:3 or 3:2 for photos, and 9:16 for vertical video. The
+  closer the ratio is to the original, the less gets cropped.
+</Details>
+
+<Details summary="How do I check that the layout shift has gone?">
+  Record a page load in your browser's performance tools, or watch `layout-shift` entries with a
+  [`PerformanceObserver`](/post/javascript/mastering-js-observers#performanceobserver-the-pros-choice). A good CLS
+  score is 0.1 or less.
+</Details>
+
+<RainbowDivider />
+
+## Key Takeaway
+
+Set one dimension, leave the other on `auto`, and let `aspect-ratio` fill it in. Add `object-fit: cover` to crop images
+and videos cleanly, and keep the `width` and `height` attributes so space is reserved early. If a ratio seems to do
+nothing, look for a second dimension that's already set.

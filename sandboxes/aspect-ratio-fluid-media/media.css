@@ -1,0 +1,20 @@
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The height now follows the width, whether or not the image has loaded */
+.media--ratio {
+  aspect-ratio: var(--media-ratio, 16 / 9);
+  object-fit: var(--media-fit, cover);
+}
+
+/* Two ways to break it: a second fixed dimension, and a cap on the calculated one */
+.media--height {
+  height: 200px;
+}
+
+.media--max-height {
+  max-height: 100px;
+}

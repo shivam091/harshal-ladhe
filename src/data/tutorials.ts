@@ -1163,6 +1163,25 @@ export const tutorials: Tutorial[] = [
     changelog: [
       { date: "2026-12-29", change: "Initial publication." }
     ]
+  },
+  {
+    slug: "aspect-ratio-fluid-media",
+    title: "Responsive Images and Video Embeds with CSS `aspect-ratio`",
+    excerpt: "Stop stretched images and layout shifts for good.",
+    description: "Learn CSS aspect-ratio from basics to advanced: responsive images, video embeds, object-fit cropping, grid tiles, and fixes for when a ratio is ignored.",
+    category: ["CSS"],
+    tags: ["css", "aspect-ratio", "object-fit", "responsive-design", "images", "iframes", "core-web-vitals", "web-performance"],
+    image: {
+      path: "/assets/img/goodies/tutorials/aspect-ratio-fluid-media/cover.webp",
+      width: 1536,
+      height: 1024,
+      type: "image/webp",
+      alt: "Cover for 'Responsive Images and Video Embeds with CSS aspect-ratio': the .media class beside one landscape kept at 16 / 9, 1 / 1 and 4 / 5, cards comparing object-fit cover, contain and fill, a page that keeps its space while an image loads, and the height: auto fix for an ignored ratio.",
+      caption: "One class, three shapes: aspect-ratio sets the box, and object-fit: cover crops the picture without stretching it."
+    },
+    changelog: [
+      { date: "2027-01-01", change: "Initial publication." }
+    ]
   }
 ];
 
