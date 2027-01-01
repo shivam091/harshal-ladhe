@@ -5,6 +5,7 @@ import type { GoodieMetadataImage } from "@/utils/goodie-metadata";
 import IconCodeBlock from "@/icons/IconCodeBlock";
 import IconBulb from "@/icons/IconBulb";
 import IconCron from "@/icons/IconCron";
+import IconRegex from "@/icons/IconRegex";
 
 // Every goodie is a card linking to a section, so each needs an icon, a blurb, and a route.
 export interface Goodie {
@@ -52,6 +53,24 @@ export const goodies: Goodie[] = [
       height: 1024,
       alt: "A dark-themed cover image for the Cron Expression Builder, showing the expression */15 9-17 * * 1-5 read back as “Every 15 minutes, between 09:00 and 17:59, on Monday through Friday”, above the five schedule fields and the next five runs.",
       caption: "Building a weekday schedule field by field, with a plain-English readout and its next five runs."
+    },
+    changelog: [
+      { date: "2027-01-01", change: "Initial publication." }
+    ]
+  },
+  {
+    name: "Regex Tester",
+    excerpt: "Highlight regex matches live and inspect every capture group.",
+    description: "Live regex tester — matches highlight directly in your test string, numbered/named capture groups surface as their own tags, a plain-English explain panel reads the pattern back, and it exports to JavaScript/Ruby/Python/Java.",
+    icon: "regex",
+    iconComponent: IconRegex,
+    href: "/goodie/regex-tester",
+    image: {
+      path: "/assets/img/goodies/regex-tester/cover.webp",
+      width: 1536,
+      height: 1024,
+      alt: "A dark-themed cover image for the Regex Tester, showing a date pattern with named year, month and day groups and three dates highlighted in the test string, above panels for the captured groups and a plain-English explanation of the pattern.",
+      caption: "Testing a date pattern against sample text, with every match and named capture group highlighted."
     },
     changelog: [
       { date: "2027-01-01", change: "Initial publication." }
